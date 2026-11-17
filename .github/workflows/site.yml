@@ -28,10 +28,12 @@ jobs:
         shell: bash
         run: |
           docker build --tag "$IMAGE_TAG" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
-          container=$(docker run --detach --rm --read-only --tmpfs /tmp --cap-drop ALL \
+          container=$(docker run --detach --read-only --tmpfs /tmp --cap-drop ALL \
             --security-opt no-new-privileges --publish 127.0.0.1:3000:3000 "$IMAGE_TAG")
-          trap 'docker rm --force "$container" >/dev/null' EXIT
-          curl --fail --silent --show-error --retry 15 --retry-connrefused http://127.0.0.1:3000/ | grep -F 'Desktop apps for Linux and Hyprland' >/dev/null
+          trap 'if (( $? != 0 )); then docker logs "$container" >&2; fi; docker rm --force "$container" >/dev/null' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-all-errors \
+            --output "$RUNNER_TEMP/site-home.html" http://127.0.0.1:3000/
+          grep -F 'Desktop apps for Linux and Hyprland' "$RUNNER_TEMP/site-home.html" >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/privacy | grep -F 'Google account information' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/terms | grep -F 'Terms of service' >/dev/null
       - name: Publish the tested image
