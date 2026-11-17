@@ -52,7 +52,7 @@ export default function Home() {
       <section className="account">
         <h2>Google account connection</h2>
         <p>
-          Remy&apos;a Bar previews an optional Google account connection in its
+          Remy&apos;a Bar offers an optional Google account connection in its
           Account settings. Google Calendar and Tasks features are in development.
           See the <Link href="/privacy">Privacy policy</Link> for details.
         </p>

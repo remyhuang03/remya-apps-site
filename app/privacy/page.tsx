@@ -25,11 +25,8 @@ export default function Privacy() {
 
       <h2>Google Calendar and Tasks</h2>
       <p>
-        Calendar and Tasks features are in development. In the account
-        connection preview, authorized testers may be asked to grant read and
-        write permissions to test the consent flow. The preview does not read
-        or modify calendar events or tasks. The intended features are viewing
-        calendar events and tasks in Bar and applying edits you make there.
+        The current sign-in requests Google account identity and email. Calendar
+        and Tasks features are in development.
       </p>
 
       <h2>Storage and sharing</h2>
