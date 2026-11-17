@@ -28,3 +28,10 @@ GitHub Actions builds and checks the container on pull requests and pushes to
 `main`. On `main` it publishes the tested image to GitHub Container Registry
 and sends its digest over SSH to the server's deployment command. See the
 [server setup](deploy/README.md) for the host files and Actions credentials.
+
+## Artwork and typography
+
+The site uses the supplied Remy'a Apps brand mark and artwork from the
+Remy'a app repositories. The monochrome desktop wallpaper was generated with
+ImageGen. The [asset notice](public/notices/remya-assets.txt) and the
+[Inter font license](public/notices/inter-OFL.txt) are included with the site.

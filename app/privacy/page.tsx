@@ -59,7 +59,7 @@ export default function Privacy() {
       <h2>Website and support</h2>
       <p>
         The website does not have accounts, analytics scripts or tracking
-        cookies. Website infrastructure may process ordinary request details,
+        cookies. Your browser stores your theme preference locally. Website infrastructure may process ordinary request details,
         such as IP addresses, to deliver and protect the site. When you email
         support, we use the information you send to respond to your request.
       </p>
