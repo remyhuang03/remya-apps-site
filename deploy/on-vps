@@ -1,0 +1,39 @@
+#!/usr/bin/bash
+set -euo pipefail
+umask 077
+
+# Stdin is the SSH deployment protocol. Never interpolate it into a command.
+IFS= read -r -t 10 -n 80 digest
+IFS= read -r -t 10 -n 100 actor
+IFS= read -r -t 10 -n 512 token
+if [[ ! $digest =~ ^sha256:[0-9a-f]{64}$ || ! $actor =~ ^[a-zA-Z0-9_-]+(\[bot\])?$ || -z $token ]]; then
+    echo 'Invalid deployment input.' >&2
+    exit 2
+fi
+
+cd /opt/remya-apps-site
+exec 8>deploy.lock
+flock -x 8
+
+image="ghcr.io/remyhuang03/remya-apps-site@$digest"
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+
+printf '%s\n' "$token" | docker --config "$scratch" login ghcr.io --username "$actor" --password-stdin
+unset token
+docker --config "$scratch" pull "$image"
+docker --config "$scratch" logout ghcr.io >/dev/null
+
+compose=(docker compose --project-name remya-apps-site -f compose.yml)
+if REMYA_SITE_IMAGE="$image" "${compose[@]}" up -d --pull never --wait --wait-timeout 45; then
+    printf '%s\n' "$image" > next-image
+    mv -f next-image live-image
+    exit
+fi
+
+if [[ -s live-image ]]; then
+    REMYA_SITE_IMAGE="$(<live-image)" "${compose[@]}" up -d --pull never --wait --wait-timeout 45
+else
+    REMYA_SITE_IMAGE="$image" "${compose[@]}" down
+fi
+exit 1
