@@ -36,6 +36,9 @@ jobs:
           grep -F 'Desktop apps for Linux and Hyprland' "$RUNNER_TEMP/site-home.html" >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/privacy | grep -F 'Google account information' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/terms | grep -F 'Terms of service' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs | grep -F 'Documentation' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/getting-started | grep -F 'Getting started' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/components | grep -F 'Documentation components' >/dev/null
       - name: Publish the tested image
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

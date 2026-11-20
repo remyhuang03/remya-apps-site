@@ -1,4 +1,7 @@
+FROM ghcr.io/typst/typst:0.15.1 AS typst
+
 FROM node:24-bookworm-slim AS build
+COPY --from=typst /bin/typst /usr/local/bin/typst
 WORKDIR /site
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./

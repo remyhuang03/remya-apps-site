@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav className="header-nav" aria-label="Main">
               <Link href="/#apps">Apps</Link>
               <Link href="/#install">Install</Link>
+              <Link href="/docs">Docs</Link>
               <Link href="/changelog">Changelog</Link>
               <Link href="/roadmap">Roadmap</Link>
             </nav>

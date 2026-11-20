@@ -1,0 +1,46 @@
+{
+  "pages": [
+    {
+      "slug": "getting-started",
+      "file": "getting-started.typ",
+      "title": "Getting started",
+      "section": "Start here",
+      "description": "Install Remy'a apps on Arch Linux and Hyprland."
+    },
+    {
+      "slug": "bar",
+      "file": "bar.typ",
+      "title": "Bar",
+      "section": "Apps",
+      "description": "Set up Remy'a Bar and its desktop controls."
+    },
+    {
+      "slug": "launcher",
+      "file": "launcher.typ",
+      "title": "Launcher",
+      "section": "Apps",
+      "description": "Overview of the Remy'a application launcher."
+    },
+    {
+      "slug": "screen-capture",
+      "file": "screen-capture.typ",
+      "title": "Screen Capture",
+      "section": "Apps",
+      "description": "Screenshots, recording, annotation and color picking."
+    },
+    {
+      "slug": "settings",
+      "file": "settings.typ",
+      "title": "Settings",
+      "section": "Apps",
+      "description": "Configure Remy'a applications and shared appearance."
+    },
+    {
+      "slug": "components",
+      "file": "components.typ",
+      "title": "Docs components",
+      "section": "Reference",
+      "description": "Typst components and interactive documentation examples."
+    }
+  ]
+}
