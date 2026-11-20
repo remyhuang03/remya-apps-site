@@ -60,7 +60,7 @@ for (const page of manifest.pages) {
   slugs.add(page.slug);
   const source = join(docsRoot, "content", page.file);
   const compiled = join(output, page.slug + ".html");
-  const run = spawnSync("typst", ["compile", "--features", "html", source, compiled], {
+  const run = spawnSync("typst", ["compile", "--root", docsRoot, "--features", "html", source, compiled], {
     cwd: root, stdio: "inherit",
   });
   if (run.error) throw new Error("Could not run Typst: " + run.error.message +

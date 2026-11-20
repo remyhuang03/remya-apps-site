@@ -32,8 +32,8 @@ export function DocsNavigation({
 }
 
 export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<string | null>(null);
+  const open = query !== null;
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -41,23 +41,19 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((previous) => !previous);
+        setQuery((previous) => previous === null ? "" : null);
       } else if (event.key === "Escape") {
-        setOpen(false);
+        setQuery(null);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
   useEffect(() => {
-    if (open) {
-      input.current?.focus();
-    } else {
-      setQuery("");
-    }
+    if (open) input.current?.focus();
   }, [open]);
 
-  const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = (query ?? "").toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = (terms.length ? documents.filter((doc) => {
     const search = [doc.title, doc.description, doc.section, doc.text]
       .join(" ").toLocaleLowerCase();
@@ -65,14 +61,14 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
   }) : documents).slice(0, 12);
 
   function close() {
-    setOpen(false);
+    setQuery(null);
     trigger.current?.focus();
   }
 
   return (
     <>
       <button ref={trigger} className="docs-search-trigger" type="button"
-        onClick={() => setOpen(true)} aria-haspopup="dialog">
+        onClick={() => setQuery("")} aria-haspopup="dialog">
         <span aria-hidden="true">⌕</span> Search docs
         <kbd>Ctrl K</kbd>
       </button>
