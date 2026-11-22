@@ -49,12 +49,12 @@ export function ThemeControl() {
   }, []);
 
   return (
-    <fieldset ref={group} className="theme-control" disabled>
-      <legend className="visually-hidden">Color theme</legend>
+    <fieldset ref={group} className="m-0 flex min-w-0 justify-self-end gap-[0.12rem] rounded-full border border-line bg-panel p-[0.2rem] disabled:invisible [@media(width<=620px)]:col-start-2 [@media(width<=620px)]:row-start-1" disabled>
+      <legend className="sr-only">Color theme</legend>
       {choices.map(({value, name, path}) => (
-        <label className="theme-choice" title={name} key={value}>
+        <label className="group relative cursor-pointer" title={name} key={value}>
           <input
-            className="visually-hidden"
+            className="peer sr-only"
             type="radio"
             name="theme"
             value={value}
@@ -70,7 +70,10 @@ export function ThemeControl() {
               }
             }}
           />
-          <span className="theme-icon" aria-hidden="true">
+          <span
+            className="grid size-9 place-items-center rounded-full text-muted group-hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink forced-colors:peer-checked:border-2 forced-colors:peer-checked:border-[Highlight] forced-colors:peer-checked:text-[Highlight] [@media(width<=510px)]:size-[2.05rem]"
+            aria-hidden="true"
+          >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
               <path d={path} />

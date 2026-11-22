@@ -14,12 +14,19 @@ export function DocsNavigation({
 }: { sections: string[]; pages: PageLink[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Documentation pages" className="docs-navigation">
+    <nav
+      aria-label="Documentation pages"
+      className="grid gap-5 pe-4 [@media(width<=760px)]:flex [@media(width<=760px)]:gap-[0.45rem] [@media(width<=760px)]:overflow-x-auto [@media(width<=760px)]:pe-0 [@media(width<=760px)]:pb-[0.3rem]"
+    >
       {sections.map((section) => (
-        <div className="docs-nav-group" key={section}>
-          <p className="docs-nav-heading">{section}</p>
+        <div className="grid gap-[0.1rem] [@media(width<=760px)]:contents" key={section}>
+          <p className="mb-[0.35rem] text-[0.72rem] font-[780] tracking-[0.08em] text-muted uppercase [@media(width<=760px)]:hidden">
+            {section}
+          </p>
           {pages.filter((page) => page.section === section).map((page) => (
-            <Link key={page.slug} className="docs-nav-link"
+            <Link
+              key={page.slug}
+              className="block rounded-lg px-[0.55rem] py-[0.38rem] text-[0.88rem] text-muted no-underline hover:bg-panel hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:font-[720] aria-[current=page]:text-accent-ink [@media(width<=760px)]:flex-none [@media(width<=760px)]:px-[0.7rem] [@media(width<=760px)]:py-[0.45rem] [@media(width<=760px)]:whitespace-nowrap"
               href={"/docs/" + page.slug}
               aria-current={pathname === "/docs/" + page.slug ? "page" : undefined}>
               {page.title}
@@ -94,7 +101,7 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
   return (
     <>
       <button
-        className="docs-search-trigger"
+        className="flex min-h-[2.4rem] min-w-[min(15rem,100%)] cursor-pointer items-center gap-[0.65rem] rounded-[0.6rem] border border-line bg-panel px-[0.68rem] py-[0.38rem] font-sans text-[0.78rem] text-muted hover:border-muted [@media(width<=570px)]:min-w-0"
         type="button"
         onClick={() => {
           dialogRef.current?.showModal();
@@ -102,42 +109,51 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
         }}
         aria-haspopup="dialog"
       >
-        <span aria-hidden="true">⌕</span> Search docs
-        <kbd>Ctrl K</kbd>
+        <span className="text-[1.3rem]/none" aria-hidden="true">⌕</span> Search docs
+        <kbd className="ms-auto rounded-[0.3rem] border border-line px-[0.35rem] py-[0.15rem] font-sans text-[0.68rem] [@media(width<=570px)]:hidden">
+          Ctrl K
+        </kbd>
       </button>
       <dialog
         ref={dialogRef}
-        className="docs-search-dialog"
+        className="mx-auto mt-[min(16vh,7rem)] mb-auto max-h-[75vh] w-[min(calc(100vw-2rem),38rem)] flex-col overflow-hidden rounded-[0.9rem] border border-line bg-panel p-0 text-ink shadow-[0_20px_65px_#0004] open:flex backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[#0008] [&:modal]:overscroll-contain"
         aria-label="Search documentation"
         onClose={() => setQuery("")}
         {...({ closedby: "any" } as Record<string, string>)}
       >
-        <div className="docs-search-input-row">
-          <label className="visually-hidden" htmlFor="docs-search-input">Search docs</label>
+        <div className="flex items-center gap-3 border-b border-line p-3">
+          <label className="sr-only" htmlFor="docs-search-input">Search docs</label>
           <input
             id="docs-search-input"
+            className="min-w-0 flex-1 border-0 bg-transparent p-[0.6rem] text-ink outline-none [font:inherit] focus-visible:outline-none"
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search documentation…"
             autoComplete="off"
           />
-          <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close search">
+          <button
+            className="cursor-pointer rounded-[0.35rem] border border-line bg-transparent px-[0.55rem] py-[0.35rem] text-muted"
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close search"
+          >
             Esc
           </button>
         </div>
-        <div className="docs-search-results" aria-live="polite">
+        <div className="grid max-h-[57vh] min-h-0 overflow-y-auto overscroll-contain p-2" aria-live="polite">
           {matches.length ? matches.map((doc) => (
             <Link
               key={doc.slug}
+              className="grid gap-[0.15rem] rounded-[0.55rem] p-[0.8rem] no-underline hover:bg-paper focus-visible:bg-paper"
               href={"/docs/" + doc.slug}
               onClick={() => dialogRef.current?.close()}
             >
-              <small>{doc.section}</small>
-              <strong>{doc.title}</strong>
-              <span>{doc.description}</span>
+              <small className="text-muted">{doc.section}</small>
+              <strong className="text-[0.95rem]">{doc.title}</strong>
+              <span className="text-[0.83rem] text-muted">{doc.description}</span>
             </Link>
-          )) : <p>No matching pages. Try another term.</p>}
+          )) : <p className="p-[0.8rem] text-[0.83rem] text-muted">No matching pages. Try another term.</p>}
         </div>
       </dialog>
     </>

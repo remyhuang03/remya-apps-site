@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PolicyArticle } from "../policy-article";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <article className="policy">
+    <PolicyArticle>
       <h1>Privacy policy</h1>
       <p>
         This policy covers the Remy&apos;a Apps website and the optional Google
@@ -106,6 +107,6 @@ export default function Privacy() {
       <p>
         For privacy questions, contact <a href="mailto:me@remya.top">me@remya.top</a>.
       </p>
-    </article>
+    </PolicyArticle>
   );
 }

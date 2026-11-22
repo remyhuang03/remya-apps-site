@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PolicyArticle } from "../policy-article";
 
 export const metadata: Metadata = {
   title: "Terms of service",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <article className="policy">
+    <PolicyArticle>
       <h1>Terms of service</h1>
       <p>
         These terms cover the Remy&apos;a Apps website and its optional Google
@@ -41,6 +42,6 @@ export default function Terms() {
 
       <h2>Contact</h2>
       <p>Questions about these terms can be sent to <a href="mailto:me@remya.top">me@remya.top</a>.</p>
-    </article>
+    </PolicyArticle>
   );
 }
