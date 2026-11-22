@@ -1,44 +1,15 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  apps,
+  archiveUrl,
+  checksumsUrl,
+  formatReleaseDate,
+  releaseTagUrl,
+  releasesUrl,
+} from "./apps-data";
 import { InstallCommand } from "./install-command";
-
-const github = "https://github.com/remyhuang03";
-
-const apps: ReadonlyArray<{
-  name: string;
-  file: string;
-  description: string;
-  stage: "Dev" | "Beta" | "Release";
-  repository?: string;
-}> = [
-  {
-    name: "Bar",
-    file: "bar",
-    stage: "Beta",
-    description: "Keep workspaces, media controls and system status within reach.",
-    repository: "remya-bar",
-  },
-  {
-    name: "Launcher",
-    file: "launcher",
-    stage: "Dev",
-    description: "Open apps, revisit your clipboard and run quick calculations.",
-  },
-  {
-    name: "Screen Capture",
-    file: "screen-capture",
-    stage: "Beta",
-    description: "Capture, annotate and record your desktop from one tool.",
-    repository: "remya-screen-capture",
-  },
-  {
-    name: "Settings",
-    file: "settings",
-    stage: "Dev",
-    description: "Manage your desktop preferences and customize the Remy’a theme.",
-    repository: "remya-settings",
-  },
-];
 
 function DesktopPreview() {
   return (
@@ -73,45 +44,194 @@ export default function Home() {
             and keep system controls within reach.
           </p>
           <div className="hero-actions">
-            <a className="primary-button" href="#install">Install from AUR <span aria-hidden="true">↓</span></a>
+            <a className="primary-button" href="#install">Install &amp; download <span aria-hidden="true">↓</span></a>
             <a className="text-link" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a>
+            <Link className="text-link" href="/docs">Read the docs <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <DesktopPreview />
       </section>
 
       <section className="install-section" id="install" aria-labelledby="install-title">
-        <div>
+        <div className="install-intro">
           <p className="eyebrow">Arch Linux · x86_64</p>
-          <h2 id="install-title">Install from AUR.</h2>
-          <p>Run a command with paru. Both include the shared Core dependency.</p>
+          <h2 id="install-title">Install from AUR or archive.</h2>
+          <p>
+            Every app installs independently with Remy&apos;a Core as the sole shared
+            requirement. Tagged source AUR packages (<code>remya-core</code>,{" "}
+            <code>remya-bar</code>, <code>remya-screen-capture</code>) are also available.
+          </p>
+          <Link className="text-link" href="/docs/getting-started">
+            Install guide &amp; XDG setup <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="install-commands">
-          <InstallCommand label="Bar and Screen Capture · Beta"
-            command="paru -S remya-core-bin remya-bar-bin remya-screen-capture-bin" />
-          <InstallCommand label="Settings · Dev" command="paru -S remya-core-bin remya-settings-git" />
+          <InstallCommand
+            label="Beta suite · Core, Bar, Screen Capture"
+            command="paru -S remya-core-bin remya-bar-bin remya-screen-capture-bin"
+          />
+          <InstallCommand
+            label="Dev previews · Launcher, Settings"
+            command="paru -S remya-core-bin remya-launcher-git remya-settings-git"
+          />
+        </div>
+
+        <div className="install-versions">
+          <h3 id="versions-table-title">Current versions &amp; downloads</h3>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="versions-table-title"
+            className="table-wrapper"
+          >
+            <table className="versions-table" aria-labelledby="versions-table-title">
+              <thead>
+                <tr>
+                  <th scope="col">Application</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Version</th>
+                  <th scope="col">Arch AUR</th>
+                  <th scope="col">Direct download (x86_64)</th>
+                  <th scope="col">Docs</th>
+                </tr>
+              </thead>
+              <tbody>
+                {apps.map((app) => {
+                  const archive = archiveUrl(app);
+                  const checksums = checksumsUrl(app);
+                  const releases = releasesUrl(app);
+                  const notes = app.version ? releaseTagUrl(app, app.version) : null;
+
+                  return (
+                    <tr key={app.slug}>
+                      <th scope="row">{app.name}</th>
+                      <td>
+                        <span className="stage-badge" data-stage={app.stage.toLowerCase()}>
+                          {app.stage}
+                        </span>
+                      </td>
+                      <td>
+                        {app.version && app.releaseDate ? (
+                          <span className="version-cell">
+                            <code>{app.version}</code>
+                            <time dateTime={app.releaseDate}>
+                              {formatReleaseDate(app.releaseDate)}
+                            </time>
+                          </span>
+                        ) : (
+                          <span className="table-muted">UI preview</span>
+                        )}
+                      </td>
+                      <td>
+                        {app.aurPackages.length > 0 ? (
+                          <span className="aur-list">
+                            {app.aurPackages.map((pkg, index) => (
+                              <Fragment key={pkg}>
+                                {index > 0 ? <span className="visually-hidden">, </span> : null}
+                                <code>{pkg}</code>
+                              </Fragment>
+                            ))}
+                          </span>
+                        ) : (
+                          <span className="table-muted">Pending</span>
+                        )}
+                      </td>
+                      <td>
+                        {archive && checksums && releases ? (
+                          <span className="download-links">
+                            <a href={archive} aria-label={`.tar.zst archive for ${app.name}`}>
+                              .tar.zst
+                            </a>
+                            <span aria-hidden="true">·</span>
+                            <a href={checksums} aria-label={`SHA256SUMS for ${app.name}`}>
+                              SHA256SUMS
+                            </a>
+                            <span aria-hidden="true">·</span>
+                            <a
+                              href={notes ?? releases}
+                              aria-label={`Notes for ${app.name} ${app.version ?? ""}`.trim()}
+                            >
+                              Notes
+                            </a>
+                          </span>
+                        ) : (
+                          <span className="table-muted">Preview only — no release yet</span>
+                        )}
+                      </td>
+                      <td>
+                        <Link
+                          className="table-link"
+                          href={`/docs/${app.slug}`}
+                          aria-label={`Docs for ${app.name}`}
+                        >
+                          Docs <span aria-hidden="true">→</span>
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="install-links">
+            <Link className="text-link" href="/docs/changelog">
+              Full changelog <span aria-hidden="true">→</span>
+            </Link>
+            <Link className="text-link" href="/docs/roadmap">
+              Development roadmap <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className="catalog" id="apps" aria-labelledby="apps-title">
         <h2 id="apps-title">Meet the apps.</h2>
         <div className="app-grid">
-          {apps.map((app) => (
-            <article className="app-card" key={app.file}>
-              <div className="app-card-top">
-                <Image src={`/art/${app.file}.webp`} alt="" width={50} height={50} unoptimized />
-                <span className="stage-badge" data-stage={app.stage.toLowerCase()}>{app.stage}</span>
-              </div>
-              <h3>{app.name}</h3>
-              <p>{app.description}</p>
-              {app.repository ? (
-                <a className="card-link" href={`${github}/${app.repository}/releases`}
-                  aria-label={`${app.name} releases`}>
-                  Releases <span aria-hidden="true">↗</span>
-                </a>
-              ) : <span className="card-status">Public release pending</span>}
-            </article>
-          ))}
+          {apps.map((app) => {
+            const releases = releasesUrl(app);
+
+            return (
+              <article className="app-card" key={app.slug}>
+                <div className="app-card-top">
+                  <Image src={app.icon} alt="" width={50} height={50} unoptimized />
+                  <span className="stage-badge" data-stage={app.stage.toLowerCase()}>
+                    {app.stage}
+                  </span>
+                </div>
+                <h3>{app.name}</h3>
+                <p className="app-card-meta">
+                  {app.version && app.releaseDate
+                    ? `${app.version} · ${formatReleaseDate(app.releaseDate)}`
+                    : "UI preview · Private dev"}
+                </p>
+                <p>{app.tagline}</p>
+                <p className="app-card-stack">
+                  {app.coreRequirement ? `Requires Core ${app.coreRequirement} · ` : ""}
+                  {app.techStack}
+                </p>
+                <div className="app-card-actions">
+                  <Link
+                    className="card-link"
+                    href={`/docs/${app.slug}`}
+                    aria-label={`Docs for ${app.name}`}
+                  >
+                    Docs <span aria-hidden="true">→</span>
+                  </Link>
+                  {releases ? (
+                    <a
+                      className="card-link"
+                      href={releases}
+                      aria-label={`Releases for ${app.name}`}
+                    >
+                      Releases <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span className="card-status">Public release pending</span>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

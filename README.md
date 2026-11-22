@@ -14,8 +14,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The development server serves `/`, `/privacy`, and `/terms` at
-`http://localhost:3000`.
+The development server serves `/`, `/privacy`, `/terms`, and `/docs` at
+`http://localhost:3000`. In production NGINX, `/changelog` and `/roadmap`
+redirect permanently to `/docs/changelog` and `/docs/roadmap`.
 
 ```sh
 docker build -t remya-apps-site .
@@ -39,8 +40,17 @@ ImageGen. The [asset notice](public/notices/remya-assets.txt) and the
 ## Typst documentation
 
 User documentation is authored in Typst and published at
-[apps.remya.top/docs](https://apps.remya.top/docs). The existing Next.js
-static export owns the pages, navigation and deployment.
+[apps.remya.top/docs](https://apps.remya.top/docs). Every Remy'a application has
+its own standalone main documentation page (`/docs/core`, `/docs/bar`,
+`/docs/screen-capture`, `/docs/launcher`, `/docs/settings`, and
+`/docs/screen-locker`), while release history and plans live inside Docs at
+`/docs/changelog` and `/docs/roadmap`. The Next.js static export owns the pages,
+navigation, and deployment.
+
+`docs/apps.json` is the single source of truth for app stages, current versions,
+release dates, Core requirements, AUR package names, release archives, and
+release history—shared by the homepage (`app/apps-data.ts`) and Typst helpers
+(`docs/components.typ`).
 
 **Requirements:** Typst 0.15.1 or newer (experimental HTML export),
 Node.js 24 and the pinned pnpm version. On Arch Linux:
@@ -59,21 +69,23 @@ The Docker build obtains Typst 0.15.1 from the official container image.
 ### Add a page
 
 1. Create `docs/content/my-page.typ` and import `../components.typ`.
-2. Add a unique `slug`, `file`, `title`, `section`, `description` to `docs/manifest.json`.
-3. Run `pnpm docs:build` and `pnpm build`.
+2. Start the document with `#title[...]` (which emits `<h1>` in Typst 0.15 HTML export) and use `=` (`<h2>`) and `==` (`<h3>`) headings so the build extracts anchors and populates the right-hand table of contents.
+3. Add a unique `slug`, `file`, `title`, `section`, `description` to `docs/manifest.json`.
+4. Run `pnpm docs:build` and `pnpm build`.
 
-Use ordinary Typst headings and fenced code. The frontend adds heading
-anchors, TOC navigation, and copy buttons. Shared `docs/components.typ`
-provides `#note[...]`, `#tip[...]`, `#warning[...]`, `#kbd("Ctrl")`, and
-`#tabs(tab("A", [...]), tab("B", [...]))`. See `/docs/components` for examples.
+Shared `docs/components.typ` provides `#note[...]`, `#tip[...]`, `#warning[...]`,
+`#kbd("Ctrl")`, `#tabs(tab("A", [...]), tab("B", [...]))`,
+`#badge("beta", "Beta")`, `#app-meta("slug")`, and `#release-table()` (backed
+by `docs/apps.json`). See `/docs/components` for live examples.
 
 ### Architecture and tradeoffs
 
 `scripts/build-docs.mjs` uses `typst compile --features html` on every
 manifest entry, extracts semantic HTML from the standalone document, adds
 heading anchors, and writes `docs/.generated/pages.json`. Next.js generates
-static `/docs/<slug>` routes, while TypeScript handles copy buttons, tabs
-and local Ctrl+K full-text search.
+static `/docs/<slug>` routes, while TypeScript enhances code blocks with copy
+buttons, tabs, keyboard-scrollable `.docs-table-wrap` table regions, and a
+native modal `<dialog>` `Ctrl+K` full-text search.
 
 The initial corpus uses per-page HTML export rather than bundle export
 because Next.js already owns routing, styling and deployment. This follows

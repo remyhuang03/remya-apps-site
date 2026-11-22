@@ -34,12 +34,32 @@
 .docs-search-trigger:hover { border-color: var(--muted); }
 .docs-search-trigger > span { font-size: 1.3rem; line-height: 1; }
 .docs-search-trigger kbd { margin-inline-start: auto; border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.15rem 0.35rem; font: inherit; font-size: 0.68rem; }
-.docs-search-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; justify-content: center; align-items: flex-start; padding: min(16vh, 7rem) 1rem 1rem; background: #0008; }
-.docs-search-dialog { width: min(100%, 38rem); max-height: 75vh; overflow: hidden; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); box-shadow: 0 20px 65px #0004; }
+dialog.docs-search-dialog {
+  margin: min(16vh, 7rem) auto auto;
+  padding: 0;
+  width: min(calc(100vw - 2rem), 38rem);
+  max-height: 75vh;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 20px 65px #0004;
+}
+dialog.docs-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.docs-search-dialog:modal { overscroll-behavior: contain; }
+dialog.docs-search-dialog::backdrop {
+  background: #0008;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
 .docs-search-input-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-block-end: 1px solid var(--line); }
 .docs-search-input-row input { min-width: 0; flex: 1; padding: 0.6rem; border: none; background: transparent; color: var(--ink); font: inherit; outline: none; }
 .docs-search-input-row button { border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.35rem 0.55rem; color: var(--muted); background: transparent; cursor: pointer; }
-.docs-search-results { display: grid; max-height: 57vh; overflow-y: auto; padding: 0.5rem; }
+.docs-search-results { display: grid; min-height: 0; max-height: 57vh; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem; }
 .docs-search-results a { display: grid; gap: 0.15rem; padding: 0.8rem; border-radius: 0.55rem; text-decoration: none; }
 .docs-search-results a:hover, .docs-search-results a:focus-visible { background: var(--paper); }
 .docs-search-results small { color: var(--muted); }
@@ -50,12 +70,17 @@
 .docs-eyebrow { color: var(--muted); font-size: 0.76rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.12em; }
 .docs-overview h1 { margin: 0.55rem 0 1rem; font-size: clamp(2.6rem, 5vw, 4.7rem); }
 .docs-lead { max-width: 61ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.17rem); }
-.docs-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-block-start: 2.25rem; }
+.docs-overview-section { margin-block-start: 2.2rem; }
+.docs-overview-section h2 { margin-block-end: 0.9rem; font-size: 1.25rem; }
+.docs-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
 .docs-overview-card { position: relative; display: flex; min-height: 10.5rem; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); text-decoration: none; }
 .docs-overview-card:hover { border-color: var(--muted); }
+.docs-app-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; width: 100%; margin-block-end: 0.35rem; }
+.docs-app-card-head img { display: block; flex: none; border-radius: 0.45rem; object-fit: contain; }
+.docs-app-card-version { margin-inline-start: auto; color: var(--muted); font-size: 0.75rem; font-family: ui-monospace, monospace; }
 .docs-card-section { color: var(--muted); font-size: 0.73rem; }
 .docs-overview-card strong { font-size: 1.1rem; letter-spacing: -0.03em; }
-.docs-overview-card > span:nth-of-type(2) { max-width: 37ch; color: var(--muted); font-size: 0.86rem; }
+.docs-overview-card > span:not([class]) { max-width: 37ch; color: var(--muted); font-size: 0.86rem; }
 .docs-card-arrow { position: absolute; inset-inline-end: 1.25rem; inset-block-start: 1.15rem; font-size: 1.15rem; }
 .docs-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-block: 1.5rem 1.3rem; color: var(--muted); font-size: 0.79rem; }
 .docs-breadcrumb a { text-decoration: none; }
@@ -71,7 +96,22 @@
 .docs-typst-content a { text-decoration-color: var(--muted); text-underline-offset: 0.18em; }
 .docs-typst-content img { max-width: 100%; height: auto; }
 .docs-typst-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.docs-table-wrap { overflow-x: auto; max-inline-size: 100%; margin-block: 1.1rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--panel); }
+.docs-table-wrap table { display: table; width: 100%; }
 .docs-typst-content th, .docs-typst-content td { padding: 0.55rem 0.85rem; border-block-end: 1px solid var(--line); text-align: start; }
+.docs-table-wrap tbody tr:last-child td, .docs-table-wrap tbody tr:last-child th { border-block-end: 0; }
+.docs-app-meta { display: grid; gap: 1rem; margin-block: 1.25rem 1.5rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 0.85rem; background: var(--panel); }
+.docs-app-meta-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.75rem; }
+.docs-app-version { color: var(--ink); font: 650 0.85rem/1.4 ui-monospace, SFMono-Regular, monospace; }
+.docs-app-req { margin-inline-start: auto; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.docs-app-facts { display: grid; grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr); gap: 0.45rem 1.25rem; margin: 0; padding-block: 0.85rem; border-block: 1px solid var(--line); font-size: 0.88rem; }
+.docs-app-facts dt { color: var(--muted); font-weight: 650; }
+.docs-app-facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.docs-app-facts code { border: 1px solid var(--line); background: var(--paper); }
+.docs-app-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.docs-app-actions a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 0.8rem; font-weight: 620; text-decoration: none; }
+.docs-app-actions a:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.docs-typst-content .docs-app-private { margin: 0; color: var(--muted); font-size: 0.85rem; }
 .docs-typst-content :not(pre) > code, .docs-typst-content kbd { padding: 0.15rem 0.33rem; border-radius: 0.32rem; background: var(--panel); font: 0.88em/1.5 ui-monospace, SFMono-Regular, monospace; overflow-wrap: anywhere; }
 .docs-typst-content kbd { border: 1px solid var(--line); }
 .docs-typst-content .docs-code { margin-block: 1.1rem; }
@@ -82,6 +122,14 @@
 .docs-code-toolbar button:hover { background: var(--accent); color: var(--accent-ink); }
 .docs-typst-content pre { max-width: 100%; overflow-x: auto; padding: 1rem; margin: 0; tab-size: 2; line-height: 1.6; font-size: 0.83rem; }
 .docs-typst-content pre code { font: inherit; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .docs-typst-content pre code span[style] {
+    filter: brightness(1.42) contrast(0.95);
+  }
+}
+:root[data-theme="dark"] .docs-typst-content pre code span[style] {
+  filter: brightness(1.42) contrast(0.95);
+}
 .docs-typst-content .docs-callout { margin-block: 1.15rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-inline-start: 3px solid var(--muted); border-radius: 0.65rem; background: var(--panel); }
 .docs-callout::before { display: block; margin-block-end: 0.35rem; color: var(--ink); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; content: "Note"; }
 .docs-callout[data-kind="tip"] { border-inline-start-color: #58a447; }
@@ -122,6 +170,9 @@
 }
 @media (max-width: 570px) {
   .docs-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .docs-app-req { margin-inline-start: 0; }
+  .docs-app-facts { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .docs-app-facts dd + dt { margin-block-start: 0.45rem; }
   .docs-search-trigger { min-width: 0; }
   .docs-search-trigger kbd { display: none; }
   .docs-overview { padding-block-start: 2rem; }

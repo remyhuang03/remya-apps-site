@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="152" height="158" viewBox="0 0 152 158">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="6" y1="48" x2="148" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5c66ff"/>
+      <stop offset="0.65" stop-color="#3d45ea"/>
+      <stop offset="1" stop-color="#2d34cc"/>
+    </linearGradient>
+    <mask id="mask-1" maskUnits="userSpaceOnUse" color-interpolation="sRGB" x="-2" y="-32" width="156" height="192">
+    <path d="M116 44 L36 44 C16.118 44 0 60.118 0 80 L0 122 C0 141.882 16.118 158 36 158 L116 158 C135.882 158 152 141.882 152 122 L152 80 C152 60.118 135.882 44 116 44 Z" fill="#ffffff"/>
+    </mask>
+    <clipPath id="clip-path-1">
+      <path d="M18 -12 L134 -12 L134 90 L18 90 Z"/>
+    </clipPath>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="10" y="-20" width="132" height="118" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/></filter>
+    <linearGradient id="linear-gradient-2" x1="76" y1="0" x2="76" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d6dbff"/>
+      <stop offset="0.4" stop-color="#b8c1ff"/>
+      <stop offset="0.8" stop-color="#5c66ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5c66ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <title>screen_locker-full.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M30 78 L30 46 C30 20.595 50.595 0 76 0 C101.405 0 122 20.595 122 46 L122 78 L100 78 L100 46 C100 32.745 89.255 22 76 22 C62.745 22 52 32.745 52 46 L52 78 Z" fill="#ccd2ff"/>
+    <path d="M116 44 L36 44 C16.118 44 0 60.118 0 80 L0 122 C0 141.882 16.118 158 36 158 L116 158 C135.882 158 152 141.882 152 122 L152 80 C152 60.118 135.882 44 116 44 Z" fill="url(#linear-gradient-1)"/>
+    <g mask="url(#mask-1)">
+      <g>
+        <g clip-path="url(#clip-path-1)">
+          <g filter="url(#filter-1)">
+            <path d="M30 78 L30 46 C30 20.595 50.595 0 76 0 C101.405 0 122 20.595 122 46 L122 78 L100 78 L100 46 C100 32.745 89.255 22 76 22 C62.745 22 52 32.745 52 46 L52 78 Z" fill="url(#linear-gradient-2)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path d="M76 74 C68.82 74 63 79.82 63 87 C63 91.561 65.35 95.575 68.91 97.916 L67.5 108 C67.5 109.657 68.843 111 70.5 111 L81.5 111 C83.157 111 84.5 109.657 84.5 108 L83.09 97.916 C86.65 95.575 89 91.561 89 87 C89 79.82 83.18 74 76 74 Z" fill="#ffffff" fill-rule="evenodd"/>
+    <circle cx="48" cy="130" r="6.5" fill="#ffffff"/>
+    <circle cx="76" cy="130" r="6.5" fill="#ffffff"/>
+    <circle cx="104" cy="130" r="6.5" fill="#ffffff"/>
+  </g>
+</svg>

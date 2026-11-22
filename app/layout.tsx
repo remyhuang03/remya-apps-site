@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import { HeaderNav } from "./header-nav";
 import { ThemeControl } from "./theme-control";
 import "./globals.css";
 
@@ -43,13 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Image className="brand-mark" src="/art/world.svg" alt="" width={36} height={36} unoptimized />
               <span>Remy&apos;a Apps</span>
             </Link>
-            <nav className="header-nav" aria-label="Main">
-              <Link href="/#apps">Apps</Link>
-              <Link href="/#install">Install</Link>
-              <Link href="/docs">Docs</Link>
-              <Link href="/changelog">Changelog</Link>
-              <Link href="/roadmap">Roadmap</Link>
-            </nav>
+            <HeaderNav />
             <ThemeControl />
           </div>
         </header>

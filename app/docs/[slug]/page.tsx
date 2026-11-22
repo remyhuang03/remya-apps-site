@@ -22,11 +22,16 @@ export default async function DocsPage({ params }: Props) {
   const index = navPages.findIndex((item) => item.slug === slug);
   const previous = navPages[index - 1];
   const next = navPages[index + 1];
+  const tocHeadings = page.headings.filter((heading) => heading.level === 2 || heading.level === 3);
 
   return (
     <>
       <nav className="docs-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/docs">Docs</Link><span aria-hidden="true">/</span><span>{page.title}</span>
+        <Link href="/docs">Docs</Link>
+        <span aria-hidden="true">/</span>
+        <span>{page.section}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.title}</span>
       </nav>
       <div className="docs-page-grid">
         <article className="docs-article">
@@ -46,17 +51,18 @@ export default async function DocsPage({ params }: Props) {
             ) : <span />}
           </nav>
         </article>
-        <aside className="docs-toc" aria-label="On this page">
-          <p>On this page</p>
-          <nav>
-            {page.headings.filter((heading) => heading.level === 2 || heading.level === 3)
-              .map((heading) => (
+        {tocHeadings.length > 0 && (
+          <aside className="docs-toc" aria-label="On this page">
+            <p>On this page</p>
+            <nav>
+              {tocHeadings.map((heading) => (
                 <a key={heading.id} data-level={heading.level} href={"#" + heading.id}>
                   {heading.title}
                 </a>
               ))}
-          </nav>
-        </aside>
+            </nav>
+          </aside>
+        )}
       </div>
     </>
   );

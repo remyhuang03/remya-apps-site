@@ -70,7 +70,7 @@ for (const page of manifest.pages) {
   const body = exported.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
   if (!body) throw new Error("Typst did not emit a complete HTML body: " + page.file);
   const { html, headings } = enrichHeadings(body);
-  built.push({ ...page, html, headings, text: readableText(html).slice(0, 20000) });
+  built.push({ ...page, html, headings, text: readableText(html).slice(0, 40000) });
   console.log("docs: " + page.slug);
 }
 

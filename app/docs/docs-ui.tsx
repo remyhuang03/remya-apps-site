@@ -32,71 +32,114 @@ export function DocsNavigation({
 }
 
 export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
-  const [query, setQuery] = useState<string | null>(null);
-  const open = query !== null;
-  const trigger = useRef<HTMLButtonElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setQuery((previous) => previous === null ? "" : null);
-      } else if (event.key === "Escape") {
-        setQuery(null);
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          dialog.showModal();
+          inputRef.current?.focus();
+        }
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  useEffect(() => {
-    if (open) input.current?.focus();
-  }, [open]);
 
-  const terms = (query ?? "").toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    let pressedOutside = false;
+    const isOutside = (event: PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    function onPointerDown(event: PointerEvent) {
+      pressedOutside = isOutside(event);
+    }
+    function onPointerUp(event: PointerEvent) {
+      if (dialog?.open && pressedOutside && isOutside(event)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    }
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+    };
+  }, []);
+
+  const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = (terms.length ? documents.filter((doc) => {
     const search = [doc.title, doc.description, doc.section, doc.text]
       .join(" ").toLocaleLowerCase();
     return terms.every((word) => search.includes(word));
   }) : documents).slice(0, 12);
 
-  function close() {
-    setQuery(null);
-    trigger.current?.focus();
-  }
-
   return (
     <>
-      <button ref={trigger} className="docs-search-trigger" type="button"
-        onClick={() => setQuery("")} aria-haspopup="dialog">
+      <button
+        className="docs-search-trigger"
+        type="button"
+        onClick={() => {
+          dialogRef.current?.showModal();
+          inputRef.current?.focus();
+        }}
+        aria-haspopup="dialog"
+      >
         <span aria-hidden="true">⌕</span> Search docs
         <kbd>Ctrl K</kbd>
       </button>
-      {open && (
-        <div className="docs-search-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}>
-          <div className="docs-search-dialog" role="dialog" aria-modal="true"
-            aria-label="Search documentation">
-            <div className="docs-search-input-row">
-              <label className="visually-hidden" htmlFor="docs-search-input">Search docs</label>
-              <input id="docs-search-input" ref={input} value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search documentation…" autoComplete="off" />
-              <button type="button" onClick={close} aria-label="Close search">Esc</button>
-            </div>
-            <div className="docs-search-results" aria-live="polite">
-              {matches.length ? matches.map((doc) => (
-                <Link key={doc.slug} href={"/docs/" + doc.slug} onClick={close}>
-                  <small>{doc.section}</small>
-                  <strong>{doc.title}</strong>
-                  <span>{doc.description}</span>
-                </Link>
-              )) : <p>No matching pages. Try another term.</p>}
-            </div>
-          </div>
+      <dialog
+        ref={dialogRef}
+        className="docs-search-dialog"
+        aria-label="Search documentation"
+        onClose={() => setQuery("")}
+        {...({ closedby: "any" } as Record<string, string>)}
+      >
+        <div className="docs-search-input-row">
+          <label className="visually-hidden" htmlFor="docs-search-input">Search docs</label>
+          <input
+            id="docs-search-input"
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search documentation…"
+            autoComplete="off"
+          />
+          <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close search">
+            Esc
+          </button>
         </div>
-      )}
+        <div className="docs-search-results" aria-live="polite">
+          {matches.length ? matches.map((doc) => (
+            <Link
+              key={doc.slug}
+              href={"/docs/" + doc.slug}
+              onClick={() => dialogRef.current?.close()}
+            >
+              <small>{doc.section}</small>
+              <strong>{doc.title}</strong>
+              <span>{doc.description}</span>
+            </Link>
+          )) : <p>No matching pages. Try another term.</p>}
+        </div>
+      </dialog>
     </>
   );
 }
@@ -134,6 +177,18 @@ export function DocsEnhancements() {
       toolbar.append(label, button);
       pre.replaceWith(frame);
       frame.append(toolbar, pre);
+    });
+
+    // Progressive enhancement: wrap tables in a keyboard-scrollable region.
+    article.querySelectorAll<HTMLTableElement>("table").forEach((table) => {
+      if (table.closest(".docs-table-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "docs-table-wrap";
+      wrap.tabIndex = 0;
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "Data table");
+      table.replaceWith(wrap);
+      wrap.append(table);
     });
 
     // The HTML is useful without JS: all panels are readable until enhanced.

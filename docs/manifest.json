@@ -5,35 +5,63 @@
       "file": "getting-started.typ",
       "title": "Getting started",
       "section": "Start here",
-      "description": "Install Remy'a apps on Arch Linux and Hyprland."
+      "description": "Install Remy'a Core and desktop apps on Arch Linux and Hyprland."
+    },
+    {
+      "slug": "core",
+      "file": "core.typ",
+      "title": "Remy'a Core",
+      "section": "Apps",
+      "description": "Shared resident daemon, CLI, D-Bus API, theme service, and system updater."
     },
     {
       "slug": "bar",
       "file": "bar.typ",
-      "title": "Bar",
+      "title": "Remy'a Bar",
       "section": "Apps",
-      "description": "Set up Remy'a Bar and its desktop controls."
-    },
-    {
-      "slug": "launcher",
-      "file": "launcher.typ",
-      "title": "Launcher",
-      "section": "Apps",
-      "description": "Overview of the Remy'a application launcher."
+      "description": "Desktop status bar, Quick Settings sidebar, OSD, and panel controls for Hyprland."
     },
     {
       "slug": "screen-capture",
       "file": "screen-capture.typ",
-      "title": "Screen Capture",
+      "title": "Remy'a Screen Capture",
       "section": "Apps",
-      "description": "Screenshots, recording, annotation and color picking."
+      "description": "Screenshots, scrolling capture, annotation editor, screen recording, and color picker."
+    },
+    {
+      "slug": "launcher",
+      "file": "launcher.typ",
+      "title": "Remy'a Launcher",
+      "section": "Apps",
+      "description": "Keyboard-first launcher for apps, files, web, calculator, emoji, and clipboard history."
     },
     {
       "slug": "settings",
       "file": "settings.typ",
-      "title": "Settings",
+      "title": "Remy'a Settings",
       "section": "Apps",
-      "description": "Configure Remy'a applications and shared appearance."
+      "description": "Disposable MD3E settings GUI for system preferences and installed Remy'a apps."
+    },
+    {
+      "slug": "screen-locker",
+      "file": "screen-locker.typ",
+      "title": "Remy'a Screen Locker",
+      "section": "Apps",
+      "description": "GPUI-based Material Design 3 Expressive screen locker UI preview."
+    },
+    {
+      "slug": "changelog",
+      "file": "changelog.typ",
+      "title": "Changelog",
+      "section": "Updates & plans",
+      "description": "Release history across Remy'a Core, Bar, Screen Capture, Launcher, and Settings."
+    },
+    {
+      "slug": "roadmap",
+      "file": "roadmap.typ",
+      "title": "Roadmap",
+      "section": "Updates & plans",
+      "description": "Active development branches and upcoming features across Remy'a Apps."
     },
     {
       "slug": "components",
