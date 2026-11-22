@@ -16,15 +16,6 @@ export default function Roadmap() {
       <ul className="editorial-list">
         <li className="editorial-entry">
           <div className="entry-meta">
-            <span className="stage-badge">Planned</span>
-          </div>
-          <div className="entry-copy">
-            <h2>Google Calendar and Tasks in Bar</h2>
-            <p>View calendar events and manage tasks from the Bar.</p>
-          </div>
-        </li>
-        <li className="editorial-entry">
-          <div className="entry-meta">
             <span className="stage-badge" data-stage="dev">In development</span>
           </div>
           <div className="entry-copy">

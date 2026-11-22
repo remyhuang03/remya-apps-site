@@ -116,11 +116,17 @@ export default function Home() {
       </section>
 
       <section className="account" aria-labelledby="account-title">
-        <h2 id="account-title">Google account connection</h2>
+        <h2 id="account-title">Google Calendar in Remy&apos;a Bar</h2>
         <p>
-          Remy&apos;a Bar offers an optional Google account connection in its
-          Account settings. Google Calendar and Tasks features are in development.
-          See the <Link href="/privacy">privacy policy</Link> for details.
+          Connect Google Calendar in Bar Settings → Calendar to choose calendars
+          and see upcoming events in the clock&apos;s month, week and agenda views.
+          Calendar access is optional and read-only. Creating or editing an
+          event opens Google Calendar in your browser.
+        </p>
+        <p>
+          Availability depends on your Bar version and Google authorization.
+          Read the <Link href="/privacy">privacy policy</Link> to learn what
+          Google data Bar uses and how to disconnect.
         </p>
       </section>
     </>
