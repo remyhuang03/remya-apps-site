@@ -42,3 +42,4 @@ next-env.d.ts
 
 # generated Typst documentation
 /docs/.generated/
+.claude
