@@ -49,7 +49,7 @@ export function ThemeControl() {
   }, []);
 
   return (
-    <fieldset ref={group} className="m-0 flex min-w-0 justify-self-end gap-[0.12rem] rounded-full border border-line bg-panel p-[0.2rem] disabled:invisible [@media(width<=620px)]:col-start-2 [@media(width<=620px)]:row-start-1" disabled>
+    <fieldset ref={group} className="m-0 flex min-w-0 justify-self-end gap-0.5 border-0 p-0 disabled:invisible max-[640px]:col-start-2 max-[640px]:row-start-1" disabled>
       <legend className="sr-only">Color theme</legend>
       {choices.map(({value, name, path}) => (
         <label className="group relative cursor-pointer" title={name} key={value}>
@@ -71,11 +71,11 @@ export function ThemeControl() {
             }}
           />
           <span
-            className="grid size-9 place-items-center rounded-full text-muted group-hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink forced-colors:peer-checked:border-2 forced-colors:peer-checked:border-[Highlight] forced-colors:peer-checked:text-[Highlight] [@media(width<=510px)]:size-[2.05rem]"
+            className="state-layer grid h-10 w-11 place-items-center rounded-sm bg-surface-container-high text-on-surface-variant transition-[border-radius,background-color] duration-360 ease-spatial-fast group-first-of-type:rounded-s-full group-last-of-type:rounded-e-full group-active:rounded-xs peer-checked:rounded-full peer-checked:bg-secondary peer-checked:text-on-secondary peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary forced-colors:peer-checked:border-2 forced-colors:peer-checked:border-[Highlight] forced-colors:peer-checked:text-[Highlight] max-[480px]:h-9 max-[480px]:w-10"
             aria-hidden="true"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+              strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d={path} />
             </svg>
           </span>

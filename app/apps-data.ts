@@ -30,6 +30,8 @@ export type AppEntry = {
 
 export const GITHUB_OWNER = appsData.githubOwner;
 export const apps = appsData.apps as AppEntry[];
+// Core is the shared background service, not an app people choose.
+export const products = apps.filter((app) => app.slug !== "core");
 
 export function appBySlug(slug: string): AppEntry | undefined {
   return apps.find((entry) => entry.slug === slug);

@@ -82,8 +82,6 @@
         } else { () },
       ).join([ ])),
       html.elem("dl", attrs: (class: "docs-app-facts"), {
-        html.elem("dt", "Stack")
-        html.elem("dd", app.techStack)
         html.elem("dt", "License")
         html.elem("dd", app.license)
         if app.aurPackages.len() > 0 {
@@ -124,7 +122,7 @@
       meta-items.join() + links,
     )
   } else {
-    [*Stage:* #app.stage | *Stack:* #app.techStack | *License:* #app.license]
+    [*Stage:* #app.stage | *License:* #app.license]
   }
 }
 

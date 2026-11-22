@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { collectionBySlug, docHref, docPage, orderedPages } from "./docs-data";
+import { DocsEnhancements } from "./docs-ui";
+import { Icon } from "./icons";
+
+export function docMetadata(collectionSlug: string, slug: string): Metadata {
+  const collection = collectionBySlug(collectionSlug);
+  const page = docPage(collectionSlug, slug);
+  if (!collection || !page) return {};
+  return slug === "index"
+    ? { title: collection.title, description: collection.description }
+    : { title: page.title, description: page.description };
+}
+
+const pagerClass =
+  "state-layer flex min-h-18 items-center gap-3 rounded-xl bg-surface-container-low px-5 py-3 no-underline";
+
+export function DocArticle({ collection: collectionSlug, slug }: { collection: string; slug: string }) {
+  const collection = collectionBySlug(collectionSlug);
+  const page = docPage(collectionSlug, slug);
+  if (!collection || !page) notFound();
+  const pages = orderedPages(collection);
+  const index = pages.findIndex((item) => item.slug === slug);
+  const previous = pages[index - 1];
+  const next = pages[index + 1];
+  const tocHeadings = page.headings.filter((heading) => heading.level === 2 || heading.level === 3);
+
+  return (
+    <>
+      <nav className="mt-4 mb-6" aria-label="Breadcrumb">
+        <ol className="m-0 flex list-none flex-wrap items-center gap-1 p-0 text-label-l text-on-surface-variant">
+          <li><Link className="rounded-xs px-1 no-underline hover:text-on-surface hover:underline" href="/docs">Docs</Link></li>
+          <li aria-hidden="true">/</li>
+          {slug === "index" ? (
+            <li><span className="px-1 font-medium text-on-surface" aria-current="page">{collection.title}</span></li>
+          ) : (
+            <>
+              <li>
+                <Link className="rounded-xs px-1 no-underline hover:text-on-surface hover:underline" href={docHref(collectionSlug, "index")}>
+                  {collection.title}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li><span className="px-1 font-medium text-on-surface" aria-current="page">{page.title}</span></li>
+            </>
+          )}
+        </ol>
+      </nav>
+      <div className="grid grid-cols-[minmax(0,1fr)_13rem] gap-[clamp(1rem,3vw,2.5rem)] [@media(width<=1050px)]:grid-cols-1">
+        <article className="min-w-0 max-w-[75ch] text-body-l">
+          {/* Only repository-owned .typ files are compiled: never pass untrusted HTML here. */}
+          <div className="docs-typst-content" dangerouslySetInnerHTML={{ __html: page.html }} />
+          <DocsEnhancements key={collectionSlug + "/" + slug} />
+          <nav className="mt-12 grid grid-cols-2 gap-3 [@media(width<=570px)]:grid-cols-1" aria-label="Previous and next pages">
+            {previous ? (
+              <Link className={pagerClass} href={docHref(collectionSlug, previous.slug)} rel="prev">
+                <Icon name="back" className="size-6 text-on-surface-variant" />
+                <span className="grid">
+                  <small className="text-label-m font-medium text-on-surface-variant">Previous</small>
+                  <strong className="text-title-m font-medium">{previous.title}</strong>
+                </span>
+              </Link>
+            ) : <span />}
+            {next ? (
+              <Link className={`${pagerClass} justify-end text-end`} href={docHref(collectionSlug, next.slug)} rel="next">
+                <span className="grid">
+                  <small className="text-label-m font-medium text-on-surface-variant">Next</small>
+                  <strong className="text-title-m font-medium">{next.title}</strong>
+                </span>
+                <Icon name="forward" className="size-6 text-on-surface-variant" />
+              </Link>
+            ) : <span />}
+          </nav>
+        </article>
+        {tocHeadings.length > 0 && (
+          <aside className="sticky top-6 max-h-[80vh] self-start overflow-y-auto [@media(width<=1050px)]:hidden" aria-labelledby="docs-toc-title">
+            <p id="docs-toc-title" className="mb-2 px-3 text-label-l font-medium text-on-surface-variant">On this page</p>
+            <nav className="grid gap-0.5" aria-labelledby="docs-toc-title">
+              {tocHeadings.map((heading) => (
+                <a
+                  key={heading.id}
+                  className="state-layer flex min-h-10 items-center rounded-full px-3 py-1.5 text-body-m text-on-surface-variant no-underline hover:text-on-surface data-[level=3]:ps-6"
+                  data-level={heading.level}
+                  href={"#" + heading.id}
+                >
+                  {heading.title}
+                </a>
+              ))}
+            </nav>
+          </aside>
+        )}
+      </div>
+    </>
+  );
+}

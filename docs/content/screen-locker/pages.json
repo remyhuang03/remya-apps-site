@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "Guide", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "An early design preview of the Remy'a lock screen, not yet usable for locking." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "What's next", "description": "What needs to happen before Screen Locker can lock your screen." }
+  ] },
+  { "title": "For developers", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "Internals", "description": "Tech stack, preview flags, and what is missing for real session locking." }
+  ] }
+] }

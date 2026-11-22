@@ -1,22 +1,125 @@
-/* Keep the browser's native element styles, including Typst's lists and tables. */
+/* Material Design 3 Expressive tokens for Tailwind v4.
+   Keep the browser's native element styles, including Typst's lists and tables. */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* Color roles: generated with @material/material-color-utilities 0.4.0, spec 2025,
+   seed #c7f879, Vibrant accent palettes over Tonal Spot neutral palettes. */
 @theme inline {
-  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
-  --color-paper: var(--paper);
-  --color-panel: var(--panel);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-line: var(--accent-line);
+  --font-sans: var(--font-brand), "Google Sans Flex", system-ui, sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-error: var(--md-error);
+  --color-error-container: var(--md-error-container);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-inverse-primary: var(--md-inverse-primary);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-on-error: var(--md-on-error);
+  --color-on-error-container: var(--md-on-error-container);
+  --color-on-primary: var(--md-on-primary);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-on-primary-fixed: var(--md-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--md-on-primary-fixed-variant);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-on-secondary-fixed: var(--md-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--md-on-secondary-fixed-variant);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-on-tertiary-fixed: var(--md-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--md-on-tertiary-fixed-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-primary: var(--md-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-primary-fixed: var(--md-primary-fixed);
+  --color-secondary: var(--md-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-secondary-fixed: var(--md-secondary-fixed);
+  --color-surface: var(--md-surface);
+  --color-surface-bright: var(--md-surface-bright);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-tertiary: var(--md-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-tertiary-fixed: var(--md-tertiary-fixed);
 }
 
 @theme {
-  --spacing-gutter: clamp(1.15rem, 5vw, 4rem);
+  --spacing-gutter: clamp(1rem, 4vw, 3.5rem);
+
+  /* Shape scale (M3E). */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-lgi: 20px;
+  --radius-xl: 28px;
+  --radius-xli: 32px;
+  --radius-2xl: 48px;
+  --radius-full: 9999px;
+
+  /* Type scale (M3); expressive headings use the emphasized weights inline. */
+  --text-display-l: 3.5625rem;
+  --text-display-l--line-height: 4rem;
+  --text-display-l--letter-spacing: -0.016em;
+  --text-display-m: 2.8125rem;
+  --text-display-m--line-height: 3.25rem;
+  --text-display-s: 2.25rem;
+  --text-display-s--line-height: 2.75rem;
+  --text-headline-l: 2rem;
+  --text-headline-l--line-height: 2.5rem;
+  --text-headline-m: 1.75rem;
+  --text-headline-m--line-height: 2.25rem;
+  --text-headline-s: 1.5rem;
+  --text-headline-s--line-height: 2rem;
+  --text-title-l: 1.375rem;
+  --text-title-l--line-height: 1.75rem;
+  --text-title-m: 1rem;
+  --text-title-m--line-height: 1.5rem;
+  --text-title-m--letter-spacing: 0.009em;
+  --text-title-s: 0.875rem;
+  --text-title-s--line-height: 1.25rem;
+  --text-title-s--letter-spacing: 0.007em;
+  --text-body-l: 1rem;
+  --text-body-l--line-height: 1.5rem;
+  --text-body-l--letter-spacing: 0.031em;
+  --text-body-m: 0.875rem;
+  --text-body-m--line-height: 1.25rem;
+  --text-body-m--letter-spacing: 0.018em;
+  --text-body-s: 0.75rem;
+  --text-body-s--line-height: 1rem;
+  --text-body-s--letter-spacing: 0.033em;
+  --text-label-l: 0.875rem;
+  --text-label-l--line-height: 1.25rem;
+  --text-label-l--letter-spacing: 0.007em;
+  --text-label-m: 0.75rem;
+  --text-label-m--line-height: 1rem;
+  --text-label-m--letter-spacing: 0.042em;
+  --text-label-s: 0.6875rem;
+  --text-label-s--line-height: 1rem;
+  --text-label-s--letter-spacing: 0.045em;
+
+  /* Expressive motion springs (Compose ExpressiveMotionTokens) sampled as linear() easings. */
+  --ease-spatial-fast: linear(0, 0.154, 0.456, 0.746, 0.95, 1.059, 1.094, 1.085, 1.057, 1.029, 1.008, 0.996, 0.991, 0.992, 0.994, 0.997, 1);
+  --ease-spatial: linear(0, 0.105, 0.316, 0.532, 0.712, 0.842, 0.927, 0.977, 1.002, 1.013, 1.015, 1.013, 1.01, 1.007, 1.004, 1.002, 1);
+  --ease-effects: linear(0, 0.114, 0.32, 0.516, 0.67, 0.782, 0.86, 0.911, 0.944, 0.965, 0.979, 0.987, 0.992, 0.995, 0.997, 0.998, 1);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  /* Elevation levels 1-5 (key + ambient shadow). */
+  --shadow-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+  --shadow-4: 0 2px 3px 0 rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+  --shadow-5: 0 4px 4px 0 rgb(0 0 0 / 0.3), 0 8px 12px 6px rgb(0 0 0 / 0.15);
 }
 
 @custom-variant dark {
@@ -34,40 +137,85 @@
 @layer base {
   :root {
     @apply scheme-light-dark;
-    --paper: #fafaf8;
-    --panel: #fff;
-    --ink: #131512;
-    --muted: #565955;
-    --line: #dadcd5;
-    --accent: #c7f879;
-    --accent-ink: #19240d;
-    --accent-line: #547727;
-    --badge-beta-border: #c9bbec;
-    --badge-beta-bg: #ede6ff;
-    --badge-beta-ink: #4c367a;
-    --badge-release-border: #a7c983;
-    --badge-release-bg: #e7f5d7;
-    --badge-release-ink: #385521;
-    --badge-preview-border: #dec7a1;
-    --badge-preview-bg: #f9f1e2;
-    --badge-preview-ink: #664918;
-
+    --md-surface: #f7f7ed;
+    --md-surface-bright: #f7f7ed;
+    --md-surface-container-lowest: #ffffff;
+    --md-surface-container-low: #f1f1e7;
+    --md-surface-container: #e8e9de;
+    --md-surface-container-high: #e2e3d8;
+    --md-surface-container-highest: #ddded2;
+    --md-on-surface: #2e2f29;
+    --md-on-surface-variant: #5b5c55;
+    --md-outline: #767770;
+    --md-outline-variant: #adaea5;
+    --md-inverse-surface: #0d0f0a;
+    --md-inverse-on-surface: #9d9d95;
+    --md-primary: #436500;
+    --md-on-primary: #dbffa1;
+    --md-primary-container: #bbfc50;
+    --md-on-primary-container: #3f5e00;
+    --md-primary-fixed: #bbfc50;
+    --md-on-primary-fixed: #304a00;
+    --md-on-primary-fixed-variant: #466900;
+    --md-inverse-primary: #bbfc50;
+    --md-secondary: #5a6000;
+    --md-on-secondary: #f1fc6d;
+    --md-secondary-container: #e0eb5e;
+    --md-on-secondary-container: #505600;
+    --md-secondary-fixed: #e0eb5e;
+    --md-on-secondary-fixed: #3e4300;
+    --md-on-secondary-fixed-variant: #5a6000;
+    --md-tertiary: #655d00;
+    --md-on-tertiary: #fff5a4;
+    --md-tertiary-container: #f7e953;
+    --md-on-tertiary-container: #5c5500;
+    --md-tertiary-fixed: #f7e953;
+    --md-on-tertiary-fixed: #484200;
+    --md-on-tertiary-fixed-variant: #665f00;
+    --md-error: #b02500;
+    --md-on-error: #ffefec;
+    --md-error-container: #f95630;
+    --md-on-error-container: #520c00;
     @variant dark {
-      --paper: #101110;
-      --panel: #191a19;
-      --ink: #f2f3ef;
-      --muted: #b1b5ae;
-      --line: #373a34;
-      --accent-line: var(--accent);
-      --badge-beta-border: #54447c;
-      --badge-beta-bg: #2b2340;
-      --badge-beta-ink: #dfd4ff;
-      --badge-release-border: #466634;
-      --badge-release-bg: #1f2e17;
-      --badge-release-ink: #cbe8aa;
-      --badge-preview-border: #6b5632;
-      --badge-preview-bg: #2f2618;
-      --badge-preview-ink: #f1dcb6;
+      --md-surface: #0d0f0a;
+      --md-surface-bright: #2a2d25;
+      --md-surface-container-lowest: #000000;
+      --md-surface-container-low: #12140e;
+      --md-surface-container: #181a14;
+      --md-surface-container-high: #1e2019;
+      --md-surface-container-highest: #24271f;
+      --md-on-surface: #fdfdf3;
+      --md-on-surface-variant: #abaca3;
+      --md-outline: #75766e;
+      --md-outline-variant: #474942;
+      --md-inverse-surface: #fafaf0;
+      --md-inverse-on-surface: #54564f;
+      --md-primary: #bbfc50;
+      --md-on-primary: #3f5e00;
+      --md-primary-container: #86c20f;
+      --md-on-primary-container: #223600;
+      --md-primary-fixed: #bbfc50;
+      --md-on-primary-fixed: #304a00;
+      --md-on-primary-fixed-variant: #466900;
+      --md-inverse-primary: #466900;
+      --md-secondary: #e0eb5e;
+      --md-on-secondary: #505600;
+      --md-secondary-container: #5d6300;
+      --md-on-secondary-container: #f7ff95;
+      --md-secondary-fixed: #e0eb5e;
+      --md-on-secondary-fixed: #3e4300;
+      --md-on-secondary-fixed-variant: #5a6000;
+      --md-tertiary: #fff6ae;
+      --md-on-tertiary: #655d00;
+      --md-tertiary-container: #f7e953;
+      --md-on-tertiary-container: #5c5500;
+      --md-tertiary-fixed: #f7e953;
+      --md-on-tertiary-fixed: #484200;
+      --md-on-tertiary-fixed-variant: #665f00;
+      --md-error: #ff7351;
+      --md-on-error: #450900;
+      --md-error-container: #b92902;
+      --md-on-error-container: #ffd2c8;
     }
   }
 
@@ -75,23 +223,48 @@
   :root[data-theme="dark"] { @apply scheme-dark; }
 
   * { @apply box-border; }
+  html { @apply [font-variation-settings:"ROND"_30]; }
   a { @apply text-inherit underline-offset-[0.23em] hover:decoration-[0.13em]; }
-  :is(a, button, select) { @apply [-webkit-tap-highlight-color:transparent]; }
-  :focus-visible { @apply outline-2 outline-offset-4 outline-ink; }
-  ::selection { @apply bg-accent text-accent-ink; }
+  :is(a, button, select, summary) { @apply [-webkit-tap-highlight-color:transparent]; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-secondary; }
+  ::selection { @apply bg-primary-container text-on-primary-container; }
 
   :is(h1, h2, h3, p, figure) { @apply m-0; }
-  :is(h1, h2, h3) { @apply leading-[1.08] tracking-[-0.055em]; }
+  :is(h1, h2, h3) { @apply font-medium text-balance; }
+  code, kbd, pre { @apply font-mono; }
 }
 
 @utility shell {
-  @apply mx-auto w-[min(calc(100%_-_var(--spacing-gutter)*2),79rem)];
+  @apply mx-auto w-[min(calc(100%_-_var(--spacing-gutter)*2),80rem)];
 }
 
-@utility site-nav {
-  @apply flex flex-wrap items-center gap-[clamp(0.6rem,2.5vw,2rem)] text-sm/[1.6] font-[550] text-muted;
+/* State layer: an on-color overlay at the M3 hover / focus / pressed opacities. */
+@utility state-layer {
+  @apply relative isolate;
 
-  & > a {
-    @apply inline-flex min-h-11 items-center no-underline hover:text-ink hover:underline;
+  &::before {
+    @apply pointer-events-none absolute inset-0 -z-1 rounded-[inherit] bg-current opacity-0 transition-opacity duration-150 content-[''];
   }
+  &:hover::before { @apply opacity-8; }
+  &:focus-visible::before, &:active::before { @apply opacity-10; }
+}
+
+/* M3E buttons: round at rest, morph to a squarer corner while pressed. */
+@utility btn {
+  @apply state-layer inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[20px] border-0 px-4 text-label-l font-medium whitespace-nowrap no-underline transition-[border-radius] duration-360 ease-spatial-fast select-none active:rounded-sm;
+
+  & > svg { @apply size-5 shrink-0; }
+}
+@utility btn-m {
+  @apply h-14 rounded-[28px] px-6 text-title-m active:rounded-md;
+
+  & > svg { @apply size-6; }
+}
+@utility btn-filled { @apply bg-primary text-on-primary; }
+@utility btn-tonal { @apply bg-secondary-container text-on-secondary-container; }
+@utility btn-outlined { @apply text-on-surface-variant inset-ring inset-ring-outline-variant; }
+@utility btn-text { @apply px-3 text-primary; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }

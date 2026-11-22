@@ -37,20 +37,20 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:3000/privacy | grep -F 'Google account information' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/terms | grep -F 'Terms of service' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs | grep -F 'Documentation' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/getting-started | grep -F 'Getting started' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/core | grep -F 'top.remya.Core1' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/bar | grep -F 'gtk-layer-shell' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-capture | grep -F 'GPU Screen Recorder' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/launcher | grep -F 'remya-launcher-git' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings | grep -F 'remya-settings-git' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-locker | grep -F 'ext-session-lock-v1' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/changelog | grep -F 'Changelog' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/roadmap | grep -F 'Roadmap' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/components | grep -F 'Documentation components' >/dev/null
-          for path in changelog roadmap; do
-            headers=$(curl -sI "http://127.0.0.1:3000/$path" | tr -d '\r')
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/start | grep -F 'Get started' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/core/dbus-and-files | grep -F 'top.remya.Core1' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/bar/internals | grep -F 'gtk-layer-shell' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-capture | grep -F 'Screen Capture' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/launcher/install | grep -F 'remya-launcher-git' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings/install | grep -F 'remya-settings-git' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-locker | grep -F 'Screen Locker' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/release-notes | grep -F 'Release notes' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/roadmap | grep -F 'Roadmap' >/dev/null
+          for pair in changelog:/docs/start/release-notes roadmap:/docs/start/roadmap \
+            docs/changelog:/docs/start/release-notes docs/getting-started:/docs/start; do
+            headers=$(curl -sI "http://127.0.0.1:3000/${pair%%:*}" | tr -d '\r')
             printf '%s\n' "$headers" | grep -E '^HTTP/[0-9.]+ 301( |$)' >/dev/null
-            printf '%s\n' "$headers" | grep -iE "^location: (https?://[^/]+)?/docs/$path/?$" >/dev/null
+            printf '%s\n' "$headers" | grep -iE "^location: (https?://[^/]+)?${pair#*:}/?$" >/dev/null
           done
       - name: Publish the tested image
         id: publish

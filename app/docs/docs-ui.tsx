@@ -3,37 +3,59 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "./icons";
 
-type PageLink = {
-  slug: string; title: string; description: string; section: string;
+export type NavGroup = {
+  title: string;
+  audience: "user" | "developer";
+  pages: { href: string; title: string }[];
 };
-type SearchEntry = PageLink & { text: string };
+type SearchEntry = { href: string; title: string; description: string; context: string; text: string };
 
-export function DocsNavigation({
-  sections, pages,
-}: { sections: string[]; pages: PageLink[] }) {
-  const pathname = usePathname();
+
+export function DocsNavigation({ groups }: { groups: NavGroup[] }) {
+  const pathname = usePathname().replace(/\/$/, "");
+  const ordered = [...groups].sort(
+    (a, b) => Number(a.audience === "developer") - Number(b.audience === "developer"),
+  );
   return (
     <nav
-      aria-label="Documentation pages"
-      className="grid gap-5 pe-4 [@media(width<=760px)]:flex [@media(width<=760px)]:gap-[0.45rem] [@media(width<=760px)]:overflow-x-auto [@media(width<=760px)]:pe-0 [@media(width<=760px)]:pb-[0.3rem]"
+      aria-label="Pages in this collection"
+      className="grid gap-4 max-[760px]:-mx-4 max-[760px]:flex max-[760px]:gap-2 max-[760px]:overflow-x-auto max-[760px]:px-4 max-[760px]:pb-1"
     >
-      {sections.map((section) => (
-        <div className="grid gap-[0.1rem] [@media(width<=760px)]:contents" key={section}>
-          <p className="mb-[0.35rem] text-[0.72rem] font-[780] tracking-[0.08em] text-muted uppercase [@media(width<=760px)]:hidden">
-            {section}
-          </p>
-          {pages.filter((page) => page.section === section).map((page) => (
-            <Link
-              key={page.slug}
-              className="block rounded-lg px-[0.55rem] py-[0.38rem] text-[0.88rem] text-muted no-underline hover:bg-panel hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:font-[720] aria-[current=page]:text-accent-ink [@media(width<=760px)]:flex-none [@media(width<=760px)]:px-[0.7rem] [@media(width<=760px)]:py-[0.45rem] [@media(width<=760px)]:whitespace-nowrap"
-              href={"/docs/" + page.slug}
-              aria-current={pathname === "/docs/" + page.slug ? "page" : undefined}>
-              {page.title}
-            </Link>
-          ))}
-        </div>
-      ))}
+      {ordered.map((group, groupIndex) => {
+        const developer = group.audience === "developer";
+        const labelId = "docs-nav-group-" + groupIndex;
+        return (
+          <div
+            key={group.title}
+            role="group"
+            aria-labelledby={labelId}
+            className={`grid gap-0.5 ${developer ? "border-t border-outline-variant pt-4" : ""} max-[760px]:flex max-[760px]:gap-2 max-[760px]:border-t-0 max-[760px]:pt-0 ${developer ? `max-[760px]:border-s max-[760px]:ps-2` : ""}`}
+          >
+            <p
+              id={labelId}
+              className={`flex min-h-8 items-center gap-2 px-4 text-label-m font-medium text-on-surface-variant ${groupIndex === 0 && !developer ? "sr-only" : ""} max-[760px]:sr-only`}
+            >
+              {developer && <Icon name="code" className="size-4.5" />}
+              {group.title}
+            </p>
+            {group.pages.map((page) => {
+              const current = pathname === page.href;
+              return (
+                <Link
+                  key={page.href}
+                  href={page.href}
+                  aria-current={current ? "page" : undefined}
+                  className="state-layer flex min-h-11 items-center rounded-full px-4 text-label-l font-medium text-on-surface-variant no-underline transition-colors duration-200 ease-effects aria-[current=page]:bg-secondary-container aria-[current=page]:font-semibold aria-[current=page]:text-on-secondary-container max-[760px]:min-h-10 max-[760px]:flex-none max-[760px]:whitespace-nowrap max-[760px]:inset-ring max-[760px]:inset-ring-outline-variant max-[760px]:aria-[current=page]:inset-ring-0"
+                >
+                  {page.title}
+                </Link>
+              );
+            })}
+          </div>
+        );
+      })}
     </nav>
   );
 }
@@ -93,7 +115,7 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
 
   const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = (terms.length ? documents.filter((doc) => {
-    const search = [doc.title, doc.description, doc.section, doc.text]
+    const search = [doc.title, doc.description, doc.context, doc.text]
       .join(" ").toLocaleLowerCase();
     return terms.every((word) => search.includes(word));
   }) : documents).slice(0, 12);
@@ -101,7 +123,7 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
   return (
     <>
       <button
-        className="flex min-h-[2.4rem] min-w-[min(15rem,100%)] cursor-pointer items-center gap-[0.65rem] rounded-[0.6rem] border border-line bg-panel px-[0.68rem] py-[0.38rem] font-sans text-[0.78rem] text-muted hover:border-muted [@media(width<=570px)]:min-w-0"
+        className="state-layer flex h-12 min-w-[min(17rem,100%)] cursor-pointer items-center gap-3 rounded-full border-0 bg-surface-container-high ps-4 pe-2 text-body-l text-on-surface-variant [@media(width<=570px)]:min-w-0"
         type="button"
         onClick={() => {
           dialogRef.current?.showModal();
@@ -109,51 +131,53 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
         }}
         aria-haspopup="dialog"
       >
-        <span className="text-[1.3rem]/none" aria-hidden="true">⌕</span> Search docs
-        <kbd className="ms-auto rounded-[0.3rem] border border-line px-[0.35rem] py-[0.15rem] font-sans text-[0.68rem] [@media(width<=570px)]:hidden">
+        <Icon name="search" />
+        <span>Search docs</span>
+        <kbd className="ms-auto rounded-sm bg-surface-container-highest px-2 py-1 font-sans text-label-m font-medium [@media(width<=570px)]:hidden">
           Ctrl K
         </kbd>
       </button>
       <dialog
         ref={dialogRef}
-        className="mx-auto mt-[min(16vh,7rem)] mb-auto max-h-[75vh] w-[min(calc(100vw-2rem),38rem)] flex-col overflow-hidden rounded-[0.9rem] border border-line bg-panel p-0 text-ink shadow-[0_20px_65px_#0004] open:flex backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[#0008] [&:modal]:overscroll-contain"
+        className="mx-auto mt-[min(16vh,7rem)] mb-auto max-h-[75vh] w-[min(calc(100vw-2rem),40rem)] flex-col overflow-hidden rounded-xl border-0 bg-surface-container-high p-0 text-on-surface shadow-3 open:flex backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/40 [&:modal]:overscroll-contain"
         aria-label="Search documentation"
         onClose={() => setQuery("")}
         {...({ closedby: "any" } as Record<string, string>)}
       >
-        <div className="flex items-center gap-3 border-b border-line p-3">
+        <div className="flex items-center gap-2 border-b border-outline-variant py-2 ps-4 pe-2">
+          <Icon name="search" className="size-6 text-on-surface-variant" />
           <label className="sr-only" htmlFor="docs-search-input">Search docs</label>
           <input
             id="docs-search-input"
-            className="min-w-0 flex-1 border-0 bg-transparent p-[0.6rem] text-ink outline-none [font:inherit] focus-visible:outline-none"
+            className="h-12 min-w-0 flex-1 border-0 bg-transparent px-2 text-body-l text-on-surface outline-none placeholder:text-on-surface-variant focus-visible:outline-none"
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search documentation…"
+            placeholder="Search all documentation…"
             autoComplete="off"
           />
           <button
-            className="cursor-pointer rounded-[0.35rem] border border-line bg-transparent px-[0.55rem] py-[0.35rem] text-muted"
+            className="state-layer grid size-12 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-on-surface-variant"
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close search"
           >
-            Esc
+            <Icon name="close" />
           </button>
         </div>
-        <div className="grid max-h-[57vh] min-h-0 overflow-y-auto overscroll-contain p-2" aria-live="polite">
+        <div className="grid max-h-[57vh] min-h-0 gap-1 overflow-y-auto overscroll-contain p-2" aria-live="polite">
           {matches.length ? matches.map((doc) => (
             <Link
-              key={doc.slug}
-              className="grid gap-[0.15rem] rounded-[0.55rem] p-[0.8rem] no-underline hover:bg-paper focus-visible:bg-paper"
-              href={"/docs/" + doc.slug}
+              key={doc.href}
+              className="state-layer grid gap-0.5 rounded-lg px-4 py-3 no-underline focus-visible:bg-secondary-container focus-visible:text-on-secondary-container"
+              href={doc.href}
               onClick={() => dialogRef.current?.close()}
             >
-              <small className="text-muted">{doc.section}</small>
-              <strong className="text-[0.95rem]">{doc.title}</strong>
-              <span className="text-[0.83rem] text-muted">{doc.description}</span>
+              <small className="text-label-m font-medium text-primary">{doc.context}</small>
+              <strong className="text-title-m font-medium">{doc.title}</strong>
+              <span className="text-body-m text-on-surface-variant">{doc.description}</span>
             </Link>
-          )) : <p className="p-[0.8rem] text-[0.83rem] text-muted">No matching pages. Try another term.</p>}
+          )) : <p className="p-4 text-body-m text-on-surface-variant">No matching pages. Try another term.</p>}
         </div>
       </dialog>
     </>

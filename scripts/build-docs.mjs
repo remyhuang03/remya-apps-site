@@ -50,29 +50,60 @@ function enrichHeadings(html) {
   return { html: result, headings };
 }
 
-for (const page of manifest.pages) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug) || slugs.has(page.slug)) {
-    throw new Error("Invalid or duplicate docs slug: " + page.slug);
-  }
-  if (!/^[a-z0-9-]+\.typ$/.test(page.file)) {
-    throw new Error("Invalid docs filename: " + page.file);
-  }
-  slugs.add(page.slug);
-  const source = join(docsRoot, "content", page.file);
-  const compiled = join(output, page.slug + ".html");
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const collections = [];
+
+function compile(collection, page) {
+  const source = join(docsRoot, "content", collection, page.file);
+  const compiled = join(output, collection + "--" + page.slug + ".html");
   const run = spawnSync("typst", ["compile", "--root", docsRoot, "--features", "html", source, compiled], {
     cwd: root, stdio: "inherit",
   });
   if (run.error) throw new Error("Could not run Typst: " + run.error.message +
     "\nInstall Typst >= 0.15.1 (Arch: sudo pacman -S typst).");
-  if (run.status !== 0) throw new Error("Typst HTML export failed for " + page.file);
+  if (run.status !== 0) throw new Error("Typst HTML export failed for " + collection + "/" + page.file);
   const exported = readFileSync(compiled, "utf8");
   const body = exported.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
-  if (!body) throw new Error("Typst did not emit a complete HTML body: " + page.file);
-  const { html, headings } = enrichHeadings(body);
-  built.push({ ...page, html, headings, text: readableText(html).slice(0, 40000) });
-  console.log("docs: " + page.slug);
+  if (!body) throw new Error("Typst did not emit a complete HTML body: " + collection + "/" + page.file);
+  return enrichHeadings(body);
 }
 
-writeFileSync(join(output, "pages.json"), JSON.stringify({ version: 1, pages: built }, null, 2));
-console.log("Compiled " + built.length + " Typst documentation pages.");
+// Each collection is a standalone doc site; its page list lives next to its content.
+for (const entry of manifest.collections) {
+  if (!slugPattern.test(entry.slug) || slugs.has(entry.slug)) {
+    throw new Error("Invalid or duplicate docs collection: " + entry.slug);
+  }
+  slugs.add(entry.slug);
+  const { groups } = JSON.parse(readFileSync(join(docsRoot, "content", entry.slug, "pages.json"), "utf8"));
+  const pageSlugs = new Set();
+  for (const group of groups) {
+    if (group.audience !== "user" && group.audience !== "developer") {
+      throw new Error("Docs group audience must be user or developer: " + entry.slug + "/" + group.title);
+    }
+    for (const page of group.pages) {
+      if (!slugPattern.test(page.slug) || pageSlugs.has(page.slug)) {
+        throw new Error("Invalid or duplicate docs page: " + entry.slug + "/" + page.slug);
+      }
+      if (!/^[a-z0-9-]+\.typ$/.test(page.file)) {
+        throw new Error("Invalid docs filename: " + entry.slug + "/" + page.file);
+      }
+      pageSlugs.add(page.slug);
+      const { html, headings } = compile(entry.slug, page);
+      built.push({
+        ...page, collection: entry.slug, group: group.title, audience: group.audience,
+        html, headings, text: readableText(html).slice(0, 40000),
+      });
+      console.log("docs: " + entry.slug + "/" + page.slug);
+    }
+  }
+  if (!pageSlugs.has("index")) throw new Error("Docs collection needs an index page: " + entry.slug);
+  collections.push({
+    ...entry,
+    groups: groups.map(({ title, audience, pages }) => ({
+      title, audience, pages: pages.map(({ slug, title, description }) => ({ slug, title, description })),
+    })),
+  });
+}
+
+writeFileSync(join(output, "pages.json"), JSON.stringify({ version: 2, collections, pages: built }, null, 2));
+console.log("Compiled " + built.length + " Typst documentation pages in " + collections.length + " collections.");

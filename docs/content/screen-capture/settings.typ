@@ -1,0 +1,21 @@
+#import "/components.typ": *
+
+#title[Settings]
+
+Open Screen Capture settings from the *Settings* action of its app entry, or run:
+
+#raw("remya_screen_capture --settings", block: true, lang: "fish")
+
+= Recording
+
+Whether system audio, the microphone, and the mouse cursor are recorded by default.
+
+= Color picker
+
+- *After picking*: copy and open, copy only, or open only.
+- *Formats*: the default format, which formats you can cycle through, and uppercase output.
+- *History*: how many picked colors to keep (0–128).
+
+= Theme
+
+The Material theme is shared with your other Remy'a apps through #link("/docs/core")[Remy'a Core].

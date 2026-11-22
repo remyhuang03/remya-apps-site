@@ -1,0 +1,31 @@
+#import "/components.typ": *
+
+#title[Settings model]
+
+= Tiers
+
+Core splits configuration into three tiers so installing one app never silently changes unrelated desktop settings:
+
+#table(
+  columns: 3,
+  table.header([Tier], [Owner], [Persistence path]),
+  [System], [Feature crates (`display`, `input`, `network`, `power`, `sound`, ...)], [`$XDG_CONFIG_HOME/remya/system/`],
+  [Shared], [Material theme (`theme.toml`), wallpaper accent (`accent.toml`), AI endpoints (`ai.toml`)], [`$XDG_CONFIG_HOME/remya/shared/`],
+  [App], [Individual app registrations in `remya/apps/<id>.json`], [`$XDG_CONFIG_HOME/remya/<app>/settings.toml`],
+)
+
+= Managed on demand
+
+A system feature becomes *managed* only when its saved snapshot file exists: after `remya manage <feature>`, after opening its page in Settings, or after a successful `set` or `resolve`. Until then, `remyad` only observes live state and never writes Hyprland or system files on startup.
+
+When a managed feature's saved configuration differs from live desktop state, Core keeps both values, reports a conflict, and waits for an explicit decision: `resolve <feature> system` (adopt the live system value) or `resolve <feature> settings` (apply the saved value).
+
+Values that change naturally always follow live state: volume, mute, default audio devices, Wi-Fi radio, VPN/hotspot state, CUPS queues and autostart entries.
+
+= App-owned preferences
+
+Apps register strict Draft 2020-12 JSON Schemas in `$XDG_DATA_HOME/remya/apps/<id>.json`. Core:
+
+- validates writes atomically and rejects JSON `null` values;
+- computes a SHA-256 revision for each value;
+- supports `Replace(id, json, revision)`, so concurrent editors detect conflicts instead of silently overwriting another window.

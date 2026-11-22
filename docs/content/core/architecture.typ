@@ -1,0 +1,18 @@
+#import "/components.typ": *
+
+#title[Architecture]
+
+Core is the shared backend for every Remy'a app on Arch Linux and Hyprland (Rust 2024, D-Bus, Dart CLI). Every app talks directly to the versioned session D-Bus API `top.remya.Core1` at `/top/remya/Core1` rather than depending on another GUI app. This keeps Bar, Screen Capture, Launcher and Settings decoupled.
+
+#warning[
+  Core is in Beta. Interfaces and configuration keys can change between releases.
+]
+
+= Components
+
+- *`remyad`*: the resident Rust daemon (no Flutter). Started by `top.remya.core.service` under `graphical-session.target`, or on demand through D-Bus activation (`top.remya.Core1.service`).
+- *`remya`*: the command-line interface, compiled from Dart, with full operation parity with `top.remya.Core1`. See the #link("/docs/core/cli")[CLI reference].
+- *`remya-core-update`*: a dedicated root updater (`upgrade [--include-held]`). It runs a single fixed `pacman -Syu` via `pkexec` and does not expose arbitrary commands or package installation.
+- *Client packages*: `packages/remya_client`, a pure Dart D-Bus client; and `packages/remya_ui`, the shared Material theme controller, identity assets and MD3E settings UI components.
+
+Core also persists the shared Material theme. See #link("/docs/core/settings-model")[Settings model] for how settings are stored and #link("/docs/core/dbus-and-files")[D-Bus & files] for paths.

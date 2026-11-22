@@ -15,8 +15,10 @@ pnpm dev
 ```
 
 The development server serves `/`, `/privacy`, `/terms`, and `/docs` at
-`http://localhost:3000`. In production NGINX, `/changelog` and `/roadmap`
-redirect permanently to `/docs/changelog` and `/docs/roadmap`.
+`http://localhost:3000`. In production NGINX permanently redirects the old
+single-page docs URLs (`/changelog`, `/roadmap`, `/docs/changelog`,
+`/docs/roadmap`, `/docs/getting-started`, `/docs/components`) into the new
+collections.
 
 ```sh
 docker build -t remya-apps-site .
@@ -34,18 +36,23 @@ and sends its digest over SSH to the server's deployment command. See the
 
 The site uses the supplied Remy'a Apps brand mark and artwork from the
 Remy'a app repositories. The monochrome desktop wallpaper was generated with
-ImageGen. The [asset notice](public/notices/remya-assets.txt) and the
-[Inter font license](public/notices/inter-OFL.txt) are included with the site.
+ImageGen. The [asset notice](public/notices/remya-assets.txt) is included
+with the site. Text uses Google Sans Flex (SIL Open Font License 1.1), which
+`next/font` downloads at build time and self-hosts.
 
 ## Typst documentation
 
 User documentation is authored in Typst and published at
-[apps.remya.top/docs](https://apps.remya.top/docs). Every Remy'a application has
-its own standalone main documentation page (`/docs/core`, `/docs/bar`,
-`/docs/screen-capture`, `/docs/launcher`, `/docs/settings`, and
-`/docs/screen-locker`), while release history and plans live inside Docs at
-`/docs/changelog` and `/docs/roadmap`. The Next.js static export owns the pages,
-navigation, and deployment.
+[apps.remya.top/docs](https://apps.remya.top/docs). Docs are split into
+collections, each a small standalone doc site: `start` (suite-wide guide,
+release notes, roadmap), one per app (`bar`, `screen-capture`, `launcher`,
+`settings`, `screen-locker`) and `core` (the shared platform service).
+`docs/manifest.json` lists the collections; each
+`docs/content/<collection>/pages.json` lists its pages in a **Guide** group
+(`audience: "user"`, plain language, no implementation jargon) and a
+**For developers** group (`audience: "developer"`: CLI, D-Bus, files,
+internals). Pages are served at `/docs/<collection>/<page>`, with `index` at
+`/docs/<collection>`.
 
 `docs/apps.json` is the single source of truth for app stages, current versions,
 release dates, Core requirements, AUR package names, release archives, and

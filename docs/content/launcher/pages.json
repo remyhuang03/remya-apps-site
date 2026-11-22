@@ -1,0 +1,18 @@
+{ "groups": [
+  { "title": "Guide", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "What Launcher does and where it stands today." },
+    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Launcher and turn on its background helpers." },
+    { "slug": "shortcuts", "file": "shortcuts.typ", "title": "Set up shortcuts", "description": "Open Launcher with a tap of Super and clipboard history with Super+V." },
+    { "slug": "search", "file": "search.typ", "title": "Search & launch", "description": "Find and open apps, files, websites and windows from one search box." },
+    { "slug": "calculator", "file": "calculator.typ", "title": "Calculator", "description": "Do math, unit and currency conversions right in the launcher." },
+    { "slug": "emoji", "file": "emoji.typ", "title": "Emoji & symbols", "description": "Search emoji and symbols offline and copy or paste them." },
+    { "slug": "clipboard", "file": "clipboard.typ", "title": "Clipboard history", "description": "Browse, pin and reuse everything you copied." },
+    { "slug": "settings", "file": "settings.typ", "title": "Settings", "description": "Adjust clipboard, emoji, file search, web and theme options." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Changelog", "description": "What changed in each Launcher release." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "What's next", "description": "Features already finished for the next release." }
+  ] },
+  { "title": "For developers", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Command line", "description": "Every command-line option Launcher accepts." },
+    { "slug": "internals", "file": "internals.typ", "title": "Configuration & internals", "description": "Background services, clipboard storage, dependencies and tech stack." }
+  ] }
+] }
