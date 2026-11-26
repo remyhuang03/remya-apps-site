@@ -65,12 +65,53 @@ export default function Privacy() {
       <p>
         Remy&apos;a Apps does not send Google account, Calendar or Tasks data to
         this website or to Remy&apos;a servers. We do not sell this data, use it
-        for advertising or share it with advertisers or data brokers.
+        for advertising or share it with advertisers or data brokers, and we do
+        not use Google Workspace API data to develop, improve or train
+        generalized or non-personalized AI or machine-learning models.
         Remy&apos;a Apps&apos; use of information received from Google APIs
         adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">
           Google API Services User Data Policy
         </a>, including its Limited Use requirements.
       </p>
+
+      <h2>Data protection and security</h2>
+      <p>
+        Security procedures and technical safeguards are in place to protect the
+        confidentiality and integrity of your Google user data:
+      </p>
+      <ul>
+        <li>
+          <strong>Encryption in transit:</strong> All communication between
+          your desktop and Google OAuth, OpenID Connect, Calendar and Tasks APIs
+          is encrypted using HTTPS/TLS directly to fixed Google endpoints,
+          without passing through Remy&apos;a Apps servers.
+        </li>
+        <li>
+          <strong>OAuth authorization safeguards:</strong> Desktop sign-in uses
+          a temporary local loopback callback (<code>127.0.0.1</code>), a
+          cryptographically random <code>state</code> parameter, PKCE (
+          <code>S256</code>) and OpenID Connect <code>nonce</code> and ID token
+          verification to protect the authorization flow.
+        </li>
+        <li>
+          <strong>Encrypted credential storage and token handling:</strong>{" "}
+          OAuth refresh tokens, account identifiers, email addresses and granted
+          scopes are stored in your operating system&apos;s encrypted Secret
+          Service keyring (<code>libsecret</code>). Short-lived access tokens
+          are held only in memory and are cleared when an authorization grant is
+          replaced or disconnected. Tokens are never written to settings files,
+          exposed in API responses or D-Bus signals, or recorded in logs.
+        </li>
+        <li>
+          <strong>Local cache isolation and access control:</strong> Offline
+          caches for Calendar snapshots, profile pictures and Tasks are stored
+          in private, user-only directories (<code>0700</code> permissions)
+          separated by OAuth client and Google account identifier. Because
+          Remy&apos;a Apps runs locally on your device with no backend servers
+          storing your Google data, Remy&apos;a Apps developers and third
+          parties have no access to your sensitive Google user data.
+        </li>
+      </ul>
 
       <h2>Disconnecting and deleting local data</h2>
       <p>
