@@ -12,7 +12,7 @@ Remy'a Screen Capture puts screenshots, scrolling capture, an annotation editor,
 
 - *Every kind of screenshot*: a custom region, a single window, the whole screen, or a long page captured by scrolling automatically.
 - *Nothing slips away*: the screen freezes the moment you press the shortcut, so menus and hover effects stay in the shot.
-- *Built-in editor*: annotate, crop, then copy or save without leaving the app.
+- *Built-in tools & editor*: annotate, crop, or scan QR codes in a selected area, then copy or save without leaving the app.
 - *Screen recording*: record with system audio and microphone, draw on screen while recording, then trim and export to MP4, WebM, GIF or MKV.
 - *Color picker*: magnify any pixel and copy it in nine color formats.
 

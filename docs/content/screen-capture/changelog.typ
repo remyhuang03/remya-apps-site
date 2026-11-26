@@ -2,6 +2,15 @@
 
 #title[Changelog]
 
+= v0.4.0 · 2026-11-27 · #badge("beta", "Beta")
+
+- Optional fast startup (`resident-startup`, enabled by default) via `top.remya.screen_capture.gui.service` (`--background`) so capture overlays open immediately.
+- Left-drag selections now offer both *Copy* (`Ctrl+C`) and *Edit* (`Enter`), while right-drag selections and right-clicks open selection tools with *Scan QR* (copies decoded text and offers to open `http`/`https` links).
+- Sharp multi-output previews, separated color picker mode, and region drags confined to the starting display.
+- Pointer hints beside the loupe in region mode, immediate `Esc` handling on overlay focus, resize cursors on editor selection handles, Hyprland named workspace support, and a handle for the docked recording toolbar.
+- Settings updated to use unified MD3E choice controls from `remya_ui` (requires Remy'a Core `v0.3.0`).
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[Release notes on GitHub]
+
 = v0.3.0 · 2026-11-18 · #badge("beta", "Beta")
 
 - The shared Material theme is now applied before the capture, editor and settings windows appear.

@@ -1,9 +1,9 @@
 { "groups": [
   { "title": "Guide", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "An early design preview of the Remy'a lock screen, not yet usable for locking." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "What's next", "description": "What needs to happen before Screen Locker can lock your screen." }
+    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "UI preview and opt-in Wayland session-lock candidate for Hyprland, not yet approved for daily-use locking." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "What's next", "description": "Physical pilot checks and release gates remaining before public Screen Locker release." }
   ] },
   { "title": "For developers", "audience": "developer", "pages": [
-    { "slug": "internals", "file": "internals.typ", "title": "Internals", "description": "Tech stack, preview flags, and what is missing for real session locking." }
+    { "slug": "internals", "file": "internals.typ", "title": "Internals", "description": "Tech stack, preview flags, secure-lock architecture, PAM policy, and remaining release gates." }
   ] }
 ] }

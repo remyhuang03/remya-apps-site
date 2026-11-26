@@ -6,7 +6,7 @@ To control Bar from your keyboard, add the bindings below to your Hyprland confi
 
 = Keybindings
 
-#kbd("Super") + #kbd("A") toggles the Quick Settings sidebar. The media and brightness keys on your keyboard change volume and brightness and show Bar's pop-up; they also work while the screen is locked, and volume and brightness repeat while held.
+#kbd("Super") + #kbd("A") toggles the Quick Settings sidebar. The media and brightness keys on your keyboard change volume and brightness and show Bar's pop-up; they also work while the screen is locked, and volume and brightness repeat while held. You can also drag the volume and brightness pop-up sliders directly with the mouse.
 
 ```lua
 local barShortcutSignal = 'gdbus emit --session --object-path /top/remya/bar --signal top.remya.bar.Shortcuts.'

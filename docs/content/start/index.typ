@@ -23,7 +23,7 @@ Every app also needs *Remy'a Core*. You don't choose it like the apps above: it 
 = Maturity
 
 #note[
-  The suite is young and maturity varies by app. Core, Bar and Screen Capture are in *Beta*. Launcher and Settings are *Dev* previews. Screen Locker is a private *Preview* with no public release. Expect rough edges, and always install or update Core before the apps.
+  The suite is young and maturity varies by app. Core, Bar, Screen Capture and Launcher are in *Beta*. Settings is a *Dev* preview. Screen Locker is a private *Preview* with no public release. Expect rough edges, and always install or update Core before the apps.
 ]
 
 = Next steps

@@ -1,6 +1,6 @@
 { "groups": [
   { "title": "Guide", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "A fluid status bar for Hyprland with workspaces, media, system stats, notifications and Quick Settings." },
+    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "A fluid status bar for Hyprland with workspaces, media, system stats, weather, calendar, tasks, notifications and Quick Settings." },
     { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Bar from the AUR or a release archive and choose whether it starts automatically." },
     { "slug": "shortcuts", "file": "shortcuts.typ", "title": "Set up shortcuts", "description": "Add Hyprland keybindings for Quick Settings, volume and brightness." },
     { "slug": "using-bar", "file": "using-bar.typ", "title": "Using Bar", "description": "What each part of the bar shows and what its panels, Quick Settings and pop-ups can do." },

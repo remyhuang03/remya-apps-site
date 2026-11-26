@@ -2,6 +2,18 @@
 
 #title[Changelog]
 
+= v0.3.0 · 2026-11-27 · #badge("beta", "Beta")
+
+- *Weather*: added a weather bar item and forecast panel with hourly and 7-day forecasts, saved locations, unit settings and weather-matched colors.
+- *Calendar & Tasks in the clock card*: added read-only Google Calendar integration (month, week and agenda views with meeting links) and Google Tasks integration (*Working on*, *Today* and *Upcoming* views with task completion and undo; full editing opens Google Tasks in the browser).
+- *Google account*: added optional Google account sign-in and profile picture sync in *Settings → Account*.
+- *Layout settings*: redesigned Layout settings with row-by-row pill arrangement, live pill previews, per-card hover or click triggers, and configurable System card refresh rate and graph history range.
+- *Notifications*: redesigned grouped notification history and desktop alerts, added left or right popup placement, and added an option to clear critical notifications with Clear All.
+- *OSD & dimming*: added mouse dragging for volume and brightness pop-up sliders, and scoped software dimming to the selected output.
+- *Quick Settings & keyboard*: added dark mode, airplane mode, power saver, mic mute and #link("/docs/launcher")[Launcher] clipboard tools to Quick Settings, and added Launcher *Characters* and *Clipboard* buttons to the on-screen keyboard.
+- *Breaking change*: replaced the `remya-bar.tasks` preference with `remya-bar.tasks-clock` as Tasks moved into the clock card.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[Release notes]
+
 = v0.2.1 · 2026-11-18 · #badge("beta", "Beta")
 
 - Volume, mute and brightness pop-ups now show while an app is fullscreen.

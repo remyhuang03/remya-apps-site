@@ -24,7 +24,7 @@ Notification history is stored in SQLite.
 - *Required*: `gtk-layer-shell` (dynamically linked, LGPL), `wayland`, `libxkbcommon`, `sqlite`, `inter-font`, `noto-fonts-cjk`, `networkmanager`, `bluez`, and Remy'a Core.
 - *Optional*: `nvidia-utils` (`libnvidia-ml.so.1`, used through NVML for NVIDIA GPU metrics) and `codexbar-cli` (the `codexbar` binary, for AI quota rings).
 
-Other integrations: media uses MPRIS; the tray is a native StatusNotifierItem (SNI) host and DBusMenu client; software dimming uses `hyprsunset`.
+Other integrations: media uses MPRIS; the tray is a native StatusNotifierItem (SNI) host and DBusMenu client; software dimming uses `hyprsunset`; Google Calendar, Google Tasks and Google profile picture sync use Core's Google OAuth integration.
 
 = Command line
 
@@ -37,10 +37,13 @@ Opens the settings window, optionally on a specific page:
   table.header([Page ID], [Page]),
   [`layout`], [Layout],
   [`osd`], [On-screen display (includes minimum `hyprsunset` gamma)],
+  [`weather`], [Weather],
+  [`calendar`], [Calendar],
   [`notifications`], [Notifications],
-  [`ai-ring`], [AI ring],
+  [`ai-ring`], [AI quota rings],
+  [`tasks`], [Tasks],
   [`material-theme`], [Shared Material theme (synced via Core)],
-  [`account`], [Shared profile picture],
+  [`account`], [Google account and shared profile picture],
 )
 
 = Shortcut signals

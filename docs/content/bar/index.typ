@@ -2,21 +2,23 @@
 
 #title[Remy'a Bar]
 
-Remy'a Bar is a fluid status bar for Hyprland. It sits at the top or bottom of every monitor and puts your workspaces, the current window, media, system stats, the clock, notifications and tray icons in one place. Point at an item to get a detailed panel; open Quick Settings for network, Bluetooth, sound and more.
+Remy'a Bar is a fluid status bar for Hyprland. It sits at the top or bottom of every monitor and puts your workspaces, the current window, media, system stats, weather, the clock, notifications and tray icons in one place. Point at or click an item to get a detailed panel; open Quick Settings for network, Bluetooth, sound and more.
 
 #warning[
-  Bar is in *Beta*. It needs #link("/docs/core")[Remy'a Core] installed, which runs quietly in the background and keeps your theme and settings in sync with other Remy'a apps.
+  Bar is in *Beta*. It needs #link("/docs/core")[Remy'a Core] installed, which runs quietly in the background and keeps your theme, Google account and settings in sync with other Remy'a apps.
 ]
 
 = Highlights
 
 - *Workspaces at a glance*: see which workspaces are in use, which apps are open on them, and which need your attention.
 - *Media controls* for whatever is playing, with album-art colors, a seek bar and a volume slider.
-- *Live system stats*: CPU, memory, network and GPU usage, with history graphs.
-- *Quick Settings sidebar*: network, Bluetooth, audio, night light, Do Not Disturb, power actions, screenshot and recording shortcuts, and an on-screen keyboard.
-- *Volume and brightness pop-ups* that stay visible even over fullscreen apps.
-- *Notification history* that survives restarts, with Do Not Disturb and quiet hours.
-- *Top or bottom placement*, with a shared Material theme across all Remy'a apps.
+- *Live system stats*: CPU, memory, network and GPU usage, with configurable refresh rate and history graphs.
+- *Weather*: current conditions in the bar and an hourly or 7-day forecast panel with saved locations.
+- *Clock, Calendar & Tasks*: month, week and agenda views with optional read-only Google Calendar events and Google Tasks integration.
+- *Quick Settings sidebar*: network, Bluetooth, audio, night light, dark mode, Do Not Disturb, airplane mode, power saver, mic mute, power actions, screenshot, recording and Launcher clipboard shortcuts, and an on-screen keyboard.
+- *Volume and brightness pop-ups* with draggable sliders that stay visible even over fullscreen apps.
+- *Notification history* that survives restarts, with grouped alerts, left or right popup placement, Do Not Disturb and quiet hours.
+- *Top or bottom placement*, row-by-row layout customization, and a shared Material theme across all Remy'a apps.
 
 = Who it's for
 

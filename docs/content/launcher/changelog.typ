@@ -2,6 +2,17 @@
 
 #title[Changelog]
 
+= v0.1.0 · 2026-11-27 · #badge("beta", "Beta")
+
+- First Beta release, built against Remy'a Core `v0.3.0`.
+- Configurable resident startup (`--background` and `top.remya.launcher.gui.service`), controlled by *Startup mode* in Settings.
+- Direct Chars entry point (`remya_launcher --characters` and #kbd("Ctrl") + #kbd("8")) with unified *All*, *Emoji* and *Symbols* filters.
+- Chemistry calculations in Calculator: molar mass and concentration conversions.
+- Aligned scope shortcuts and navigation (#kbd("Ctrl") + #kbd("1") for All, #kbd("Ctrl") + #kbd("2") for Apps, #kbd("Ctrl") + #kbd("8") for Chars; #kbd("Right") for file path and URL completion; #kbd("Tab") to cycle Web search engines).
+- Persistent Web history favicons across sessions.
+- Unified Material Design 3 Expressive choice controls in Files and Web settings.
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[Release notes on GitHub]
+
 = v0.1.0-dev.20261118.0 · 2026-11-18 · #badge("dev", "Dev")
 
 - First versioned development release.

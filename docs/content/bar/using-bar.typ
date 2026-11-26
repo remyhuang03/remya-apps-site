@@ -11,24 +11,26 @@ Bar appears on every connected monitor, at the top or bottom edge. It adjusts by
 - *System resources*: live CPU, memory, network and GPU usage, including NVIDIA cards.
 - *Clock & notifications*: time and date (seconds optional) and a count of unread notifications.
 - *Tray*: icons and menus from apps running in the background. Apps you rarely need can be folded away.
+- *Weather*: current weather icon, temperature, or both, optionally colored to match the conditions.
 - *Battery & AI usage*: charge status and usage rings for your AI subscriptions (needs the optional `codexbar-cli`).
 
 = Panels
 
-Point at a bar item to open a detailed panel next to it:
+Point at a bar item (or click it, if you choose click-to-open in Layout settings) to open a detailed panel next to it:
 
-- *System monitor*: CPU, GPU and memory use, and a 60-second network traffic graph.
-- *Date & time*: a large clock, world time zones, week numbers and a monthly calendar.
+- *System monitor*: CPU, GPU and memory use, and a network traffic graph with configurable refresh rate and history range.
+- *Date & time*: a large clock, week numbers, monthly and weekly calendars, an optional read-only Google Calendar agenda with meeting links, and optional Google Tasks (*Working on*, *Today* and *Upcoming* views where you can check off or undo tasks, or open Google Tasks in the browser for full edits).
+- *Weather*: hourly and 7-day forecasts with saved locations, wind, precipitation and weather-matched appearance.
 - *Media*: colors matched to the album art, a seek bar and a volume slider.
 - *Battery & power*: charge level, power draw, battery health and cycle count, and power-profile switching.
 - *AI usage*: per-provider session and weekly limits, time until they reset, and daily usage charts.
 
 = Quick Settings
 
-Press #kbd("Super") + #kbd("A") (after you #link("/docs/bar/shortcuts")[set up shortcuts]) to open the Quick Settings sidebar. It has network, Bluetooth, audio, night light, Do Not Disturb, power actions, a keep-awake toggle, shortcuts for screenshots, screen recording and the color picker, and an on-screen keyboard.
+Press #kbd("Super") + #kbd("A") (after you #link("/docs/bar/shortcuts")[set up shortcuts]) to open the Quick Settings sidebar. It has network, Bluetooth, audio, night light, dark mode, Do Not Disturb, airplane mode, power saver, mic mute, power actions, a keep-awake toggle, shortcuts for screenshots, screen recording, the color picker and #link("/docs/launcher")[Launcher] clipboard history, and an on-screen keyboard (which also includes *Characters* and *Clipboard* buttons from Launcher).
 
 = Volume, brightness & notifications
 
-- *Volume pop-up*: shows each change as you press the volume keys. You can boost volume up to 150%.
-- *Brightness pop-up*: works with both real screen backlights and software dimming, and stays visible over fullscreen apps.
-- *Notifications*: your history is kept across restarts. Do Not Disturb silences pop-ups, and you can clear everything with one click.
+- *Volume pop-up*: shows each change as you press the volume keys, or drag the slider directly with the mouse. You can boost volume up to 150%.
+- *Brightness pop-up*: works with both real screen backlights and output-scoped software dimming, supports mouse dragging, and stays visible over fullscreen apps.
+- *Notifications*: your history is kept across restarts in grouped cards, alerts can appear on the left or right side of the screen, Do Not Disturb silences pop-ups, and Clear All can optionally remove critical notifications too.

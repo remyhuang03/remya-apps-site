@@ -11,13 +11,15 @@ Since `v0.2.0`, recording and color picker preferences live in Remy'a Core under
   table.header([Page ID], [Keys]),
   [`recording`], [Default toggles for system audio, microphone, and cursor capture.],
   [`color-picker`], [Pick action (`copyAndOpen`, `copyOnly`, `openOnly`), default format, enabled formats list, uppercase formatting, history size (0–128).],
+  [`startup`], [Startup mode (`resident-startup` boolean, default `true`), controlling whether `top.remya.screen_capture.gui.service` stays warm in the background.],
   [`material-theme`], [Shared Material theme synced through #link("/docs/core")[Remy'a Core].],
 )
 
 = Capture pipeline
 
-- *Freeze on launch*: the desktop is frozen while the overlay initializes, so transient UI is captured.
+- *Freeze on launch*: the desktop is frozen while the overlay initializes, so transient UI is captured, with sharp multi-output previews.
 - *Scrolling capture*: auto-scrolling through `zwlr_virtual_pointer_v1`, with PNG stitching done in Rust.
+- *QR scanning*: QR code decoding in Rust using `rqrr`.
 - *Recording*: GPU Screen Recorder backend.
 - *Video editor*: `libmpv` for frame-accurate preview and `ffmpeg` for trimming and export.
 - *Clipboard*: Wayland clipboard via `wl-clipboard`.
@@ -31,9 +33,9 @@ Since `v0.2.0`, recording and color picker preferences live in Remy'a Core under
   [Recording and video editor], [`gpu-screen-recorder`, `ffmpeg`, `mpv`, `libepoxy`],
 )
 
-= Background service (unreleased)
+= Background service
 
-On `main` after `v0.3.0`, an optional `top.remya.screen_capture.gui.service` keeps a warm process running (`--background`) so overlays appear instantly. It respects an explicit user toggle (the `startup` preference).
+An optional `top.remya.screen_capture.gui.service` user unit keeps a warm process running (`--background`) so overlays appear immediately. It is enabled by default and respects the `resident-startup` preference on the `startup` settings page.
 
 = Tech stack
 

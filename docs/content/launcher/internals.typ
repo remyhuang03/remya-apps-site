@@ -9,6 +9,7 @@ Pages registered for `remya_launcher --settings <page>` (also shown under *Setti
 #table(
   columns: 2,
   table.header([Page ID], [Options]),
+  [`startup`], [Startup mode: *On demand* (exit on close) or *Fast startup* (resident background window).],
   [`clipboard`], [Enable history, max unpinned items (1–5000), retention days (1–365).],
   [`emoji`], [`Ctrl+Enter` paste into the previous Hyprland window; recent emoji list.],
   [`files-search`], [Search roots and exclusions.],
@@ -27,7 +28,7 @@ Pages registered for `remya_launcher --settings <page>` (also shown under *Setti
   table.header([Unit], [Role]),
   [`top.remya.launcher.apps.service`], [Background installed-apps index.],
   [`top.remya.launcher.clipboard.service`], [Wayland clipboard watcher (`remya-launcher-clipboard`).],
-  [`top.remya.launcher.gui.service`], [Unreleased: resident GUI (`--background`) for instant toggle, controlled by the `startup` preference.],
+  [`top.remya.launcher.gui.service`], [Prewarmed resident GUI (`--background`) for instant toggle, controlled by the `resident-startup` preference.],
 )
 
 = Clipboard daemon
@@ -41,13 +42,13 @@ Pages registered for `remya_launcher --settings <page>` (also shown under *Setti
 = Search backends
 
 - *Files*: content search uses `ripgrep`; the *Copy file* action uses `wl-copy` from `wl-clipboard`.
-- *Web*: local index of Firefox and Chromium history and bookmarks, built only for opted-in profiles.
-- *Calculator*: `fend-core`; exchange rates from the ECB (opt-in).
+- *Web*: local index of Firefox and Chromium history and bookmarks (with persistent favicons), built only for opted-in profiles.
+- *Calculator*: `fend-core` with chemistry molar mass and concentration conversions; exchange rates from the ECB (opt-in).
 - *Characters*: offline Emoji 18.0 data in 7 languages plus a Symbols catalog.
 
 = Dependencies
 
-- *Required*: Remy'a Core `v0.2.0`, `gtk-layer-shell`, `inter-font`.
+- *Required*: Remy'a Core `v0.3.0`, `gtk-layer-shell`, `inter-font`.
 - *Optional*: `ripgrep`, `wl-clipboard`.
 
 = Tech stack

@@ -4,6 +4,37 @@
 
 Release history across the whole suite, newest first. Each app also has its own changelog: #link("/docs/core/changelog")[Core], #link("/docs/bar/changelog")[Bar], #link("/docs/screen-capture/changelog")[Screen Capture], #link("/docs/launcher/changelog")[Launcher], #link("/docs/settings/changelog")[Settings].
 
+= 2026-11-27
+
+== Remy'a Screen Capture v0.4.0 · #badge("beta", "Beta")
+
+- Optional resident startup (`--background`) and a new *Startup* settings page.
+- Sharper multi-output previews, a dedicated color-picker mode, display-confined region dragging with pointer hints beside the loupe, quick *Copy* / *Edit* / *Scan QR* actions after selecting, and a docked recording toolbar handle.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[Release notes] · #link("/docs/screen-capture")[Screen Capture docs]
+
+== Remy'a Launcher v0.1.0 · #badge("beta", "Beta")
+
+- Graduated from Dev to Beta, with prebuilt and source AUR packages (`remya-launcher-bin`, `remya-launcher`).
+- Configurable resident startup (`top.remya.launcher.gui.service`), direct Characters mode (`--characters`), chemistry molar mass and concentration calculations, persistent web history favicons, and unified MD3E settings controls.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[Release notes] · #link("/docs/launcher")[Launcher docs]
+
+== Remy'a Bar v0.3.0 · #badge("beta", "Beta")
+
+- Weather pill and forecast panel, read-only Google Calendar and Google Tasks inside the clock card, and optional Google account and avatar sync.
+- Redesigned row-based Layout settings, System card refresh/history options, redesigned grouped notifications with alert-side choice and clear-critical action, draggable volume/brightness OSD sliders with output-scoped dimming, and Quick Settings / on-screen keyboard shortcuts to Launcher.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[Release notes] · #link("/docs/bar")[Bar docs]
+
+== Remy'a Settings v0.1.0-dev.20261126.0 · #badge("dev", "Dev")
+
+- Adopted unified MD3E choice controls from `remya_ui`, synced camera preview dependencies with Core `v0.3.0`, and added NixOS development shell support.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[Release notes] · #link("/docs/settings")[Settings docs]
+
+== Remy'a Core v0.3.0 · #badge("beta", "Beta")
+
+- Shared Google account authorization stored in the system keyring, Google avatar sync, and read-only Google Calendar and Google Tasks support in the daemon, D-Bus API, and CLI.
+- Output-scoped display dimming with safe brightness floors and unified MD3E choice controls in `remya_ui`.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[Release notes] · #link("/docs/core")[Core docs]
+
 = 2026-11-18
 
 == Remy'a Bar v0.2.1 · #badge("beta", "Beta")

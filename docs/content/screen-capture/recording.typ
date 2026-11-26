@@ -6,7 +6,7 @@
 
 Press your recording shortcut, choose the area to record, and start. Press the same shortcut again to stop. Recording is designed to have little impact on performance.
 
-You can record system audio, your microphone, and the mouse cursor. Set the defaults in #link("/docs/screen-capture/settings")[Settings] and switch them in the recording toolbar.
+You can record system audio, your microphone, and the mouse cursor. Set the defaults in #link("/docs/screen-capture/settings")[Settings] and switch them in the recording toolbar. When docked, the toolbar shows a handle so you can drag it back out.
 
 = Draw while recording
 

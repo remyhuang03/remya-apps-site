@@ -2,6 +2,14 @@
 
 #title[Changelog]
 
+= v0.3.0 · 2026-11-27 · #badge("beta", "Beta")
+
+- Shared Google account service: PKCE S256 + OpenID Connect desktop OAuth flow with tokens stored in the Secret Service keyring (`libsecret`), optional profile picture sync, read-only Google Calendar snapshots, and Google Tasks read/write.
+- Per-output display dimming isolation via `hyprsunset`, and an opt-in `REMYA_BACKLIGHT_RAW_ONE` environment variable for panels verified at raw backlight `1`.
+- Unified MD3E choice controls (`SettingsSegmentedButton` and `SettingChoice`) in `remya_ui`.
+- NixOS development shells (`shell.nix`, `nix/flutter-shell.nix`) and debugging guide.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[Release notes]
+
 = v0.2.0 · 2026-11-18 · #badge("beta", "Beta")
 
 - Shared Material theme and profile picture, editable from any Remy'a app.

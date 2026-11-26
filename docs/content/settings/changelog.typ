@@ -2,7 +2,13 @@
 
 #title[Changelog]
 
-= v0.1.0-dev.20261118.0 · 2026-11-18 · #badge("dev", "Dev")
+= v0.1.0-dev.20261126.0 · 2026-11-26 · #badge("dev", "Dev")
+
+- Unified Material Design 3 Expressive segmented buttons and option lists across settings pages using `remya_ui`.
+- Synced camera preview dependencies with Remy'a Core and added a NixOS debug environment (`shell.nix`).
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[Release on GitHub]
+
+= v0.1.0-dev.20261118.0 · 2026-11-18
 
 - Shared Material theme and profile picture editing, kept in sync with Bar.
 - Choose which display a touchscreen controls, under *Bluetooth & devices*.

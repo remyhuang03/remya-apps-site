@@ -16,6 +16,10 @@ Whether system audio, the microphone, and the mouse cursor are recorded by defau
 - *Formats*: the default format, which formats you can cycle through, and uppercase output.
 - *History*: how many picked colors to keep (0–128).
 
+= Startup
+
+Choose between *Fast startup* (default) and *On demand*. Fast startup keeps Screen Capture ready in the background so capture overlays open immediately.
+
 = Theme
 
 The Material theme is shared with your other Remy'a apps through #link("/docs/core")[Remy'a Core].

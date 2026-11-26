@@ -7,15 +7,18 @@ Every D-Bus method on `top.remya.Core1` has a matching `remya` subcommand. Outpu
 #table(
   columns: 2,
   table.header([Command], [Purpose]),
-  [`remya get <key>`], [Read `theme`, `catalog`, `page:<id>`, `configuration`, `display`, `night-light`, `hostname`, `date-time`, `network`, `background`, `fonts`, `system-information`, `about`, or `<app-id>.<key>`.],
-  [`remya set <id> <value>`], [Validate, atomically persist, and apply a system, shared, or app setting.],
-  [`remya replace <app>.<key> <json> <rev>`], [Revision-checked write for an app preference.],
+  [`remya get <key>`], [Read `theme`, `catalog`, `page:<id>`, `system`, `display`, `display-brightness`, `display-gamma`, `night-light`, `hostname`, `date-time`, `network`, `proxy`, `airplane`, `bluetooth`, `sound`, `power`, `battery-saver`, `battery-history:<json>`, `cameras`, `account-information`, `google-account`, `storage`, `printers`, `cleanup`, `startup`, `background`, `accent`, `fonts`, `system-information`, `updates`, `about`, or `<app-id>.<key>`.],
+  [`remya set <id> <value|->`], [Validate, atomically persist, and apply a system, shared, or app setting (`-` reads the value from stdin). Includes `google-account.connect`, `google-account.avatar-sync`, `google-account.disconnect`, and `google-account.cancel`.],
+  [`remya google-calendar <json|->`], [Read Google calendars and expanded recurring events for the connected account (`-` reads JSON from stdin).],
+  [`remya google-tasks <json|->`], [Run an account-bound Google Tasks operation (`-` reads JSON from stdin).],
+  [`remya replace <app>.<key> <json|-> <rev>`], [Revision-checked write for an app preference (`-` reads JSON from stdin).],
   [`remya manage <feature>`], [Capture the current live snapshot of a system feature and start managing it.],
-  [`remya resolve <feature> <source>`], [Resolve a conflict with `system` or `settings` (or `keep` / `revert` for pending display mode changes).],
+  [`remya resolve <feature> <source>`], [Resolve a conflict with `system` or `settings` (or `keep` / `revert` for pending `display` mode changes).],
+  [`remya install-appimage <path>`], [Install an AppImage and show its progress in Settings.],
   [`remya list` / `remya search <query>`], [List or search catalog controls and registered app settings.],
   [`remya open [page]` / `remya open-app <id> [page]`], [Open Settings, or launch an app's `[Desktop Action settings]` with `--settings [page]`.],
   [`remya watch [theme|all]`], [Stream `Changed` signals as JSON lines.],
-  [`remya reload` / `remya close` / `remya quit`], [Refresh live observations, close the Settings GUI, or shut down `remyad`.],
+  [`remya reload` / `remya restart` / `remya close` / `remya quit`], [Refresh live observations, restart the system, close the Settings GUI, or shut down `remyad`.],
 )
 
 See #link("/docs/core/settings-model")[Settings model] for what `manage` and `resolve` mean.
