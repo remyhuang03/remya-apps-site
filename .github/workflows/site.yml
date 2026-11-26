@@ -41,7 +41,7 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/core/dbus-and-files | grep -F 'top.remya.Core1' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/bar/internals | grep -F 'gtk-layer-shell' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-capture | grep -F 'Screen Capture' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/launcher/install | grep -F 'remya-launcher-git' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/launcher/install | grep -F 'remya-launcher-bin' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings/install | grep -F 'remya-settings-git' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-locker | grep -F 'Screen Locker' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/release-notes | grep -F 'Release notes' >/dev/null
