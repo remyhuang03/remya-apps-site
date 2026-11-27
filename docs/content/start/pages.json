@@ -6,7 +6,6 @@
     { "slug": "roadmap", "file": "roadmap.typ", "title": "Roadmap", "description": "Where each app stands and what is coming next." }
   ] },
   { "title": "For developers", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "Data locations", "description": "Where Remy'a stores settings, state and cache, and which services run in the background." },
-    { "slug": "docs-components", "file": "docs-components.typ", "title": "Docs components", "description": "How these docs are organized and the Typst components available for writing them." }
+    { "slug": "data-locations", "file": "data-locations.typ", "title": "Data locations", "description": "Where Remy'a stores settings, state and cache, and which services run in the background." }
   ] }
 ] }

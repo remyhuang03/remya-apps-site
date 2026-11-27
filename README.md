@@ -17,8 +17,8 @@ pnpm dev
 The development server serves `/`, `/privacy`, `/terms`, and `/docs` at
 `http://localhost:3000`. In production NGINX permanently redirects the old
 single-page docs URLs (`/changelog`, `/roadmap`, `/docs/changelog`,
-`/docs/roadmap`, `/docs/getting-started`, `/docs/components`) into the new
-collections.
+`/docs/roadmap`, and `/docs/getting-started`) into the new collections. The former
+component reference URLs redirect to `/docs/start`.
 
 ```sh
 docker build -t remya-apps-site .
@@ -75,15 +75,42 @@ The Docker build obtains Typst 0.15.1 from the official container image.
 
 ### Add a page
 
-1. Create `docs/content/my-page.typ` and import `../components.typ`.
+1. Create `docs/content/<collection>/<page>.typ` and start with `#import "/components.typ": *`. Use lowercase kebab-case for file names and slugs.
 2. Start the document with `#title[...]` (which emits `<h1>` in Typst 0.15 HTML export) and use `=` (`<h2>`) and `==` (`<h3>`) headings so the build extracts anchors and populates the right-hand table of contents.
-3. Add a unique `slug`, `file`, `title`, `section`, `description` to `docs/manifest.json`.
+3. Add the page to the appropriate group in `docs/content/<collection>/pages.json` with a unique `slug`, `file`, `title`, and `description`. Each collection needs an `index` page.
 4. Run `pnpm docs:build` and `pnpm build`.
 
-Shared `docs/components.typ` provides `#note[...]`, `#tip[...]`, `#warning[...]`,
-`#kbd("Ctrl")`, `#tabs(tab("A", [...]), tab("B", [...]))`,
-`#badge("beta", "Beta")`, `#app-meta("slug")`, and `#release-table()` (backed
-by `docs/apps.json`). See `/docs/components` for live examples.
+### Docs components
+
+Import [`docs/components.typ`](docs/components.typ) in a Typst page to use these
+shared helpers.
+
+| Write in Typst | Use for |
+| --- | --- |
+| `#note[...]`, `#tip[...]`, `#warning[...]` | Context, optional suggestions, and actions that need extra care. |
+| `#badge("beta", "Beta")` | App stage. The supported stages are `beta`, `dev`, `preview`, and `release`. |
+| `#release-date("2026-11-27")` | Release dates in changelog headings. |
+| `#kbd("Ctrl") + #kbd("K")` | Keyboard shortcuts, such as opening documentation search. |
+| `#app-meta("bar")` | Stage, version, license, AUR packages, and download links on an app's Install page. |
+| `#release-table()` | Suite-wide versions and downloads from `docs/apps.json`. |
+| `#table(...)` | Structured comparisons or reference data. |
+
+A normal Typst code block or `#raw(..., block: true)` gets a copy button
+automatically. Use tabs for alternative instructions:
+
+```typst
+#tabs(
+  tab("paru", [
+    #raw("paru -S remya-bar-bin", block: true, lang: "fish")
+  ]),
+  tab("yay", [
+    #raw("yay -S remya-bar-bin", block: true, lang: "fish")
+  ]),
+)
+```
+
+The website enhances the panels as accessible tabs. All panels remain readable
+without JavaScript.
 
 ### Architecture and tradeoffs
 
@@ -101,7 +128,7 @@ implementation. Only compile trusted repository-owned Typst sources: the
 resulting HTML is inserted directly into the site.
 
 **Limitations:** HTML export is experimental; PDF-only layout constructs
-may not become semantic HTML. Styling lives in `app/docs/docs.css`.
+may not become semantic HTML. Styling lives in `app/docs/typst.css`.
 Cross-page label resolution is not provided; use explicit `/docs/<slug>`
 links. For a much larger corpus, replace the lightweight search index with
 Pagefind or another static indexer.
