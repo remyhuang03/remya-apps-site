@@ -2,7 +2,7 @@
 
 #title[Changelog]
 
-= v0.3.0 · 2026-11-27 · #badge("beta", "Beta")
+= v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - *Weather*: added a weather bar item and forecast panel with hourly and 7-day forecasts, saved locations, unit settings and weather-matched colors.
 - *Calendar & Tasks in the clock card*: added read-only Google Calendar integration (month, week and agenda views with meeting links) and Google Tasks integration (*Working on*, *Today* and *Upcoming* views with task completion and undo; full editing opens Google Tasks in the browser).
@@ -14,12 +14,12 @@
 - *Breaking change*: replaced the `remya-bar.tasks` preference with `remya-bar.tasks-clock` as Tasks moved into the clock card.
 - #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[Release notes]
 
-= v0.2.1 · 2026-11-18 · #badge("beta", "Beta")
+= v0.2.1 #release-date("2026-11-18") #badge("beta", "Beta")
 
 - Volume, mute and brightness pop-ups now show while an app is fullscreen.
 - #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.1")[Release notes]
 
-= v0.2.0 · 2026-11-18 · #badge("beta", "Beta")
+= v0.2.0 #release-date("2026-11-18") #badge("beta", "Beta")
 
 - Choose whether the bar sits at the top or bottom (*Settings → Layout*). Panels, menus, tooltips and pop-ups flip to match, and layout changes animate.
 - Shared Material theme and profile picture, applied before the settings window opens.
@@ -27,7 +27,7 @@
 - Better recovery when a display reconnects.
 - #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.0")[Release notes]
 
-= v0.1.0 · 2026-11-14 · #badge("beta", "Beta")
+= v0.1.0 #release-date("2026-11-14") #badge("beta", "Beta")
 
 - First beta, now built on Remy'a Core `v0.1.0`, with a standalone settings window and pop-ups that also react to system events.
 - #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0")[Release notes]

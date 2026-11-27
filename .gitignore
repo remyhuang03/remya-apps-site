@@ -43,3 +43,6 @@ next-env.d.ts
 # generated Typst documentation
 /docs/.generated/
 .claude
+
+# generated app icon palettes
+/app/app-themes.generated.css

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { appBySlug } from "../../apps-data";
 import { CollectionMark } from "../collection-mark";
 import { allCollections, collectionBySlug, docHref, docsSearchIndex } from "../docs-data";
 import { DocsNavigation, DocsSearch } from "../docs-ui";
@@ -22,7 +23,7 @@ export default async function CollectionLayout({ children, params }: LayoutProps
   }));
 
   return (
-    <div className="grid min-h-[72vh] grid-cols-[17.5rem_minmax(0,1fr)] gap-[clamp(1.5rem,3vw,3rem)] pt-4 max-[760px]:block">
+    <div data-page-theme={appBySlug(slug)?.slug} className="grid min-h-[72vh] grid-cols-[17.5rem_minmax(0,1fr)] gap-[clamp(1.5rem,3vw,3rem)] pt-4 max-[760px]:block">
       <aside
         className="sticky top-4 max-h-[calc(100dvh-2rem)] self-start overflow-y-auto rounded-xli bg-surface-container-low p-3 max-[760px]:static max-[760px]:mb-2 max-[760px]:max-h-none max-[760px]:overflow-visible max-[760px]:rounded-xl"
         aria-label="Documentation navigation"

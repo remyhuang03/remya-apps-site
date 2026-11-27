@@ -35,6 +35,14 @@
   }
 }
 
+#let release-date(date) = context {
+  if target() == "html" {
+    html.elem("time", attrs: (class: "docs-release-date", datetime: date), date)
+  } else {
+    date
+  }
+}
+
 // JavaScript progressively enhances the semantic tab panels in HTML.
 #let tab(label, body) = (label: label, body: body)
 #let tabs(..items) = context {

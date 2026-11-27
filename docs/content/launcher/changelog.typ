@@ -2,7 +2,7 @@
 
 #title[Changelog]
 
-= v0.1.0 · 2026-11-27 · #badge("beta", "Beta")
+= v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - First Beta release, built against Remy'a Core `v0.3.0`.
 - Configurable resident startup (`--background` and `top.remya.launcher.gui.service`), controlled by *Startup mode* in Settings.
@@ -13,7 +13,7 @@
 - Unified Material Design 3 Expressive choice controls in Files and Web settings.
 - #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[Release notes on GitHub]
 
-= v0.1.0-dev.20261118.0 · 2026-11-18 · #badge("dev", "Dev")
+= v0.1.0-dev.20261118.0 #release-date("2026-11-18") #badge("dev", "Dev")
 
 - First versioned development release.
 - All & Apps search, and a Windows switcher.

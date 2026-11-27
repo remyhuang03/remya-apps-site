@@ -19,6 +19,15 @@
 .docs-typst-content th { color: var(--md-on-surface-variant); font-weight: 500; }
 .docs-table-wrap tbody tr:last-child td, .docs-table-wrap tbody tr:last-child th { border-block-end: 0; }
 
+.docs-typst-content :is(h2, h3):has(> :is(.docs-release-date, .stage-badge)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+.docs-release-date { color: var(--md-on-surface-variant); font-size: 0.875rem; }
+
 /* Stage badges: match the site's StageBadge. */
 .docs-typst-content .stage-badge {
   display: inline-flex;
@@ -115,7 +124,9 @@
 .docs-typst-content .docs-callout[data-kind="warning"] { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 .docs-callout[data-kind="warning"]::before { content: "Warning"; }
 .docs-callout a { color: inherit; }
-.docs-callout :not(pre) > code { background: color-mix(in srgb, currentColor 12%, transparent); }
+.docs-typst-content .docs-callout :is(:not(pre) > code, kbd) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
 .docs-callout p:last-child { margin-block-end: 0; }
 
 /* Tabs: M3 secondary tabs. */

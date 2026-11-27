@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   type AppEntry,
-  appBySlug,
   archiveUrl,
   formatReleaseDate,
   products,
@@ -17,21 +16,20 @@ import { StageBadge } from "./stage-badge";
 const previewImage = "block h-auto max-h-[83%] object-contain";
 const sectionTitle = "text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.02em]";
 
-// Each app gets its own expressive shape and container color behind its icon.
-const appLooks: Record<string, { shape: ShapeName; tint: string }> = {
-  core: { shape: "cookie", tint: "text-primary-container" },
-  bar: { shape: "sunny", tint: "text-primary-container" },
-  "screen-capture": { shape: "clover", tint: "text-tertiary-container" },
-  launcher: { shape: "flower", tint: "text-secondary-container" },
-  settings: { shape: "cookie", tint: "text-surface-container-highest" },
-  "screen-locker": { shape: "puffy", tint: "text-secondary-container" },
+const appShapes: Record<string, ShapeName> = {
+  core: "cookie",
+  bar: "sunny",
+  "screen-capture": "clover",
+  launcher: "flower",
+  settings: "cookie",
+  "screen-locker": "puffy",
 };
 
 function AppIcon({ app, size = "size-16" }: { app: AppEntry; size?: string }) {
-  const look = appLooks[app.slug] ?? appLooks.core;
+  const shape = appShapes[app.slug] ?? appShapes.core;
   return (
     <span className={`relative grid shrink-0 place-items-center ${size}`}>
-      <Shape name={look.shape} className={`absolute inset-0 size-full ${look.tint} transition-transform duration-600 ease-spatial group-hover:rotate-45`} />
+      <Shape name={shape} className={`absolute inset-0 size-full text-primary-container transition-transform duration-600 ease-spatial group-hover:rotate-45`} />
       <Image className="relative block size-[62%] object-contain" src={app.icon} alt="" width={48} height={48} unoptimized />
     </span>
   );
@@ -64,7 +62,7 @@ function DesktopPreview() {
 
 function AppCard({ app, featured = false }: { app: AppEntry; featured?: boolean }) {
   return (
-    <article className={`group flex flex-col gap-4 rounded-xl bg-surface-container-low p-6 transition-[border-radius,background-color] duration-450 ease-spatial hover:rounded-xli hover:bg-surface-container ${featured ? "lg:col-span-2 lg:flex-row lg:items-center lg:gap-8 lg:p-8" : ""}`}>
+    <article data-app-theme={app.slug} className={`group flex flex-col gap-4 rounded-xl bg-surface-container-low p-6 text-on-surface transition-[border-radius,background-color] duration-450 ease-spatial hover:rounded-xli hover:bg-surface-container ${featured ? "lg:col-span-2 lg:flex-row lg:items-center lg:gap-8 lg:p-8" : ""}`}>
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <AppIcon app={app} size={featured ? "size-20" : "size-16"} />
@@ -98,43 +96,6 @@ function AppCard({ app, featured = false }: { app: AppEntry; featured?: boolean 
   );
 }
 
-const coreBenefits = [
-  { icon: "palette", title: "One theme everywhere", text: "Pick your Material colors once and every app follows." },
-  { icon: "person", title: "Your profile picture", text: "Set it in one app and see it in all of them." },
-  { icon: "tune", title: "Preferences kept safe", text: "Each app's settings are saved in one place and never overwrite each other." },
-] as const;
-
-function CoreSection() {
-  const core = appBySlug("core");
-  return (
-    <section className="relative isolate grid gap-10 overflow-hidden rounded-2xl bg-surface-container-high p-[clamp(1.5rem,5vw,4rem)] lg:grid-cols-[1fr_1.1fr] lg:items-center" aria-labelledby="core-title">
-      <Shape name="cookie" className="absolute -right-24 -bottom-28 -z-1 w-96 text-surface-container-highest" />
-      <div className="flex flex-col items-start gap-4">
-        {core ? <AppIcon app={core} /> : null}
-        <h2 id="core-title" className={sectionTitle}>One foundation for every app.</h2>
-        <p className="max-w-[46ch] text-body-l text-on-surface-variant">
-          Each app installs on its own, together with Remy&apos;a Core: a small background
-          service with nothing to open. It quietly keeps your apps in step with each other.
-        </p>
-        <Link className="btn btn-outlined mt-2" href="/docs/core">How Core works <Icon name="arrow" /></Link>
-      </div>
-      <ul className="m-0 grid list-none gap-2 p-0">
-        {coreBenefits.map(({ icon, title, text }) => (
-          <li key={title} className="flex items-start gap-4 rounded-lg bg-surface-container-lowest/70 p-5 first:rounded-t-xl last:rounded-b-xl">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary-container text-on-primary-container">
-              <Icon name={icon} />
-            </span>
-            <span>
-              <strong className="block text-title-m font-medium">{title}</strong>
-              <span className="text-body-m text-on-surface-variant">{text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function LatestReleases() {
   return (
     <div className="min-w-0 rounded-xl bg-surface-container-low p-2">
@@ -144,7 +105,7 @@ function LatestReleases() {
           const archive = archiveUrl(app);
           const notes = app.version ? releaseTagUrl(app, app.version) ?? releasesUrl(app) : null;
           return (
-            <li key={app.slug} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg px-4 py-3 hover:bg-surface-container">
+            <li key={app.slug} data-app-theme={app.slug} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg px-4 py-3 text-on-surface hover:bg-surface-container">
               <AppIcon app={app} size="size-10" />
               <span className="min-w-0 flex-1">
                 <span className="block text-body-l font-medium">{app.name}</span>
@@ -212,8 +173,6 @@ export default function Home() {
           {others.map((app) => <AppCard key={app.slug} app={app} />)}
         </div>
       </section>
-
-      <CoreSection />
 
       <section className="grid scroll-mt-24 gap-8 lg:grid-cols-[0.85fr_1.15fr]" id="install" aria-labelledby="install-title">
         <div className="flex flex-col items-start gap-4">

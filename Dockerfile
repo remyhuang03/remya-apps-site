@@ -5,6 +5,7 @@ COPY --from=typst /bin/typst /usr/local/bin/typst
 WORKDIR /site
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches/ ./patches/
 RUN npm install --global "$(node -p 'require("./package.json").packageManager')" && pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm lint && pnpm build

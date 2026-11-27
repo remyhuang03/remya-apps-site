@@ -3,9 +3,8 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@import "./app-themes.generated.css";
 
-/* Color roles: generated with @material/material-color-utilities 0.4.0, spec 2025,
-   seed #c7f879, Vibrant accent palettes over Tonal Spot neutral palettes. */
 @theme inline {
   --font-sans: var(--font-brand), "Google Sans Flex", system-ui, sans-serif;
   --color-*: initial;
@@ -135,90 +134,7 @@
 }
 
 @layer base {
-  :root {
-    @apply scheme-light-dark;
-    --md-surface: #f7f7ed;
-    --md-surface-bright: #f7f7ed;
-    --md-surface-container-lowest: #ffffff;
-    --md-surface-container-low: #f1f1e7;
-    --md-surface-container: #e8e9de;
-    --md-surface-container-high: #e2e3d8;
-    --md-surface-container-highest: #ddded2;
-    --md-on-surface: #2e2f29;
-    --md-on-surface-variant: #5b5c55;
-    --md-outline: #767770;
-    --md-outline-variant: #adaea5;
-    --md-inverse-surface: #0d0f0a;
-    --md-inverse-on-surface: #9d9d95;
-    --md-primary: #436500;
-    --md-on-primary: #dbffa1;
-    --md-primary-container: #bbfc50;
-    --md-on-primary-container: #3f5e00;
-    --md-primary-fixed: #bbfc50;
-    --md-on-primary-fixed: #304a00;
-    --md-on-primary-fixed-variant: #466900;
-    --md-inverse-primary: #bbfc50;
-    --md-secondary: #5a6000;
-    --md-on-secondary: #f1fc6d;
-    --md-secondary-container: #e0eb5e;
-    --md-on-secondary-container: #505600;
-    --md-secondary-fixed: #e0eb5e;
-    --md-on-secondary-fixed: #3e4300;
-    --md-on-secondary-fixed-variant: #5a6000;
-    --md-tertiary: #655d00;
-    --md-on-tertiary: #fff5a4;
-    --md-tertiary-container: #f7e953;
-    --md-on-tertiary-container: #5c5500;
-    --md-tertiary-fixed: #f7e953;
-    --md-on-tertiary-fixed: #484200;
-    --md-on-tertiary-fixed-variant: #665f00;
-    --md-error: #b02500;
-    --md-on-error: #ffefec;
-    --md-error-container: #f95630;
-    --md-on-error-container: #520c00;
-    @variant dark {
-      --md-surface: #0d0f0a;
-      --md-surface-bright: #2a2d25;
-      --md-surface-container-lowest: #000000;
-      --md-surface-container-low: #12140e;
-      --md-surface-container: #181a14;
-      --md-surface-container-high: #1e2019;
-      --md-surface-container-highest: #24271f;
-      --md-on-surface: #fdfdf3;
-      --md-on-surface-variant: #abaca3;
-      --md-outline: #75766e;
-      --md-outline-variant: #474942;
-      --md-inverse-surface: #fafaf0;
-      --md-inverse-on-surface: #54564f;
-      --md-primary: #bbfc50;
-      --md-on-primary: #3f5e00;
-      --md-primary-container: #86c20f;
-      --md-on-primary-container: #223600;
-      --md-primary-fixed: #bbfc50;
-      --md-on-primary-fixed: #304a00;
-      --md-on-primary-fixed-variant: #466900;
-      --md-inverse-primary: #466900;
-      --md-secondary: #e0eb5e;
-      --md-on-secondary: #505600;
-      --md-secondary-container: #5d6300;
-      --md-on-secondary-container: #f7ff95;
-      --md-secondary-fixed: #e0eb5e;
-      --md-on-secondary-fixed: #3e4300;
-      --md-on-secondary-fixed-variant: #5a6000;
-      --md-tertiary: #fff6ae;
-      --md-on-tertiary: #655d00;
-      --md-tertiary-container: #f7e953;
-      --md-on-tertiary-container: #5c5500;
-      --md-tertiary-fixed: #f7e953;
-      --md-on-tertiary-fixed: #484200;
-      --md-on-tertiary-fixed-variant: #665f00;
-      --md-error: #ff7351;
-      --md-on-error: #450900;
-      --md-error-container: #b92902;
-      --md-on-error-container: #ffd2c8;
-    }
-  }
-
+  :root { @apply scheme-light-dark; }
   :root[data-theme="light"] { @apply scheme-light; }
   :root[data-theme="dark"] { @apply scheme-dark; }
 
