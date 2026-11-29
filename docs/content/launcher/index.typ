@@ -22,6 +22,5 @@ Everything is reachable from the keyboard: switch scopes with #kbd("Ctrl") + #kb
 
 = Get started
 
-+ #link("/docs/launcher/install")[Install Launcher].
-+ #link("/docs/launcher/shortcuts")[Bind it to keys] in Hyprland.
++ #link("/docs/launcher/install")[Install Launcher] and #link("/docs/launcher/install#set-up-keyboard-bindings")[bind it to keys] in Hyprland.
 + Learn how to #link("/docs/launcher/search")[search and launch].

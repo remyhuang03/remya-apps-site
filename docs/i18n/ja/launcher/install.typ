@@ -1,0 +1,54 @@
+#import "/components.typ": *
+
+#title[インストールと更新]
+
+#app-meta("launcher")
+
+Launcher には #link("/docs/core")[Remy'a Core] `v0.3.0` が必要です。先に Core をインストールまたは更新してから、Launcher を導入してください。
+
+= インストール
+
+#tabs(
+  tab("Arch Linux (AUR)", [
+    Core と Launcher をビルド済みバイナリパッケージとしてインストールします:
+    #raw("paru -S remya-core-bin remya-launcher-bin", block: true, lang: "fish")
+    またはソースからビルドします:
+    #raw("paru -S remya-core remya-launcher", block: true, lang: "fish")
+    必要なシステムパッケージと任意のヘルパーをインストールします（`ripgrep` はファイル内容の検索を、`wl-clipboard` は *Copy file* アクションを有効にします）:
+    #raw("sudo pacman -S gtk-layer-shell inter-font ripgrep wl-clipboard", block: true, lang: "fish")
+  ]),
+  tab("その他の Linux（リリースアーカイブ）", [
+    先に Core `v0.3.0` をインストールし、#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[GitHub Releases] から `remya_launcher-0.1.0-linux-x86_64.tar.zst` と `SHA256SUMS` をダウンロードして次を実行します:
+    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_launcher-0.1.0-linux-x86_64.tar.zst\ncd remya_launcher-0.1.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    システムに `gtk-layer-shell` と `inter-font` がインストールされていること、またファイル内容検索と *Copy file* を使う場合は `ripgrep` と `wl-clipboard` もあることを確認してください。
+  ]),
+)
+
+= バックグラウンドヘルパーを有効にする
+
+Launcher はバックグラウンドのユーザーサービスを使用して、インストール済みアプリ一覧を最新に保ち、クリップボード履歴を記録し、#link("/docs/launcher/settings")[設定] で *Fast startup* が有効な場合はウィンドウを事前にウォームアップします。インストーラーが自動で有効化しますが、手動で有効化することもできます:
+
+#raw("systemctl --user enable --now top.remya.launcher.apps.service top.remya.launcher.clipboard.service top.remya.launcher.gui.service", block: true, lang: "fish")
+
+= キーボードバインドの設定
+
+これを Hyprland の設定（`~/.config/hypr/hyprland.lua`）に追加します。#kbd("Super") 単押で Launcher を開閉し、#kbd("Super") + #kbd("V") でクリップボード履歴を開きます:
+
+```lua
+local launcher = '"$HOME/.local/bin/remya_launcher"'
+local toggle = hl.dsp.exec_cmd(launcher .. " --toggle")
+
+for _, key in ipairs({ "SUPER_L", "SUPER_R" }) do
+    hl.unbind("SUPER + " .. key)
+    hl.bind(key, toggle, { release = true, description = "Remya: Toggle launcher" })
+end
+
+hl.bind("SUPER + V", hl.dsp.exec_cmd(launcher .. " --clipboard"),
+    { description = "Remya: Open clipboard history" })
+```
+
+Launcher 内での移動ショートカットについては #link("/docs/launcher/search")[検索と起動] ページを参照してください。
+
+= 更新
+
+AUR ヘルパー（例: `paru -Syu`）で更新するか、新しいリリースでアーカイブ手順を繰り返してください。必ず Launcher より先に Core を更新してください。

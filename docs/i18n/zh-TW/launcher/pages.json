@@ -1,0 +1,17 @@
+{ "groups": [
+  { "title": "使用指南", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概覽", "description": "認識 Launcher 的功能與目前進度。" },
+    { "slug": "install", "file": "install.typ", "title": "安裝與更新", "description": "安裝 Launcher、啟用背景輔助服務，並設定 Hyprland 快捷鍵。" },
+    { "slug": "search", "file": "search.typ", "title": "搜尋與啟動", "description": "從單一搜尋框尋找並開啟應用程式、檔案、網站與視窗。" },
+    { "slug": "calculator", "file": "calculator.typ", "title": "計算機", "description": "直接在啟動器內進行數學計算、單位與匯率換算。" },
+    { "slug": "emoji", "file": "emoji.typ", "title": "Emoji 與符號", "description": "離線搜尋 Emoji 與符號並複製或貼上。" },
+    { "slug": "clipboard", "file": "clipboard.typ", "title": "剪貼簿歷史記錄", "description": "瀏覽、釘選並重複使用您複製過的所有內容。" },
+    { "slug": "settings", "file": "settings.typ", "title": "設定", "description": "調整剪貼簿、Emoji、檔案搜尋、網頁搜尋與主題選項。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "更新日誌", "description": "Launcher 各個版本的變更紀錄。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "後續規劃", "description": "v0.1.0 之後延後實作的功能與後續工作。" }
+  ] },
+  { "title": "開發者文件", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "命令列", "description": "Launcher 支援的所有命令列選項。" },
+    { "slug": "internals", "file": "internals.typ", "title": "設定與內部架構", "description": "背景服務、剪貼簿儲存方式、相依套件與技術架構。" }
+  ] }
+] }

@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "Leitfaden", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "UI-Vorschau und Opt-in-Kandidat für Wayland-Sitzungssperre unter Hyprland, noch nicht für das tägliche Sperren freigegeben." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Physische Pilot-Prüfungen und Release-Kriterien, die vor der öffentlichen Veröffentlichung von Screen Locker noch ausstehen." }
+  ] },
+  { "title": "Für Entwickler", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "Interna", "description": "Tech-Stack, Vorschau-Flags, Secure-Lock-Architektur, PAM-Richtlinie und verbleibende Release-Kriterien." }
+  ] }
+] }

@@ -1,0 +1,14 @@
+{ "groups": [
+  { "title": "Guía", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Resumen", "description": "El servicio en segundo plano que necesita cada aplicación Remy'a: instálalo una vez y no hay nada que abrir." },
+    { "slug": "install", "file": "install.typ", "title": "Instalar y actualizar", "description": "Instala Core desde el AUR o un archivo de lanzamiento antes que cualquier otra aplicación Remy'a." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Registro de cambios", "description": "Qué cambió en cada lanzamiento de Core." }
+  ] },
+  { "title": "Para desarrolladores", "audience": "developer", "pages": [
+    { "slug": "architecture", "file": "architecture.typ", "title": "Arquitectura", "description": "El demonio, la herramienta de línea de comandos, el actualizador del sistema y los paquetes cliente que forman Core." },
+    { "slug": "settings-model", "file": "settings-model.typ", "title": "Modelo de configuración", "description": "Cómo divide Core la configuración en niveles, cuándo asume el control de una función del sistema y cómo almacenan preferencias las aplicaciones." },
+    { "slug": "cli", "file": "cli.typ", "title": "Referencia de CLI", "description": "Cada comando de remya y lo que hace." },
+    { "slug": "dbus-and-files", "file": "dbus-and-files.typ", "title": "D-Bus y archivos", "description": "Dónde instala Core los archivos, qué servicios registra y qué archivos de Hyprland escribe." },
+    { "slug": "roadmap", "file": "roadmap.typ", "title": "Próximamente", "description": "Trabajo de Core en curso que aún no se ha lanzado." }
+  ] }
+] }

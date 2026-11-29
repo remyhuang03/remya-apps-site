@@ -1,0 +1,24 @@
+#import "/components.typ": *
+
+#title[CLI リファレンス]
+
+`top.remya.Core1` のすべての D-Bus メソッドには、対応する `remya` サブコマンドがあります。出力は UTF-8 JSON です。
+
+#table(
+  columns: 2,
+  table.header([コマンド], [用途]),
+  [`remya get <key>`], [`theme`、`catalog`、`page:<id>`、`system`、`display`、`display-brightness`、`display-gamma`、`night-light`、`hostname`、`date-time`、`network`、`proxy`、`airplane`、`bluetooth`、`sound`、`power`、`battery-saver`、`battery-history:<json>`、`cameras`、`account-information`、`google-account`、`storage`、`printers`、`cleanup`、`startup`、`background`、`accent`、`fonts`、`system-information`、`updates`、`about`、または `<app-id>.<key>` を読み取ります。],
+  [`remya set <id> <value|->`], [システム、共有、またはアプリの設定を検証し、アトミックに永続化して適用します（`-` で標準入力から値を読み取ります）。`google-account.connect`、`google-account.avatar-sync`、`google-account.disconnect`、`google-account.cancel` を含みます。],
+  [`remya google-calendar <json|->`], [接続済みアカウントの Google カレンダーと展開された繰り返しの予定を読み取ります（`-` で標準入力から JSON を読み取ります）。],
+  [`remya google-tasks <json|->`], [アカウントに紐づく Google ToDo リスト操作を実行します（`-` で標準入力から JSON を読み取ります）。],
+  [`remya replace <app>.<key> <json|-> <rev>`], [アプリ環境設定に対するリビジョン確認付き書き込み（`-` で標準入力から JSON を読み取ります）。],
+  [`remya manage <feature>`], [システム機能の現在のライブスナップショットを取得し、管理対象にします。],
+  [`remya resolve <feature> <source>`], [`system` または `settings` で競合を解決します（保留中の `display` モード変更の場合は `keep` / `revert`）。],
+  [`remya install-appimage <path>`], [AppImage をインストールし、Settings に進捗を表示します。],
+  [`remya list` / `remya search <query>`], [カタログコントロールと登録済みアプリ設定を一覧表示または検索します。],
+  [`remya open [page]` / `remya open-app <id> [page]`], [Settings を開くか、`--settings [page]` 付きでアプリの `[Desktop Action settings]` を起動します。],
+  [`remya watch [theme|all]`], [`Changed` シグナルを JSON 行としてストリーミングします。],
+  [`remya reload` / `remya restart` / `remya close` / `remya quit`], [ライブ観測の更新、システムの再起動、Settings GUI を閉じる、または `remyad` の終了を行います。],
+)
+
+`manage` と `resolve` の意味については #link("/docs/core/settings-model")[設定モデル] を参照してください。

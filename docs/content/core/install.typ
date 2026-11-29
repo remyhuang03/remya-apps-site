@@ -7,13 +7,13 @@
 = Install
 
 #tabs(
-  tab("AUR (prebuilt)", [
+  tab("Arch Linux (AUR)", [
+    Install the prebuilt binary package:
     #raw("paru -S remya-core-bin", block: true, lang: "fish")
-  ]),
-  tab("AUR (source)", [
+    Or build from source:
     #raw("paru -S remya-core", block: true, lang: "fish")
   ]),
-  tab("Release archive", [
+  tab("Other Linux (Release archive)", [
     Download `remya_core-0.3.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[GitHub Releases]. Check the download, unpack it and run the installer:
     #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
     To also install the optional system updater:

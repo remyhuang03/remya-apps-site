@@ -10,17 +10,45 @@ export type NavGroup = {
   audience: "user" | "developer";
   pages: { href: string; title: string }[];
 };
-type SearchEntry = { href: string; title: string; description: string; context: string; text: string };
+type SearchEntry = {
+  href: string;
+  title: string;
+  description: string;
+  context: string;
+  text: string;
+};
 
+export type DocsSearchLabels = {
+  button: string;
+  dialogAriaLabel: string;
+  placeholder: string;
+  close: string;
+  noMatches: string;
+};
 
-export function DocsNavigation({ groups }: { groups: NavGroup[] }) {
+export type DocsEnhancementLabels = {
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  copyAriaTemplate: string;
+  dataTableAriaLabel: string;
+  tabDefaultTemplate: string;
+};
+
+export function DocsNavigation({
+  groups,
+  ariaLabel,
+}: {
+  groups: NavGroup[];
+  ariaLabel: string;
+}) {
   const pathname = usePathname().replace(/\/$/, "");
   const ordered = [...groups].sort(
     (a, b) => Number(a.audience === "developer") - Number(b.audience === "developer"),
   );
   return (
     <nav
-      aria-label="Pages in this collection"
+      aria-label={ariaLabel}
       className="grid gap-4 max-[760px]:-mx-4 max-[760px]:flex max-[760px]:gap-2 max-[760px]:overflow-x-auto max-[760px]:px-4 max-[760px]:pb-1"
     >
       {ordered.map((group, groupIndex) => {
@@ -31,7 +59,7 @@ export function DocsNavigation({ groups }: { groups: NavGroup[] }) {
             key={group.title}
             role="group"
             aria-labelledby={labelId}
-            className={`grid gap-0.5 ${developer ? "border-t border-outline-variant pt-4" : ""} max-[760px]:flex max-[760px]:gap-2 max-[760px]:border-t-0 max-[760px]:pt-0 ${developer ? `max-[760px]:border-s max-[760px]:ps-2` : ""}`}
+            className={`grid gap-0.5 ${developer ? "border-t border-outline-variant pt-4" : ""} max-[760px]:flex max-[760px]:gap-2 max-[760px]:border-t-0 max-[760px]:pt-0 ${developer ? "max-[760px]:border-s max-[760px]:ps-2" : ""}`}
           >
             <p
               id={labelId}
@@ -60,7 +88,13 @@ export function DocsNavigation({ groups }: { groups: NavGroup[] }) {
   );
 }
 
-export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
+export function DocsSearch({
+  documents,
+  labels,
+}: {
+  documents: SearchEntry[];
+  labels: DocsSearchLabels;
+}) {
   const [query, setQuery] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -114,11 +148,15 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
   }, []);
 
   const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matches = (terms.length ? documents.filter((doc) => {
-    const search = [doc.title, doc.description, doc.context, doc.text]
-      .join(" ").toLocaleLowerCase();
-    return terms.every((word) => search.includes(word));
-  }) : documents).slice(0, 12);
+  const matches = (terms.length
+    ? documents.filter((doc) => {
+        const search = [doc.title, doc.description, doc.context, doc.text]
+          .join(" ")
+          .toLocaleLowerCase();
+        return terms.every((word) => search.includes(word));
+      })
+    : documents
+  ).slice(0, 12);
 
   return (
     <>
@@ -132,7 +170,7 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
         aria-haspopup="dialog"
       >
         <Icon name="search" />
-        <span>Search docs</span>
+        <span>{labels.button}</span>
         <kbd className="ms-auto rounded-sm bg-surface-container-highest px-2 py-1 font-sans text-label-m font-medium [@media(width<=570px)]:hidden">
           Ctrl K
         </kbd>
@@ -140,51 +178,66 @@ export function DocsSearch({ documents }: { documents: SearchEntry[] }) {
       <dialog
         ref={dialogRef}
         className="mx-auto mt-[min(16vh,7rem)] mb-auto max-h-[75vh] w-[min(calc(100vw-2rem),40rem)] flex-col overflow-hidden rounded-xl border-0 bg-surface-container-high p-0 text-on-surface shadow-3 open:flex backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/40 [&:modal]:overscroll-contain"
-        aria-label="Search documentation"
+        aria-label={labels.dialogAriaLabel}
         onClose={() => setQuery("")}
         {...({ closedby: "any" } as Record<string, string>)}
       >
         <div className="flex items-center gap-2 border-b border-outline-variant py-2 ps-4 pe-2">
           <Icon name="search" className="size-6 text-on-surface-variant" />
-          <label className="sr-only" htmlFor="docs-search-input">Search docs</label>
+          <label className="sr-only" htmlFor="docs-search-input">
+            {labels.button}
+          </label>
           <input
             id="docs-search-input"
             className="h-12 min-w-0 flex-1 border-0 bg-transparent px-2 text-body-l text-on-surface outline-none placeholder:text-on-surface-variant focus-visible:outline-none"
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search all documentation…"
+            placeholder={labels.placeholder}
             autoComplete="off"
           />
           <button
             className="state-layer grid size-12 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-on-surface-variant"
             type="button"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close search"
+            aria-label={labels.close}
           >
             <Icon name="close" />
           </button>
         </div>
-        <div className="grid max-h-[57vh] min-h-0 gap-1 overflow-y-auto overscroll-contain p-2" aria-live="polite">
-          {matches.length ? matches.map((doc) => (
-            <Link
-              key={doc.href}
-              className="state-layer grid gap-0.5 rounded-lg px-4 py-3 no-underline focus-visible:bg-secondary-container focus-visible:text-on-secondary-container"
-              href={doc.href}
-              onClick={() => dialogRef.current?.close()}
-            >
-              <small className="text-label-m font-medium text-primary">{doc.context}</small>
-              <strong className="text-title-m font-medium">{doc.title}</strong>
-              <span className="text-body-m text-on-surface-variant">{doc.description}</span>
-            </Link>
-          )) : <p className="p-4 text-body-m text-on-surface-variant">No matching pages. Try another term.</p>}
+        <div
+          className="grid max-h-[57vh] min-h-0 gap-1 overflow-y-auto overscroll-contain p-2"
+          aria-live="polite"
+        >
+          {matches.length ? (
+            matches.map((doc) => (
+              <Link
+                key={doc.href}
+                className="state-layer grid gap-0.5 rounded-lg px-4 py-3 no-underline focus-visible:bg-secondary-container focus-visible:text-on-secondary-container"
+                href={doc.href}
+                onClick={() => dialogRef.current?.close()}
+              >
+                <small className="text-label-m font-medium text-primary">
+                  {doc.context}
+                </small>
+                <strong className="text-title-m font-medium">{doc.title}</strong>
+                <span className="text-body-m text-on-surface-variant">
+                  {doc.description}
+                </span>
+              </Link>
+            ))
+          ) : (
+            <p className="p-4 text-body-m text-on-surface-variant">
+              {labels.noMatches}
+            </p>
+          )}
         </div>
       </dialog>
     </>
   );
 }
 
-export function DocsEnhancements() {
+export function DocsEnhancements({ labels }: { labels: DocsEnhancementLabels }) {
   useEffect(() => {
     const article = document.querySelector(".docs-typst-content");
     if (!article) return;
@@ -203,16 +256,23 @@ export function DocsEnhancements() {
       label.textContent = lang;
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = "Copy";
-      button.setAttribute("aria-label", "Copy " + lang + " code");
+      button.textContent = labels.copy;
+      button.setAttribute(
+        "aria-label",
+        labels.copyAriaTemplate.replace("{lang}", lang),
+      );
       button.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(code?.textContent ?? pre.textContent ?? "");
-          button.textContent = "Copied!";
+          await navigator.clipboard.writeText(
+            code?.textContent ?? pre.textContent ?? "",
+          );
+          button.textContent = labels.copied;
         } catch {
-          button.textContent = "Copy failed";
+          button.textContent = labels.copyFailed;
         }
-        window.setTimeout(() => { button.textContent = "Copy"; }, 1600);
+        window.setTimeout(() => {
+          button.textContent = labels.copy;
+        }, 1600);
       });
       toolbar.append(label, button);
       pre.replaceWith(frame);
@@ -226,61 +286,68 @@ export function DocsEnhancements() {
       wrap.className = "docs-table-wrap";
       wrap.tabIndex = 0;
       wrap.setAttribute("role", "region");
-      wrap.setAttribute("aria-label", "Data table");
+      wrap.setAttribute("aria-label", labels.dataTableAriaLabel);
       table.replaceWith(wrap);
       wrap.append(table);
     });
 
     // The HTML is useful without JS: all panels are readable until enhanced.
-    article.querySelectorAll<HTMLElement>(".docs-tabs").forEach((group, groupIndex) => {
-      if (group.dataset.enhanced) return;
-      const panes = Array.from(group.querySelectorAll<HTMLElement>(
-        ":scope > section[data-tab-label]",
-      ));
-      if (panes.length < 2) return;
-      group.dataset.enhanced = "true";
-      const tabList = document.createElement("div");
-      tabList.className = "docs-tab-list";
-      tabList.setAttribute("role", "tablist");
-      const buttons: HTMLButtonElement[] = [];
-      panes.forEach((pane, index) => {
-        const button = document.createElement("button");
-        const prefix = "docs-tab-" + groupIndex + "-" + index;
-        button.id = prefix;
-        button.type = "button";
-        button.setAttribute("role", "tab");
-        button.setAttribute("aria-controls", prefix + "-panel");
-        button.textContent = pane.dataset.tabLabel || "Tab " + (index + 1);
-        pane.id = prefix + "-panel";
-        pane.setAttribute("role", "tabpanel");
-        pane.setAttribute("aria-labelledby", prefix);
-        buttons.push(button);
-        tabList.append(button);
-      });
-      function select(index: number, focus = false) {
-        panes.forEach((pane, n) => { pane.hidden = n !== index; });
-        buttons.forEach((button, n) => {
-          button.setAttribute("aria-selected", String(n === index));
-          button.tabIndex = n === index ? 0 : -1;
+    article
+      .querySelectorAll<HTMLElement>(".docs-tabs")
+      .forEach((group, groupIndex) => {
+        if (group.dataset.enhanced) return;
+        const panes = Array.from(
+          group.querySelectorAll<HTMLElement>(":scope > section[data-tab-label]"),
+        );
+        if (panes.length < 2) return;
+        group.dataset.enhanced = "true";
+        const tabList = document.createElement("div");
+        tabList.className = "docs-tab-list";
+        tabList.setAttribute("role", "tablist");
+        const buttons: HTMLButtonElement[] = [];
+        panes.forEach((pane, index) => {
+          const button = document.createElement("button");
+          const prefix = "docs-tab-" + groupIndex + "-" + index;
+          button.id = prefix;
+          button.type = "button";
+          button.setAttribute("role", "tab");
+          button.setAttribute("aria-controls", prefix + "-panel");
+          button.textContent =
+            pane.dataset.tabLabel ||
+            labels.tabDefaultTemplate.replace("{index}", String(index + 1));
+          pane.id = prefix + "-panel";
+          pane.setAttribute("role", "tabpanel");
+          pane.setAttribute("aria-labelledby", prefix);
+          buttons.push(button);
+          tabList.append(button);
         });
-        if (focus) buttons[index]?.focus();
-      }
-      buttons.forEach((button, index) => {
-        button.addEventListener("click", () => select(index));
-        button.addEventListener("keydown", (event) => {
-          let next = index;
-          if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
-          else if (event.key === "ArrowLeft") next = (index + buttons.length - 1) % buttons.length;
-          else if (event.key === "Home") next = 0;
-          else if (event.key === "End") next = buttons.length - 1;
-          else return;
-          event.preventDefault();
-          select(next, true);
+        function select(index: number, focus = false) {
+          panes.forEach((pane, n) => {
+            pane.hidden = n !== index;
+          });
+          buttons.forEach((button, n) => {
+            button.setAttribute("aria-selected", String(n === index));
+            button.tabIndex = n === index ? 0 : -1;
+          });
+          if (focus) buttons[index]?.focus();
+        }
+        buttons.forEach((button, index) => {
+          button.addEventListener("click", () => select(index));
+          button.addEventListener("keydown", (event) => {
+            let next = index;
+            if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+            else if (event.key === "ArrowLeft")
+              next = (index + buttons.length - 1) % buttons.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = buttons.length - 1;
+            else return;
+            event.preventDefault();
+            select(next, true);
+          });
         });
+        group.prepend(tabList);
+        select(0);
       });
-      group.prepend(tabList);
-      select(0);
-    });
-  }, []);
+  }, [labels]);
   return null;
 }

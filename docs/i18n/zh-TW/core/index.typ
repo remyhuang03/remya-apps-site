@@ -1,0 +1,24 @@
+#import "/components.typ": *
+
+#title[Remy'a Core]
+
+Remy'a Core 是每款 Remy'a 應用程式都需要的背景服務。只需安裝一次即可放心交給它：沒有需要手動開啟的視窗。它會隨您的桌面工作階段一同啟動，並在 #link("/docs/bar")[Bar]、#link("/docs/screen-capture")[Screen Capture]、#link("/docs/launcher")[Launcher] 與 #link("/docs/settings")[Settings] 之間持續同步您的主題、個人頭像與各項設定。
+
+#warning[
+  Core 目前處於 *Beta* 階段。請務必先安裝或更新 Core，再安裝或更新其他 Remy'a 應用程式。
+]
+
+= 為什麼需要 Core
+
+每款 Remy'a 應用程式都是直接與 Core 通訊，而不是彼此直接相依。這讓您可以只安裝自己需要的應用程式：Bar 無需 Settings 即可運作、Screen Capture 無需 Bar 也能獨立執行，同時所有應用程式仍能共用同一套主題與偏好設定。
+
+= Core 為您提供的功能
+
+- *全域統一主題*：只要在任一款應用程式中更改 Material 主題或個人頭像，所有 Remy'a 應用程式都會同步套用。
+- *共用的 Google 帳號（選用）*：登入一次即可在 Remy'a 應用程式之間共用登入狀態、個人頭像同步、唯讀日曆快照與 Tasks，權杖安全地儲存在您的系統金鑰圈中。
+- *不隨意更動您的桌面設定*：在您透過 Remy'a 應用程式實際操作某項設定（例如在 Settings 中開啟該設定頁面）之前，Core 不會修改任何桌面設定。若您已儲存的設定與目前系統實際狀態之後出現差異，Core 會詢問您要保留哪一個，而不是擅自覆寫。
+- *安全的系統更新（選用）*：選用的更新輔助程式可讓 Remy'a 應用程式在詢問密碼後執行完整系統更新；它僅能執行這單一更新動作，無法執行任何其他指令。
+
+= 下一步
+
+前往 #link("/docs/core/install")[安裝 Core]，然後從 #link("/docs/start")[快速開始頁面] 挑選並安裝您需要的應用程式。

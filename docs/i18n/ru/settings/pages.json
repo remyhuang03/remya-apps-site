@@ -1,0 +1,13 @@
+{ "groups": [
+  { "title": "Руководство", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Обзор", "description": "Что делает Remy'a Settings и на каком этапе разработки он находится." },
+    { "slug": "install", "file": "install.typ", "title": "Установка и обновление", "description": "Установите Settings, откройте его и при желании добавьте горячую клавишу в Hyprland." },
+    { "slug": "using-settings", "file": "using-settings.typ", "title": "Использование Settings", "description": "Горячие клавиши, все категории настроек и что работает уже сегодня." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Список изменений", "description": "Что изменилось в каждом релизе Settings." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Что дальше", "description": "Что запланировано для ближайших релизов Settings." }
+  ] },
+  { "title": "Для разработчиков", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Командная строка", "description": "Параметры командной строки и команды Core для открытия Settings." },
+    { "slug": "internals", "file": "internals.typ", "title": "Устройство", "description": "Как Settings работает с Core, находит установленные приложения и взаимодействует с системой." }
+  ] }
+] }

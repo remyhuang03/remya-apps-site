@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "ガイド", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概要", "description": "Hyprland 向けの UI プレビューおよびオプトイン方式の Wayland セッションロック候補。日常利用のロック画面としてはまだ承認されていません。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "今後の予定", "description": "Screen Locker の公開リリース前に残っている実機パイロット確認とリリースゲート。" }
+  ] },
+  { "title": "開発者向け", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "内部構造", "description": "技術スタック、プレビューフラグ、セキュアロックのアーキテクチャ、PAM ポリシー、残りのリリースゲート。" }
+  ] }
+] }

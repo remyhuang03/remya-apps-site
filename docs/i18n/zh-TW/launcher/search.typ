@@ -1,0 +1,48 @@
+#import "/components.typ": *
+
+#title[搜尋與啟動]
+
+Launcher 的搜尋範圍劃分為多個 *作用域（Scope）*。您可以使用 #kbd("Ctrl") 搭配數字鍵切換，或在輸入框開頭鍵入特定前綴字元，讓雙手無需離開主輸入鍵區。
+
+#table(
+  columns: 3,
+  table.header([作用域], [快捷鍵], [前綴字元]),
+  [全部（預設）], [#kbd("Ctrl") + #kbd("1")], [—],
+  [應用程式], [#kbd("Ctrl") + #kbd("2")], [—],
+  [檔案], [#kbd("Ctrl") + #kbd("3")], [`/` 或 `~`],
+  [網頁], [#kbd("Ctrl") + #kbd("4")], [`?`],
+  [#link("/docs/launcher/calculator")[計算機]], [#kbd("Ctrl") + #kbd("5")], [`=`],
+  [#link("/docs/launcher/clipboard")[剪貼簿]], [#kbd("Ctrl") + #kbd("6")], [`;`],
+  [視窗], [#kbd("Ctrl") + #kbd("7")], [`#`],
+  [#link("/docs/launcher/emoji")[字元（Emoji 與符號）]], [#kbd("Ctrl") + #kbd("8")], [`:`],
+)
+
+= 全部與應用程式
+
+預設的 *全部* 作用域會搜尋已安裝的應用程式，並同時顯示即時計算結果、最多 3 筆符合的檔案、最多 3 筆網頁結果，也能直接開啟您輸入的網址。*應用程式* 作用域則專注搜尋已安裝的應用程式；若找不到符合項目，會根據本機套件中繼資料推薦可安裝的套件。
+
+- #kbd("Enter") 啟動應用程式。
+- #kbd("Ctrl") + #kbd("Right") 顯示該應用程式已開啟的視窗與額外動作。
+
+= 檔案
+
+- 依檔名搜尋，並可按 #kbd("Right") 自動補全路徑。
+- #kbd("Ctrl") + #kbd("G") 切換為搜尋檔案內容。
+- 使用如 `ext:md` 或 `in:~/Documents` 等篩選條件縮小搜尋結果。
+- 可即時預覽選中的檔案，並按 #kbd("Ctrl") + #kbd("K") 開啟動作選單。
+- 可選擇性納入 Launcher 自身的最近使用記錄、桌面環境的最近檔案清單、`zoxide` 或 `memy`。
+
+= 網頁
+
+- 搜尋 Firefox 與 Chromium 的書籤及瀏覽歷史，並跨工作階段保留網站圖示（favicon）。此功能預設關閉，需先至 #link("/docs/launcher/settings")[設定] 選擇要納入的瀏覽器設定檔。
+- 按下 #kbd("Alt") + #kbd("1")–#kbd("6") 快速開啟常用網站。
+- 輸入搜尋引擎關鍵字加一個空格（例如 `gh ` 代表 GitHub、`aw ` 代表 ArchWiki、`yt ` 代表 YouTube）。選取搜尋引擎後，按 #kbd("Tab") 可循環切換引擎，查詢為空時按 #kbd("Backspace") 則會移除該引擎標記。
+- #kbd("Right") 接受網址自動補全，#kbd("Enter") 開啟輸入的網址或選取項目，#kbd("Ctrl") + #kbd("Enter") 則改為進行網頁搜尋。
+- #kbd("Ctrl") + #kbd("K") 提供進階動作：以無痕／隱私視窗開啟、複製網址或 Markdown 連結、釘選或隱藏項目。
+
+= 視窗
+
+依視窗標題或應用程式名稱篩選目前開啟中的 Hyprland 視窗。
+
+- #kbd("Enter") 切換焦點至該視窗。
+- #kbd("Ctrl") + #kbd("Enter") 將該視窗移至您目前所在的工作區。

@@ -1,0 +1,24 @@
+#import "/components.typ": *
+
+#title[Remy'a Core]
+
+Remy'a Core es el servicio en segundo plano que necesita cada aplicación Remy'a. Instálalo una vez y olvídate de él: no hay ninguna ventana que abrir. Se inicia con tu sesión y mantiene sincronizados tu tema, foto de perfil y configuración entre #link("/docs/bar")[Bar], #link("/docs/screen-capture")[Screen Capture], #link("/docs/launcher")[Launcher] y #link("/docs/settings")[Settings].
+
+#warning[
+  Core está en *Beta*. Instala o actualiza siempre Core antes que cualquier otra aplicación Remy'a.
+]
+
+= Por qué es necesario
+
+Cada aplicación Remy'a habla con Core en lugar de hablar con las demás aplicaciones. Esto significa que puedes instalar solo las aplicaciones que quieras: Bar funciona sin Settings, Screen Capture funciona sin Bar, y así sucesivamente, mientras todas comparten un mismo tema y un mismo conjunto de preferencias.
+
+= Qué hace por ti
+
+- *Un tema en todas partes*: cambia el tema Material o tu foto de perfil en una aplicación y todas las aplicaciones Remy'a la siguen.
+- *Cuenta de Google compartida (opcional)*: conéctala una vez y comparte tu sesión iniciada, la sincronización de foto de perfil, las instantáneas de solo lectura de Calendar y Tasks entre las aplicaciones Remy'a, con tokens almacenados en el depósito de claves de tu sistema.
+- *Deja tu escritorio tranquilo*: Core no toca un ajuste del escritorio hasta que trabajas con él en una aplicación Remy'a, por ejemplo abriendo su página en Settings. Si tu ajuste guardado y tu escritorio actual discrepan más adelante, te pregunta cuál conservar en lugar de sobrescribir alguno.
+- *Actualizaciones seguras del sistema (opcional)*: un actualizador opcional permite que las aplicaciones Remy'a ejecuten una actualización completa del sistema tras pedir tu contraseña. Solo puede ejecutar esa única actualización, nada más.
+
+= Siguientes pasos
+
+#link("/docs/core/install")[Instala Core], y luego instala las aplicaciones que quieras desde la #link("/docs/start")[página de inicio].

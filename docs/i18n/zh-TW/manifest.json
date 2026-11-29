@@ -1,0 +1,11 @@
+{
+  "collections": [
+    { "slug": "start", "kind": "guide", "title": "快速開始", "description": "挑選適合您的應用程式、在 Arch Linux 與 Hyprland 上安裝，並保持版本更新。" },
+    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "狀態列、快速設定面板、螢幕音量與亮度 OSD 提示，以及通知中心。" },
+    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "螢幕截圖、捲動截圖、標註編輯、螢幕錄影與取色器。" },
+    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "開啟應用程式、檔案與網站，支援計算機、Emoji 挑選與剪貼簿歷史記錄。" },
+    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "集中管理系統偏好設定以及所有 Remy'a 應用程式的設定。" },
+    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "專為 Hyprland 設計的表現力鎖定畫面，目前處於早期預覽階段。" },
+    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "所有應用程式共用的背景服務，以及其 CLI 與 D-Bus API。" }
+  ]
+}

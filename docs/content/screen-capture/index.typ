@@ -18,6 +18,5 @@ Remy'a Screen Capture puts screenshots, scrolling capture, an annotation editor,
 
 = Get started
 
-+ #link("/docs/screen-capture/install")[Install Screen Capture].
-+ #link("/docs/screen-capture/shortcuts")[Bind it to keys] in Hyprland.
++ #link("/docs/screen-capture/install")[Install Screen Capture] and #link("/docs/screen-capture/install#set-up-keyboard-bindings")[bind it to keys] in Hyprland.
 + Learn the #link("/docs/screen-capture/screenshots")[screenshot editor], #link("/docs/screen-capture/recording")[recording], and the #link("/docs/screen-capture/color-picker")[color picker].

@@ -1,0 +1,13 @@
+{ "groups": [
+  { "title": "Leitfaden", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "Was Remy'a Settings leistet und wie weit die Entwicklung ist." },
+    { "slug": "install", "file": "install.typ", "title": "Installation & Updates", "description": "Installiere Settings, öffne es und füge optional eine Hyprland-Tastenkombination hinzu." },
+    { "slug": "using-settings", "file": "using-settings.typ", "title": "Settings verwenden", "description": "Tastenkürzel, alle Einstellungskategorien und was heute schon funktioniert." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Änderungsprotokoll", "description": "Was sich in jedem Settings-Release geändert hat." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Was für kommende Settings-Releases geplant ist." }
+  ] },
+  { "title": "Für Entwickler", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Befehlszeile", "description": "Befehlszeilenoptionen und Core-Befehle zum Öffnen von Settings." },
+    { "slug": "internals", "file": "internals.typ", "title": "Interna", "description": "Wie Settings mit Core zusammenarbeitet, installierte Apps findet und mit dem System kommuniziert." }
+  ] }
+] }

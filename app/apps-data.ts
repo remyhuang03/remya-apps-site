@@ -1,4 +1,5 @@
 import appsData from "../docs/apps.json";
+import { DEFAULT_LOCALE, type Locale } from "./i18n/locales";
 
 export type AppStage = "Beta" | "Dev" | "Preview" | "Release";
 
@@ -63,11 +64,19 @@ export function checksumsUrl(app: AppEntry): string | null {
     : null;
 }
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-});
+const formatters = new Map<string, Intl.DateTimeFormat>();
 
-export function formatReleaseDate(isoDate: string): string {
-  return dateFormatter.format(new Date(isoDate));
+export function formatReleaseDate(
+  isoDate: string,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
+  let formatter = formatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    });
+    formatters.set(locale, formatter);
+  }
+  return formatter.format(new Date(isoDate));
 }

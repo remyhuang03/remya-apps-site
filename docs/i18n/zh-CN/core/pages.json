@@ -1,0 +1,14 @@
+{ "groups": [
+  { "title": "指南", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概览", "description": "每个 Remy'a 应用都依赖的后台服务：只需安装一次，无需打开任何窗口。" },
+    { "slug": "install", "file": "install.typ", "title": "安装与更新", "description": "在安装其他 Remy'a 应用之前，通过 AUR 或发布归档包安装 Core。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Core 各版本的更新内容。" }
+  ] },
+  { "title": "开发者文档", "audience": "developer", "pages": [
+    { "slug": "architecture", "file": "architecture.typ", "title": "架构", "description": "构成 Core 的守护进程、命令行工具、系统更新器与客户端软件包。" },
+    { "slug": "settings-model", "file": "settings-model.typ", "title": "设置模型", "description": "Core 如何将设置分层、何时接管系统功能，以及应用如何存储偏好设置。" },
+    { "slug": "cli", "file": "cli.typ", "title": "CLI 参考", "description": "所有 remya 命令及其用途说明。" },
+    { "slug": "dbus-and-files", "file": "dbus-and-files.typ", "title": "D-Bus 与文件", "description": "Core 安装文件的位置、注册的服务以及写入的 Hyprland 配置文件。" },
+    { "slug": "roadmap", "file": "roadmap.typ", "title": "后续计划", "description": "正在开发但尚未发布的 Core 相关工作。" }
+  ] }
+] }

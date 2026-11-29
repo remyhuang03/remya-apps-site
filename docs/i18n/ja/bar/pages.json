@@ -1,0 +1,14 @@
+{ "groups": [
+  { "title": "ガイド", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概要", "description": "ワークスペース、メディア、システム統計、天気、カレンダー、タスク、通知、クイック設定を備えた Hyprland 向けの滑らかなステータスバー。" },
+    { "slug": "install", "file": "install.typ", "title": "インストールと更新", "description": "Bar をインストールし、自動起動と Hyprland のキーバインドを設定する方法。" },
+    { "slug": "using-bar", "file": "using-bar.typ", "title": "Bar の使い方", "description": "バーの各部分の表示内容と、パネル・クイック設定・ポップアップでできること。" },
+    { "slug": "settings", "file": "settings.typ", "title": "設定", "description": "設定ウィンドウを開き、各ページで変更できる項目を確認します。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "変更履歴", "description": "Bar の各リリースにおける変更点。" },
+    { "slug": "roadmap", "file": "roadmap.typ", "title": "今後の予定", "description": "実装済みで未リリースの機能。" }
+  ] },
+  { "title": "開発者向け", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "コマンドライン", "description": "Bar が受け付けるコマンドラインフラグ、設定ページ ID、D-Bus ショートカットシグナル。" },
+    { "slug": "internals", "file": "internals.typ", "title": "設定と内部構造", "description": "Bar が使用するファイル、サービス、依存関係、レイヤー名前空間。" }
+  ] }
+] }

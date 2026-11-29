@@ -1,0 +1,13 @@
+{ "groups": [
+  { "title": "指南", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概览", "description": "Remy'a Settings 的功能介绍及当前开发进度。" },
+    { "slug": "install", "file": "install.typ", "title": "安装与更新", "description": "安装 Settings、打开设置窗口并可选配置 Hyprland 快捷键绑定。" },
+    { "slug": "using-settings", "file": "using-settings.typ", "title": "使用 Settings", "description": "快捷键、各设置分类说明以及目前已可用的项目。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Settings 各版本的更新内容。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "即将推出的 Settings 版本规划。" }
+  ] },
+  { "title": "开发者文档", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "命令行", "description": "Settings 支持的命令行选项以及通过 Core 打开 Settings 的命令。" },
+    { "slug": "internals", "file": "internals.typ", "title": "内部机制", "description": "Settings 如何与 Core 协作、发现已安装应用以及与系统交互。" }
+  ] }
+] }

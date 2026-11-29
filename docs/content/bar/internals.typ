@@ -26,41 +26,8 @@ Notification history is stored in SQLite.
 
 Other integrations: media uses MPRIS; the tray is a native StatusNotifierItem (SNI) host and DBusMenu client; software dimming uses `hyprsunset`; Google Calendar, Google Tasks and Google profile picture sync use Core's Google OAuth integration.
 
-= Command line
+= Layer namespaces & CLI
 
-#raw("remya_bar --settings [page]", block: true, lang: "fish")
+The notification panel and sidebar use the layer namespaces `top.remya.bar/notifications-panel` and `top.remya.bar/sidebar`; disable Hyprland's `layersIn` animation on them (see #link("/docs/bar/install")[Install & update]).
 
-Opens the settings window, optionally on a specific page:
-
-#table(
-  columns: 2,
-  table.header([Page ID], [Page]),
-  [`layout`], [Layout],
-  [`osd`], [On-screen display (includes minimum `hyprsunset` gamma)],
-  [`weather`], [Weather],
-  [`calendar`], [Calendar],
-  [`notifications`], [Notifications],
-  [`ai-ring`], [AI quota rings],
-  [`tasks`], [Tasks],
-  [`material-theme`], [Shared Material theme (synced via Core)],
-  [`account`], [Google account and shared profile picture],
-)
-
-= Shortcut signals
-
-Bar listens on the session bus at object path `/top/remya/bar` for signals on the `top.remya.bar.Shortcuts` interface. Each signal takes the Hyprland instance signature (`$HYPRLAND_INSTANCE_SIGNATURE`) as its argument:
-
-#table(
-  columns: 2,
-  table.header([Signal], [Effect]),
-  [`ToggleSidebar`], [Toggle the Quick Settings sidebar],
-  [`VolumeUp` / `VolumeDown`], [Change volume and show the OSD],
-  [`VolumeMute`], [Toggle mute and show the OSD],
-  [`BrightnessUp` / `BrightnessDown`], [Change brightness and show the OSD],
-)
-
-Example:
-
-#raw("gdbus emit --session --object-path /top/remya/bar --signal top.remya.bar.Shortcuts.ToggleSidebar \"$HYPRLAND_INSTANCE_SIGNATURE\"", block: true, lang: "fish")
-
-The notification panel and sidebar use the layer namespaces `top.remya.bar/notifications-panel` and `top.remya.bar/sidebar`; disable Hyprland's `layersIn` animation on them (see #link("/docs/bar/shortcuts")[Set up shortcuts]).
+For command-line flags, settings page IDs, and D-Bus shortcut signals, see #link("/docs/bar/cli")[Command line].

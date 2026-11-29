@@ -1,12 +1,13 @@
 { "groups": [
   { "title": "Guide", "audience": "user", "pages": [
     { "slug": "index", "file": "index.typ", "title": "Overview", "description": "What Remy'a Settings does and how far along it is." },
-    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Settings from the AUR or a release archive and open it." },
+    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Settings, open it, and optionally add a Hyprland keybinding." },
     { "slug": "using-settings", "file": "using-settings.typ", "title": "Using Settings", "description": "Shortcuts, every settings category, and what works today." },
     { "slug": "changelog", "file": "changelog.typ", "title": "Changelog", "description": "What changed in each Settings release." },
     { "slug": "whats-next", "file": "whats-next.typ", "title": "What's next", "description": "What is planned for upcoming Settings releases." }
   ] },
   { "title": "For developers", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Command line", "description": "Command-line options and Core commands for opening Settings." },
     { "slug": "internals", "file": "internals.typ", "title": "Internals", "description": "How Settings works with Core, finds installed apps, and talks to the system." }
   ] }
 ] }

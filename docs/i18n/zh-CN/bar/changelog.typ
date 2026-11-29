@@ -1,0 +1,38 @@
+#import "/components.typ": *
+
+#title[更新日志]
+
+= v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- *天气*：新增天气状态栏项目与预报面板，支持逐小时和 7 天预报、已保存地点、单位设置及随天气变化的配色。
+- *时钟卡片中的日历与任务*：新增只读 Google 日历集成（支持月、周和日程视图及会议链接）以及 Google Tasks 集成（*正在处理*、*今天* 和 *即将到来* 视图，支持完成与撤销任务；完整编辑将在浏览器中打开 Google Tasks）。
+- *Google 账号*：在 *设置 → 账号* 中新增可选的 Google 账号登录与头像同步。
+- *布局设置*：重新设计了布局设置，支持逐行排列胶囊、实时胶囊预览、按卡片设置悬停或点击触发，以及可配置的系统卡片刷新率和图表历史范围。
+- *通知*：重新设计了分组通知历史与桌面提示弹窗，新增左/右侧弹窗位置设置，以及通过“全部清除”一并清除重要通知的选项。
+- *OSD 与调暗*：支持通过鼠标拖拽音量和亮度浮层滑块，并将软件调暗限定在所选输出显示器上。
+- *快捷设置与键盘*：在快捷设置中新增深色模式、飞行模式、省电模式、麦克风静音与 #link("/docs/launcher")[Launcher] 剪贴板工具，并在屏幕键盘上增加了 Launcher 的 *字符* 与 *剪贴板* 按钮。
+- *破坏性变更*：随着任务模块迁入时钟卡片，使用 `remya-bar.tasks-clock` 偏好设置替代了原有的 `remya-bar.tasks`。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[发布说明]
+
+= v0.2.1 #release-date("2026-11-18") #badge("beta", "Beta")
+
+- 音量、静音与亮度浮层现可在应用全屏时正常显示。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.1")[发布说明]
+
+= v0.2.0 #release-date("2026-11-18") #badge("beta", "Beta")
+
+- 支持选择状态栏停靠在顶部或底部（*设置 → 布局*）。面板、菜单、提示框与弹窗均会随之翻转方向，且布局变化带有动画过渡。
+- 共享 Material 主题与个人头像，会在设置窗口打开前预先生效。
+- 状态栏、面板与设置现作为同一个应用协同运行，状态栏重建时系统状态图表会保留历史数据。
+- 提升了显示器重新连接后的恢复稳定性。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.0")[发布说明]
+
+= v0.1.0 #release-date("2026-11-14") #badge("beta", "Beta")
+
+- 首个 Beta 版本，现基于 Remy'a Core `v0.1.0` 构建，配备独立设置窗口以及可响应系统事件的弹出浮层。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0")[发布说明]
+
+= 开发预览版
+
+- *`v0.1.0-dev.20261111.0`（2026-11-11）*：重启后保留的通知历史、AI 用量项目与面板，以及显示器断开或电脑休眠唤醒后的恢复能力。（#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261111.0")[发布说明]）
+- *`v0.1.0-dev.20261109.0`（2026-11-09）*：首个开发预览版，包含每台显示器上的状态栏、工作区、媒体、托盘、时钟、系统状态、电池、NVIDIA GPU 状态以及快捷设置。（#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261109.0")[发布说明]）

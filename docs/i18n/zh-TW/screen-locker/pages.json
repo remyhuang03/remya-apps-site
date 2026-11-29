@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "使用指南", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概覽", "description": "Hyprland 的介面預覽與選用型 Wayland 工作階段鎖定候選版，尚未獲核准用於日常鎖定螢幕。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "後續規劃", "description": "Screen Locker 公開發布前仍待完成的實體測試檢查與發布門檻。" }
+  ] },
+  { "title": "開發者文件", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "內部架構", "description": "技術架構、預覽旗標、安全鎖定架構、PAM 原則與剩餘發布門檻。" }
+  ] }
+] }

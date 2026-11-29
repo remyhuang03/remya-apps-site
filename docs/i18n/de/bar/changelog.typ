@@ -1,0 +1,38 @@
+#import "/components.typ": *
+
+#title[Änderungsprotokoll]
+
+= v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- *Wetter*: Wetter-Element in der Leiste und Vorhersage-Panel mit stündlicher und 7-Tage-Vorhersage, gespeicherten Orten, Einheiteneinstellungen und wetterangepassten Farben hinzugefügt.
+- *Kalender & Aufgaben in der Uhr-Karte*: schreibgeschützte Google-Kalender-Integration (Monats-, Wochen- und Agenda-Ansicht mit Besprechungslinks) und Google-Tasks-Integration (Ansichten *In Arbeit*, *Heute* und *Demnächst* mit Abhaken und Rückgängig; vollständige Bearbeitung öffnet Google Tasks im Browser) hinzugefügt.
+- *Google-Konto*: optionale Google-Konto-Anmeldung und Profilbild-Synchronisierung unter *Einstellungen → Konto* hinzugefügt.
+- *Layout-Einstellungen*: Layout-Einstellungen mit zeilenweiser Pill-Anordnung, Live-Pill-Vorschauen, Hover- oder Klick-Auslösern pro Karte sowie konfigurierbarem Aktualisierungsintervall und Verlaufszeitraum für die Systemkarte neu gestaltet.
+- *Benachrichtigungen*: gruppierten Benachrichtigungsverlauf und Desktop-Hinweise neu gestaltet, links- oder rechtsseitige Pop-up-Platzierung hinzugefügt und eine Option ergänzt, mit „Alle löschen“ auch kritische Benachrichtigungen zu entfernen.
+- *OSD & Abdunklung*: Ziehen mit der Maus für die Regler der Lautstärke- und Helligkeits-Pop-ups hinzugefügt und Software-Abdunklung auf den jeweiligen Bildschirm begrenzt.
+- *Schnelleinstellungen & Tastatur*: Dunkelmodus, Flugmodus, Energiesparmodus, Mikrofonstummschaltung und die Zwischenablage-Werkzeuge von #link("/docs/launcher")[Launcher] zu den Schnelleinstellungen sowie die Launcher-Schaltflächen *Zeichen* und *Zwischenablage* zur Bildschirmtastatur hinzugefügt.
+- *Inkompatible Änderung*: Die Einstellung `remya-bar.tasks` wurde durch `remya-bar.tasks-clock` ersetzt, da Aufgaben in die Uhr-Karte gewandert sind.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[Versionshinweise]
+
+= v0.2.1 #release-date("2026-11-18") #badge("beta", "Beta")
+
+- Lautstärke-, Stummschaltungs- und Helligkeits-Pop-ups werden nun auch angezeigt, wenn eine App im Vollbild läuft.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.1")[Versionshinweise]
+
+= v0.2.0 #release-date("2026-11-18") #badge("beta", "Beta")
+
+- Wahl, ob die Leiste oben oder unten sitzt (*Einstellungen → Layout*). Panels, Menüs, Tooltips und Pop-ups klappen passend um, und Layoutwechsel werden animiert.
+- Gemeinsames Material-Design und Profilbild, angewendet noch bevor das Einstellungsfenster geöffnet wird.
+- Leisten, Panels und Einstellungen laufen nun gemeinsam als eine App, und Systemwert-Diagramme behalten ihren Verlauf beim Neuaufbau der Leiste.
+- Bessere Wiederherstellung beim erneuten Verbinden eines Displays.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.0")[Versionshinweise]
+
+= v0.1.0 #release-date("2026-11-14") #badge("beta", "Beta")
+
+- Erste Beta, jetzt auf Remy'a Core `v0.1.0` aufgebaut, mit eigenständigem Einstellungsfenster und Pop-ups, die auch auf Systemereignisse reagieren.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0")[Versionshinweise]
+
+= Entwicklungsvorschauen
+
+- *`v0.1.0-dev.20261111.0` (2026-11-11)*: Benachrichtigungsverlauf über Neustarts hinweg gespeichert, Element und Panel für KI-Nutzung sowie Wiederherstellung nach Display-Trennung oder Ruhezustand. (#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261111.0")[Versionshinweise])
+- *`v0.1.0-dev.20261109.0` (2026-11-09)*: erste Vorschau mit einer Leiste auf jedem Monitor, Arbeitsbereichen, Medien, Tray, Uhr, Systemwerten, Akku, NVIDIA-GPU-Werten und Schnelleinstellungen. (#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261109.0")[Versionshinweise])

@@ -1,0 +1,14 @@
+{ "groups": [
+  { "title": "Leitfaden", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "Der Hintergrunddienst, den jede Remy'a-App benötigt: einmal installieren, und es muss nichts geöffnet werden." },
+    { "slug": "install", "file": "install.typ", "title": "Installation & Updates", "description": "Installiere Core aus dem AUR oder einem Release-Archiv vor jeder anderen Remy'a-App." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Änderungsprotokoll", "description": "Was sich in jedem Core-Release geändert hat." }
+  ] },
+  { "title": "Für Entwickler", "audience": "developer", "pages": [
+    { "slug": "architecture", "file": "architecture.typ", "title": "Architektur", "description": "Der Daemon, das Befehlszeilenwerkzeug, der System-Updater und die Client-Pakete, aus denen Core besteht." },
+    { "slug": "settings-model", "file": "settings-model.typ", "title": "Einstellungsmodell", "description": "Wie Core Einstellungen in Ebenen aufteilt, wann es eine Systemfunktion übernimmt und wie Apps Einstellungen speichern." },
+    { "slug": "cli", "file": "cli.typ", "title": "CLI-Referenz", "description": "Jeder remya-Befehl und was er bewirkt." },
+    { "slug": "dbus-and-files", "file": "dbus-and-files.typ", "title": "D-Bus & Dateien", "description": "Wo Core Dateien installiert, welche Dienste es registriert und welche Hyprland-Dateien es schreibt." },
+    { "slug": "roadmap", "file": "roadmap.typ", "title": "Wie es weitergeht", "description": "Arbeiten an Core, die bereits laufen, aber noch nicht veröffentlicht sind." }
+  ] }
+] }

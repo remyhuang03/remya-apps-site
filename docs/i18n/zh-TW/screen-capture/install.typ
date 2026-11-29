@@ -1,0 +1,58 @@
+#import "/components.typ": *
+
+#title[安裝與更新]
+
+#app-meta("screen-capture")
+
+Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝或更新 Core，再安裝 Screen Capture。
+
+= 安裝
+
+#tabs(
+  tab("Arch Linux (AUR)", [
+    安裝 Core 與 Screen Capture 的預先編譯二進位套件：
+    #raw("paru -S remya-core-bin remya-screen-capture-bin", block: true, lang: "fish")
+    或從原始碼編譯安裝：
+    #raw("paru -S remya-core remya-screen-capture", block: true, lang: "fish")
+    安裝所需的系統套件（第二行僅在使用螢幕錄影與影片編輯器時需要）：
+    #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
+  ]),
+  tab("其他 Linux（發布封存檔）", [
+    請先安裝 Core，再從 #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] 下載 `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`，並執行：
+    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_screen_capture-0.4.0-linux-x86_64.tar.zst\ncd remya_screen_capture-0.4.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    請確認您的發行版已安裝 `grim`、`wl-clipboard`、`gtk-layer-shell`、`wayland`、`inter-font` 與 `fontconfig`；若要使用螢幕錄影與影片剪輯功能，還需安裝 `gpu-screen-recorder`、`ffmpeg`、`mpv` 與 `libepoxy`。
+  ]),
+)
+
+= 設定鍵盤快捷鍵
+
+將以下幾行加入您的 Hyprland 設定檔（`~/.config/hypr/hyprland.lua`），即可透過按鍵開啟 Screen Capture：
+
+```lua
+-- Screenshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
+
+-- Screen recording (press again to stop)
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+
+-- Color picker
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+```
+
+#tip[
+  如果按下快捷鍵沒有反應，可能是 Hyprland 找不到執行檔。請將指令中的 `remya_screen_capture` 改為完整路徑 `~/.local/bin/remya_screen_capture`。
+]
+
+#table(
+  columns: 2,
+  table.header([快捷鍵], [功能說明]),
+  [#kbd("Super") + #kbd("Shift") + #kbd("S")], [進行螢幕截圖。],
+  [#kbd("Super") + #kbd("R")], [選擇要錄影的區域，或停止目前的錄影。],
+  [#kbd("Super") + #kbd("Shift") + #kbd("C")], [開啟取色器。],
+)
+
+應用程式內部的快捷鍵請參閱 #link("/docs/screen-capture/screenshots")[截圖]、#link("/docs/screen-capture/recording")[錄影] 與 #link("/docs/screen-capture/color-picker")[取色器] 頁面。
+
+= 更新
+
+使用您的 AUR 輔助工具進行更新（例如 `paru -Syu`），或使用新版發布封存檔重複上述安裝步驟。

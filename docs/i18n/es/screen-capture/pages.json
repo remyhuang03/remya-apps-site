@@ -1,0 +1,16 @@
+{ "groups": [
+  { "title": "Guía", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Resumen", "description": "Qué hace Screen Capture y en qué estado se encuentra hoy." },
+    { "slug": "install", "file": "install.typ", "title": "Instalar y actualizar", "description": "Instala Screen Capture y asigna teclas en Hyprland para capturas, grabación y el selector de color." },
+    { "slug": "screenshots", "file": "screenshots.typ", "title": "Capturas y edición", "description": "Captura una región, una ventana, la pantalla o una página con desplazamiento, y luego anótala y recórtala." },
+    { "slug": "recording", "file": "recording.typ", "title": "Grabar tu pantalla", "description": "Graba con audio, dibuja en vivo sobre la pantalla y luego recorta y exporta el vídeo." },
+    { "slug": "color-picker", "file": "color-picker.typ", "title": "Selector de color", "description": "Muestrea cualquier píxel en pantalla y cópialo en el formato que necesites." },
+    { "slug": "settings", "file": "settings.typ", "title": "Configuración", "description": "Elige los valores predeterminados de grabación, el comportamiento del selector de color y el tema de la aplicación." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Registro de cambios", "description": "Qué cambió en cada lanzamiento de Screen Capture." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Próximamente", "description": "Actualizaciones recientes y dónde consultar los próximos planes." }
+  ] },
+  { "title": "Para desarrolladores", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Línea de comandos", "description": "Todas las opciones de línea de comandos que acepta Screen Capture." },
+    { "slug": "internals", "file": "internals.typ", "title": "Configuración y detalles internos", "description": "Almacenamiento de preferencias, dependencias, servicio en segundo plano y pila tecnológica." }
+  ] }
+] }

@@ -1,0 +1,11 @@
+{
+  "collections": [
+    { "slug": "start", "kind": "guide", "title": "はじめに", "description": "アプリの選び方、Arch Linux と Hyprland へのインストール方法、最新状態の維持方法。" },
+    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "ステータスバー、クイック設定、画面上の音量・輝度表示、通知。" },
+    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "スクリーンショット、スクロールキャプチャ、注釈、画面録画、カラーピッカー。" },
+    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "アプリ・ファイル・ウェブサイトの起動、計算、絵文字選択、クリップボード履歴の再利用。" },
+    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "システム環境設定と、すべての Remy'a アプリの設定を 1 か所で管理。" },
+    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "Hyprland 向けの表現豊かなロック画面（初期プレビュー）。" },
+    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "すべてのアプリが依存する共有バックグラウンドサービス、およびその CLI と D-Bus API。" }
+  ]
+}

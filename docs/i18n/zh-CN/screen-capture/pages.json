@@ -1,0 +1,16 @@
+{ "groups": [
+  { "title": "指南", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概览", "description": "了解 Screen Capture 的功能与当前开发阶段。" },
+    { "slug": "install", "file": "install.typ", "title": "安装与更新", "description": "安装 Screen Capture，并在 Hyprland 中为截图、录屏与取色器绑定快捷键。" },
+    { "slug": "screenshots", "file": "screenshots.typ", "title": "截图与编辑", "description": "捕获区域、窗口、全屏或滚动长页面，随后进行标注与裁剪。" },
+    { "slug": "recording", "file": "recording.typ", "title": "录制屏幕", "description": "录制系统音频与麦克风、在屏幕上实时涂鸦，并裁剪导出视频。" },
+    { "slug": "color-picker", "file": "color-picker.typ", "title": "屏幕取色", "description": "吸取屏幕上的任意像素，并以您需要的格式复制。" },
+    { "slug": "settings", "file": "settings.typ", "title": "设置", "description": "配置录屏默认项、取色器行为以及应用主题。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Screen Capture 各版本的更新内容。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "近期更新内容以及后续规划的查阅入口。" }
+  ] },
+  { "title": "开发者文档", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "命令行", "description": "Screen Capture 支持的所有命令行参数。" },
+    { "slug": "internals", "file": "internals.typ", "title": "配置与内部机制", "description": "偏好设置存储、系统依赖、后台服务以及技术栈。" }
+  ] }
+] }

@@ -1,0 +1,11 @@
+{
+  "collections": [
+    { "slug": "start", "kind": "guide", "title": "Primeros pasos", "description": "Elige aplicaciones, instálalas en Arch Linux e Hyprland y mantenlas al día." },
+    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "Barra de estado, Configuración rápida, volumen y brillo en pantalla y notificaciones." },
+    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "Capturas de pantalla, captura con desplazamiento, anotación, grabación de pantalla y selector de color." },
+    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "Abre aplicaciones, archivos y sitios web, calcula, elige emojis y reutiliza tu portapapeles." },
+    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "Un único lugar para las preferencias del sistema y la configuración de cada aplicación Remy'a." },
+    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "Una pantalla de bloqueo expresiva para Hyprland, en vista previa temprana." },
+    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "El servicio compartido en segundo plano del que depende cada aplicación, además de su CLI y API D-Bus." }
+  ]
+}

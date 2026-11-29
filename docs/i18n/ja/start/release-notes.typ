@@ -1,0 +1,129 @@
+#import "/components.typ": *
+
+#title[リリースノート]
+
+スイート全体のリリース履歴です（新しい順）。各アプリにも独自の変更履歴があります: #link("/docs/core/changelog")[Core]、#link("/docs/bar/changelog")[Bar]、#link("/docs/screen-capture/changelog")[Screen Capture]、#link("/docs/launcher/changelog")[Launcher]、#link("/docs/settings/changelog")[Settings]。
+
+= 2026-11-27
+
+== Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
+
+- オプションの常駐起動（`--background`）と新しい *Startup* 設定ページを追加しました。
+- マルチ出力プレビューの鮮明化、専用のカラーピッカーモード、ディスプレイ内に制限された領域ドラッグとルーペ横のポインターヒント、選択後のクイックアクション（*Copy* / *Edit* / *Scan QR*）、ドッキング可能な録画ツールバーハンドルを追加しました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[リリースノート]、#link("/docs/screen-capture")[Screen Capture ドキュメント]
+
+== Remy'a Launcher v0.1.0 #badge("beta", "Beta")
+
+- Dev から Beta に昇格し、ビルド済みおよびソースの AUR パッケージ（`remya-launcher-bin`、`remya-launcher`）を提供開始しました。
+- 設定可能な常駐起動（`top.remya.launcher.gui.service`）、直接起動できる Characters モード（`--characters`）、化学のモル質量および濃度計算、永続化されるウェブ履歴ファビコン、統一された MD3E 設定コントロールを追加しました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[リリースノート]、#link("/docs/launcher")[Launcher ドキュメント]
+
+== Remy'a Bar v0.3.0 #badge("beta", "Beta")
+
+- 天気ピルと予報パネル、時計カード内の読み取り専用 Google カレンダーと Google ToDo リスト、および任意の Google アカウントとアバター同期を追加しました。
+- 行ベースのレイアウト設定への刷新、システムカードの更新・履歴オプション、アラート側選択と重大通知のクリアアクションを備えたグループ化通知の再設計、出力ごとの減光に対応したドラッグ可能な音量・輝度 OSD スライダー、クイック設定および画面上のキーボードから Launcher へのショートカットを追加しました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[リリースノート]、#link("/docs/bar")[Bar ドキュメント]
+
+== Remy'a Settings v0.1.0-dev.20261126.0 #badge("dev", "Dev")
+
+- `remya_ui` の統一された MD3E 選択コントロールを採用し、カメラプレビューの依存関係を Core `v0.3.0` と同期し、NixOS 開発シェルサポートを追加しました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[リリースノート]、#link("/docs/settings")[Settings ドキュメント]
+
+== Remy'a Core v0.3.0 #badge("beta", "Beta")
+
+- システムキーリングに保存される共有 Google アカウント認可、Google アバター同期、およびデーモン・D-Bus API・CLI における読み取り専用 Google カレンダーと Google ToDo リストのサポートを追加しました。
+- 安全な最低輝度を備えた出力ごとのディスプレイ減光、および `remya_ui` の統一された MD3E 選択コントロールを追加しました。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[リリースノート]、#link("/docs/core")[Core ドキュメント]
+
+= 2026-11-18
+
+== Remy'a Bar v0.2.1 #badge("beta", "Beta")
+
+- アプリがフルスクリーン表示中でも、音量、ミュート、輝度のインジケーターが表示されるようになりました。
+- Core `v0.2.0` が必要です。#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.1")[リリースノート]、#link("/docs/bar")[Bar ドキュメント]
+
+== Remy'a Screen Capture v0.3.0 #badge("beta", "Beta")
+
+- キャプチャ、エディター、設定の各ウィンドウが開く前に、共有 Material テーマが適用されるようになりました。
+- より滑らかな画像編集、動画エディターでのコマ送り・コマ戻しとトリミング、録画コントロールの音声切り替え、ツールバードラッグの高速化、キャプチャ処理の停止を防ぐタイムアウト制限を追加しました。
+- Core `v0.2.0` が必要です。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.3.0")[リリースノート]、#link("/docs/screen-capture")[Screen Capture ドキュメント]
+
+== Remy'a Launcher v0.1.0-dev.20261118.0 #badge("dev", "Dev")
+
+- 初のバージョン付き開発リリース: アプリ、ファイル検索（名前と内容、プレビューとアクション付き）、任意のブラウザーブックマーク・履歴を含むウェブ検索、ウィンドウスイッチャー、電卓、オフライン絵文字（Emoji 18）と記号、クリップボード履歴を搭載しました。
+- Core `v0.2.0` が必要です。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0-dev.20261118.0")[リリースノート]、#link("/docs/launcher")[Launcher ドキュメント]
+
+== Remy'a Bar v0.2.0 #badge("beta", "Beta")
+
+- バーを画面の上端または下端に配置できるようになり（*Bar Settings → Layout*）、レイアウト変更時のアニメーションを追加しました。
+- 共有 Material テーマとプロフィール画像の編集、音量・輝度インジケーターのアニメーション、ディスプレイ再接続時の復帰処理を追加しました。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.2.0")[リリースノート]、#link("/docs/bar")[Bar ドキュメント]
+
+== Remy'a Settings v0.1.0-dev.20261118.0 #badge("dev", "Dev")
+
+- 共有 Material テーマとプロフィール画像の編集、タッチスクリーンが制御するディスプレイの選択、ディスク暗号化状態の読み取り専用表示を追加しました。
+- ライブのシステム値とアプリアイコンの更新信頼性を向上させました。
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261118.0")[リリースノート]、#link("/docs/settings")[Settings ドキュメント]
+
+== Remy'a Core v0.2.0 #badge("beta", "Beta")
+
+- すべてのアプリ向けの共有 Material テーマとプロフィール画像、タッチスクリーンとディスプレイの対応付け、読み取り専用のディスク暗号化状態、認証プロンプトのタイムアウト制限、アプリの自動再接続を追加しました。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.2.0")[リリースノート]、#link("/docs/core")[Core ドキュメント]
+
+= 2026-11-14
+
+== Remy'a Screen Capture v0.2.0 #badge("beta", "Beta")
+
+- 専用の設定ウィンドウを追加し、キャプチャオーバーレイを開く際に画面を静止させるようにしました。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.2.0")[リリースノート]
+
+== Remy'a Bar v0.1.0 #badge("beta", "Beta")
+
+- Core 上に構築された初のベータ版。独自の設定ウィンドウとシステムイベントの画面上インジケーターを備えています。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0")[リリースノート]
+
+== Remy'a Settings v0.1.0-dev.20261114.0 #badge("dev", "Dev")
+
+- Core 上に再構築: Settings はいつでも閉じられる軽量なウィンドウになり、インストール済みの Remy'a アプリ一覧を表示するようになりました。
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261114.0")[リリースノート]
+
+== Remy'a Core v0.1.0 #badge("beta", "Beta")
+
+- 共有バックグラウンドサービスの初のベータ版。`remya` コマンドラインツールとシステム更新ヘルパーを備えています。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.1.0")[リリースノート]
+
+= 2026-11-13
+
+== Remy'a Screen Capture v0.1.0 #badge("beta", "Beta")
+
+- 初のベータ版: 領域・ウィンドウ・スクロールのスクリーンショット、注釈エディター、ライブ描画付き画面録画、動画トリマーと書き出し、カラーピッカーを搭載。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.1.0")[リリースノート]
+
+== Remy'a Settings v0.1.0-dev.20261113.0 #badge("dev", "Dev")
+
+- プリンター管理、Hyprland のウィンドウルールとセッション変数、画面上インジケーターの配置、Launcher のクリップボード設定を追加。
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261113.0")[リリースノート]
+
+= 2026-11-11
+
+== Remy'a Bar v0.1.0-dev.20261111.0 #badge("dev", "Dev")
+
+- 再起動後も残る通知履歴、CodexBar の AI 使用量リングとカード、ディスプレイ変更やサスペンド後の復帰処理を追加。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261111.0")[リリースノート]
+
+== Remy'a Settings v0.1.0-dev.20261111.0 #badge("dev", "Dev")
+
+- AI ページの再設計、デスクトップ・外観・言語コントロールの拡充、より安全なテーマパックのインストールを追加。
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261111.0")[リリースノート]
+
+= 2026-11-09
+
+== Remy'a Bar v0.1.0-dev.20261109.0 #badge("dev", "Dev")
+
+- 初の開発プレビュー: 全モニター上のバー、ワークスペース、メディア、トレイ、時計、電源・リソースカード、NVIDIA GPU 統計、クイック設定を搭載。
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.1.0-dev.20261109.0")[リリースノート]
+
+== Remy'a Settings v0.1.0-dev.20261109.0 #badge("dev", "Dev")
+
+- ディスプレイ、背景、電源、入力デバイス、テーマ、マルチタスクを対象とした初の開発プレビュー。
+- #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261109.0")[リリースノート]

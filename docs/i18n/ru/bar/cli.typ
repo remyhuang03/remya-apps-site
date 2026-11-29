@@ -1,0 +1,49 @@
+#import "/components.typ": *
+
+#title[Командная строка]
+
+Исполняемый файл — `remya_bar`, устанавливается в `~/.local/bin`.
+
+= Команды и флаги
+
+#table(
+  columns: 2,
+  table.header([Команда], [Поведение]),
+  [`remya_bar`], [Запускает Remy'a Bar на всех подключённых мониторах или активирует уже работающий экземпляр.],
+  [`remya_bar --settings [page]`], [Открывает отдельное окно настроек, при необходимости сразу переходя к указанному ниже идентификатору страницы.],
+)
+
+= Идентификаторы страниц настроек
+
+#table(
+  columns: 2,
+  table.header([ID страницы], [Страница]),
+  [`layout`], [Макет],
+  [`osd`], [Экранные индикаторы (включая минимальную гамму `hyprsunset`)],
+  [`weather`], [Погода],
+  [`calendar`], [Календарь],
+  [`notifications`], [Уведомления],
+  [`ai-ring`], [Кольца квот ИИ],
+  [`tasks`], [Задачи],
+  [`material-theme`], [Общая тема Material (синхронизируется через Core)],
+  [`account`], [Аккаунт Google и общее фото профиля],
+)
+
+= Сигналы быстрого доступа D-Bus
+
+Bar слушает на сессионной шине по пути объекта `/top/remya/bar` сигналы интерфейса `top.remya.bar.Shortcuts`. Каждый сигнал принимает в качестве аргумента сигнатуру экземпляра Hyprland (`$HYPRLAND_INSTANCE_SIGNATURE`):
+
+#table(
+  columns: 2,
+  table.header([Сигнал], [Действие]),
+  [`ToggleSidebar`], [Переключить боковую панель Быстрых настроек],
+  [`VolumeUp` / `VolumeDown`], [Изменить громкость и показать OSD],
+  [`VolumeMute`], [Переключить беззвучный режим и показать OSD],
+  [`BrightnessUp` / `BrightnessDown`], [Изменить яркость и показать OSD],
+)
+
+Пример:
+
+#raw("gdbus emit --session --object-path /top/remya/bar --signal top.remya.bar.Shortcuts.ToggleSidebar \"$HYPRLAND_INSTANCE_SIGNATURE\"", block: true, lang: "fish")
+
+Готовые горячие клавиши для Hyprland см. на странице #link("/docs/bar/install")[Установка и обновление].

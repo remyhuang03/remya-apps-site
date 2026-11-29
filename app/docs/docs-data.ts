@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "../i18n/locales";
 
 export type Heading = { level: number; id: string; title: string };
 export type Audience = "user" | "developer";
@@ -21,25 +22,40 @@ export type DocPage = PageLink & {
   text: string;
   headings: Heading[];
 };
-type DocsBuild = { version: number; collections: DocCollection[]; pages: DocPage[] };
+type DocsBuild = { version: number; locale: string; collections: DocCollection[]; pages: DocPage[] };
 
-let cache: DocsBuild | undefined;
-function docsBuild(): DocsBuild {
-  if (cache) return cache;
-  const file = join(process.cwd(), "docs", ".generated", "pages.json");
+const cache = new Map<Locale, DocsBuild>();
+
+function docsBuild(locale: Locale = DEFAULT_LOCALE): DocsBuild {
+  const existing = cache.get(locale);
+  if (existing) return existing;
+  const file = join(process.cwd(), "docs", ".generated", `pages.${locale}.json`);
   const data = JSON.parse(readFileSync(file, "utf8")) as DocsBuild;
-  if (data.version !== 2) throw new Error("Incompatible Typst docs build output");
-  return (cache = data);
+  if (data.version !== 3) throw new Error("Incompatible Typst docs build output");
+  cache.set(locale, data);
+  return data;
 }
 
-export const docHref = (collection: string, page: string) =>
-  "/docs/" + collection + (page === "index" ? "" : "/" + page);
+export const docHref = (
+  collection: string,
+  page: string,
+  locale: Locale = DEFAULT_LOCALE,
+) => localizeHref(locale, "/docs/" + collection + (page === "index" ? "" : "/" + page));
 
-export const allCollections = () => docsBuild().collections;
-export const collectionBySlug = (slug: string) =>
-  docsBuild().collections.find((item) => item.slug === slug);
-export const docPage = (collection: string, slug: string) =>
-  docsBuild().pages.find((item) => item.collection === collection && item.slug === slug);
+export const allCollections = (locale: Locale = DEFAULT_LOCALE) =>
+  docsBuild(locale).collections;
+
+export const collectionBySlug = (slug: string, locale: Locale = DEFAULT_LOCALE) =>
+  docsBuild(locale).collections.find((item) => item.slug === slug);
+
+export const docPage = (
+  collection: string,
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+) =>
+  docsBuild(locale).pages.find(
+    (item) => item.collection === collection && item.slug === slug,
+  );
 
 /** Pages of a collection in sidebar order (guide groups, then developer groups). */
 export function orderedPages(collection: DocCollection) {
@@ -48,10 +64,11 @@ export function orderedPages(collection: DocCollection) {
     .flatMap((group) => group.pages);
 }
 
-export function docsSearchIndex() {
-  const titles = new Map(docsBuild().collections.map((item) => [item.slug, item.title]));
-  return docsBuild().pages.map((page) => ({
-    href: docHref(page.collection, page.slug),
+export function docsSearchIndex(locale: Locale = DEFAULT_LOCALE) {
+  const build = docsBuild(locale);
+  const titles = new Map(build.collections.map((item) => [item.slug, item.title]));
+  return build.pages.map((page) => ({
+    href: docHref(page.collection, page.slug, locale),
     title: page.title,
     description: page.description,
     context: titles.get(page.collection) + " · " + page.group,

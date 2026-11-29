@@ -1,0 +1,16 @@
+{ "groups": [
+  { "title": "Leitfaden", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "Was Screen Capture leistet und wo die Entwicklung heute steht." },
+    { "slug": "install", "file": "install.typ", "title": "Installation & Updates", "description": "Installiere Screen Capture und lege in Hyprland Tastenkürzel für Screenshots, Aufnahme und Farbwähler fest." },
+    { "slug": "screenshots", "file": "screenshots.typ", "title": "Screenshots & Bearbeitung", "description": "Nimm einen Bereich, ein Fenster, den Bildschirm oder eine scrollende Seite auf, markiere und schneide zu." },
+    { "slug": "recording", "file": "recording.typ", "title": "Bildschirm aufnehmen", "description": "Nimm mit Ton auf, zeichne live auf dem Bildschirm, schneide zu und exportiere das Video." },
+    { "slug": "color-picker", "file": "color-picker.typ", "title": "Farben aufnehmen", "description": "Miss jedes beliebige Pixel auf dem Bildschirm und kopiere den Farbwert im gewünschten Format." },
+    { "slug": "settings", "file": "settings.typ", "title": "Einstellungen", "description": "Wähle Aufnahme-Standardwerte, Verhalten des Farbwählers und das App-Design." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Änderungsprotokoll", "description": "Was sich in jedem Screen-Capture-Release geändert hat." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Aktuelle Updates und wo kommende Pläne zu finden sind." }
+  ] },
+  { "title": "Für Entwickler", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Befehlszeile", "description": "Jede Befehlszeilenoption, die Screen Capture annimmt." },
+    { "slug": "internals", "file": "internals.typ", "title": "Konfiguration & Interna", "description": "Speicherung von Einstellungen, Abhängigkeiten, Hintergrunddienst und Tech-Stack." }
+  ] }
+] }

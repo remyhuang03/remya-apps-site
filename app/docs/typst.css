@@ -123,6 +123,7 @@
 .docs-callout[data-kind="tip"]::before { content: "Tip"; }
 .docs-typst-content .docs-callout[data-kind="warning"] { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 .docs-callout[data-kind="warning"]::before { content: "Warning"; }
+.docs-callout[data-label]::before { content: attr(data-label); }
 .docs-callout a { color: inherit; }
 .docs-typst-content .docs-callout :is(:not(pre) > code, kbd) {
   background: color-mix(in srgb, currentColor 12%, transparent);

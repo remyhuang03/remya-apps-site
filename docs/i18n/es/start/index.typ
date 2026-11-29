@@ -1,0 +1,33 @@
+#import "/components.typ": *
+
+#title[Primeros pasos]
+
+Remy'a Apps es una suite de aplicaciones de escritorio con Material Design 3 Expressive para Hyprland en Arch Linux. Cada aplicación se instala y ejecuta por separado, así que puedes elegir solo las que quieras.
+
+= Las aplicaciones
+
+- #link("/docs/bar")[*Bar*] — una barra de estado con espacios de trabajo, multimedia, monitor del sistema, uso de IA, notificaciones, indicadores en pantalla de volumen y brillo, y Configuración rápida.
+- #link("/docs/screen-capture")[*Screen Capture*] — capturas de pantalla (incluida captura con desplazamiento), un editor de anotaciones, grabación de pantalla con recortador y un selector de color.
+- #link("/docs/launcher")[*Launcher*] — un lanzador centrado en el teclado para aplicaciones, archivos, búsqueda web, ventanas abiertas, calculadora, emojis e historial del portapapeles.
+- #link("/docs/settings")[*Settings*] — una aplicación de configuración del sistema para tu escritorio, además de un acceso directo a la configuración propia de cada aplicación Remy'a instalada.
+- #link("/docs/screen-locker")[*Screen Locker*] — una pantalla de bloqueo que aún es una vista previa de diseño temprana y todavía no está disponible.
+
+Cada aplicación también necesita *Remy'a Core*. No lo eliges como las aplicaciones anteriores: es un pequeño servicio en segundo plano que se instala una sola vez junto con cualquier aplicación y mantiene sincronizados tu tema, cuenta y configuración entre ellas. Consulta #link("/docs/core")[Core] para ver los detalles.
+
+= Requisitos
+
+- Arch Linux en un PC de 64 bits (`x86_64`) o una distribución compatible.
+- Una sesión de Hyprland.
+- Un asistente de AUR como `paru` o `yay` — o, si lo prefieres, puedes instalar desde los archivos de lanzamiento descargables.
+
+= Madurez
+
+#note[
+  La suite es joven y la madurez varía según la aplicación. Core, Bar, Screen Capture y Launcher están en *Beta*. Settings es una vista previa *Dev*. Screen Locker es una *Vista previa* privada sin lanzamiento público. Espera asperezas e instala o actualiza siempre Core antes que las aplicaciones.
+]
+
+= Siguientes pasos
+
+- #link("/docs/start/install")[Instala] las aplicaciones que quieras.
+- Lee las #link("/docs/start/release-notes")[notas de lanzamiento] para ver qué ha cambiado recientemente.
+- Consulta la #link("/docs/start/roadmap")[hoja de ruta] para saber qué está por venir.

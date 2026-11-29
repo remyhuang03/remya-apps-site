@@ -1,0 +1,44 @@
+#import "/components.typ": *
+
+#title[配置与内部机制]
+
+= 偏好设置
+
+自 `v0.2.0` 起，录屏和取色器的偏好设置通过 Remy'a Core 的 `AppPreferences('remya-screen-capture')` 进行管理。设置窗口（`--settings [page]`）包含以下页面：
+
+#table(
+  columns: 2,
+  table.header([页面 ID], [配置键]),
+  [`recording`], [系统音频、麦克风与光标捕获的默认开关。],
+  [`color-picker`], [取色后动作（`copyAndOpen`、`copyOnly`、`openOnly`）、默认格式、启用的格式列表、大写输出与历史记录数量上限（0–128）。],
+  [`startup`], [启动模式（`resident-startup` 布尔值，默认为 `true`），控制 `top.remya.screen_capture.gui.service` 是否在后台保持预热运行。],
+  [`material-theme`], [通过 #link("/docs/core")[Remy'a Core] 同步的共享 Material 主题。],
+)
+
+= 捕获流水线
+
+- *启动即冻结*：在遮罩层初始化的同时冻结桌面画面，从而能够捕获瞬态界面，并提供清晰的多显示器预览。
+- *滚动截图*：通过 `zwlr_virtual_pointer_v1` 自动滚动，并在 Rust 中完成 PNG 图像拼接。
+- *二维码扫描*：在 Rust 中使用 `rqrr` 解码二维码。
+- *屏幕录制*：基于 GPU Screen Recorder 后端。
+- *视频编辑器*：使用 `libmpv` 进行帧级精确预览，并使用 `ffmpeg` 进行裁剪与导出。
+- *剪贴板*：通过 `wl-clipboard` 写入 Wayland 剪贴板。
+
+= 依赖项
+
+#table(
+  columns: 2,
+  table.header([用途], [Arch 软件包]),
+  [截图、剪贴板与界面], [`grim`、`wl-clipboard`、`gtk-layer-shell`、`wayland`、`wayland-protocols`、`inter-font`、`fontconfig`],
+  [录屏与视频编辑器], [`gpu-screen-recorder`、`ffmpeg`、`mpv`、`libepoxy`],
+)
+
+= 后台服务
+
+可选的 `top.remya.screen_capture.gui.service` 用户服务单元会维持一个预热常驻进程（`--background`），使遮罩层能够瞬间弹出。该服务默认启用，并受 `startup` 设置页面中 `resident-startup` 偏好控制。
+
+= 技术栈
+
+Flutter 3.47.9 · Rust 2024 · GPU Screen Recorder · libmpv · FFmpeg。采用 PolyForm Noncommercial 1.0.0 许可证分发。
+
+源码仓库：#link("https://github.com/remyhuang03/remya-screen-capture")[remyhuang03/remya-screen-capture]。

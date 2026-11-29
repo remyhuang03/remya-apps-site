@@ -1,0 +1,14 @@
+{ "groups": [
+  { "title": "Leitfaden", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "Eine flüssige Statusleiste für Hyprland mit Arbeitsbereichen, Medien, Systemwerten, Wetter, Kalender, Aufgaben, Benachrichtigungen und Schnelleinstellungen." },
+    { "slug": "install", "file": "install.typ", "title": "Installation & Updates", "description": "Installiere Bar, richte den Autostart ein und konfiguriere Hyprland-Tastenkombinationen." },
+    { "slug": "using-bar", "file": "using-bar.typ", "title": "Bar verwenden", "description": "Was jeder Bereich der Leiste zeigt und was ihre Panels, Schnelleinstellungen und Pop-ups können." },
+    { "slug": "settings", "file": "settings.typ", "title": "Einstellungen", "description": "Öffne das Einstellungsfenster und sieh dir an, was sich auf jeder Seite anpassen lässt." },
+    { "slug": "changelog", "file": "changelog.typ", "title": "Änderungsprotokoll", "description": "Was sich in jedem Bar-Release geändert hat." },
+    { "slug": "roadmap", "file": "roadmap.typ", "title": "Wie es weitergeht", "description": "Funktionen, die bereits gebaut sind, aber noch nicht veröffentlicht wurden." }
+  ] },
+  { "title": "Für Entwickler", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "Befehlszeile", "description": "Befehlszeilen-Flags, Seiten-IDs für Einstellungen und D-Bus-Tastenkürzelsignale, die Bar annimmt." },
+    { "slug": "internals", "file": "internals.typ", "title": "Konfiguration & Interna", "description": "Dateien, Dienste, Abhängigkeiten und Layer-Namespaces, die Bar verwendet." }
+  ] }
+] }

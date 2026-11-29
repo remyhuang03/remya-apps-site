@@ -1,8 +1,7 @@
 { "groups": [
   { "title": "Guide", "audience": "user", "pages": [
     { "slug": "index", "file": "index.typ", "title": "Overview", "description": "What Launcher does and where it stands today." },
-    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Launcher and turn on its background helpers." },
-    { "slug": "shortcuts", "file": "shortcuts.typ", "title": "Set up shortcuts", "description": "Open Launcher with a tap of Super and clipboard history with Super+V." },
+    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Launcher, turn on its background helpers, and set up Hyprland keyboard bindings." },
     { "slug": "search", "file": "search.typ", "title": "Search & launch", "description": "Find and open apps, files, websites and windows from one search box." },
     { "slug": "calculator", "file": "calculator.typ", "title": "Calculator", "description": "Do math, unit and currency conversions right in the launcher." },
     { "slug": "emoji", "file": "emoji.typ", "title": "Emoji & symbols", "description": "Search emoji and symbols offline and copy or paste them." },

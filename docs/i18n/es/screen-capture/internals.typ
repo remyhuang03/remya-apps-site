@@ -1,0 +1,44 @@
+#import "/components.typ": *
+
+#title[Configuración y detalles internos]
+
+= Preferencias
+
+Desde la `v0.2.0`, las preferencias de grabación y del selector de color residen en Remy'a Core bajo `AppPreferences('remya-screen-capture')`. La ventana de configuración (`--settings [page]`) expone estas páginas:
+
+#table(
+  columns: 2,
+  table.header([ID de página], [Claves]),
+  [`recording`], [Interruptores predeterminados para audio del sistema, micrófono y captura del cursor.],
+  [`color-picker`], [Acción al elegir (`copyAndOpen`, `copyOnly`, `openOnly`), formato predeterminado, lista de formatos habilitados, formato en mayúsculas y tamaño del historial (0–128).],
+  [`startup`], [Modo de inicio (booleano `resident-startup`, predeterminado `true`), que controla si `top.remya.screen_capture.gui.service` permanece preparado en segundo plano.],
+  [`material-theme`], [Tema Material compartido sincronizado mediante #link("/docs/core")[Remy'a Core].],
+)
+
+= Canalización de captura
+
+- *Congelación al iniciar*: el escritorio se congela mientras la superposición se inicializa, de modo que se captura la interfaz transitoria, con vistas previas multipantalla nítidas.
+- *Captura con desplazamiento*: desplazamiento automático mediante `zwlr_virtual_pointer_v1`, con unión de PNG realizada en Rust.
+- *Escaneo QR*: decodificación de códigos QR en Rust usando `rqrr`.
+- *Grabación*: backend GPU Screen Recorder.
+- *Editor de vídeo*: `libmpv` para vista previa precisa por cuadro y `ffmpeg` para recorte y exportación.
+- *Portapapeles*: portapapeles de Wayland mediante `wl-clipboard`.
+
+= Dependencias
+
+#table(
+  columns: 2,
+  table.header([Propósito], [Paquetes de Arch]),
+  [Capturas de pantalla, portapapeles, UI], [`grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `wayland-protocols`, `inter-font`, `fontconfig`],
+  [Grabación y editor de vídeo], [`gpu-screen-recorder`, `ffmpeg`, `mpv`, `libepoxy`],
+)
+
+= Servicio en segundo plano
+
+Una unidad de usuario opcional `top.remya.screen_capture.gui.service` mantiene un proceso preparado en ejecución (`--background`) para que las superposiciones aparezcan al instante. Está activada de forma predeterminada y respeta la preferencia `resident-startup` en la página de configuración `startup`.
+
+= Pila tecnológica
+
+Flutter 3.47.9 · Rust 2024 · GPU Screen Recorder · libmpv · FFmpeg. Licenciado bajo PolyForm Noncommercial 1.0.0.
+
+Código fuente: #link("https://github.com/remyhuang03/remya-screen-capture")[remyhuang03/remya-screen-capture].

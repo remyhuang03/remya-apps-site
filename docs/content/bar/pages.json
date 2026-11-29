@@ -1,14 +1,14 @@
 { "groups": [
   { "title": "Guide", "audience": "user", "pages": [
     { "slug": "index", "file": "index.typ", "title": "Overview", "description": "A fluid status bar for Hyprland with workspaces, media, system stats, weather, calendar, tasks, notifications and Quick Settings." },
-    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Bar from the AUR or a release archive and choose whether it starts automatically." },
-    { "slug": "shortcuts", "file": "shortcuts.typ", "title": "Set up shortcuts", "description": "Add Hyprland keybindings for Quick Settings, volume and brightness." },
+    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Bar, configure auto-start, and set up Hyprland keyboard bindings." },
     { "slug": "using-bar", "file": "using-bar.typ", "title": "Using Bar", "description": "What each part of the bar shows and what its panels, Quick Settings and pop-ups can do." },
     { "slug": "settings", "file": "settings.typ", "title": "Settings", "description": "Open the settings window and see what each page lets you change." },
     { "slug": "changelog", "file": "changelog.typ", "title": "Changelog", "description": "What changed in each Bar release." },
     { "slug": "roadmap", "file": "roadmap.typ", "title": "What's next", "description": "Features that are built but not released yet." }
   ] },
   { "title": "For developers", "audience": "developer", "pages": [
-    { "slug": "internals", "file": "internals.typ", "title": "Configuration & internals", "description": "Files, services, dependencies, command-line flags and the shortcut signals Bar listens for." }
+    { "slug": "cli", "file": "cli.typ", "title": "Command line", "description": "Command-line flags, settings page IDs, and D-Bus shortcut signals Bar accepts." },
+    { "slug": "internals", "file": "internals.typ", "title": "Configuration & internals", "description": "Files, services, dependencies and layer namespaces Bar uses." }
   ] }
 ] }

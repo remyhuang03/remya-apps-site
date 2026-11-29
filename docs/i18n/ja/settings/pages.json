@@ -1,0 +1,13 @@
+{ "groups": [
+  { "title": "ガイド", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "概要", "description": "Remy'a Settings でできることと開発の進捗状況。" },
+    { "slug": "install", "file": "install.typ", "title": "インストールと更新", "description": "Settings をインストールして開き、必要に応じて Hyprland のキーバインドを追加する方法。" },
+    { "slug": "using-settings", "file": "using-settings.typ", "title": "Settings の使い方", "description": "ショートカット、各設定カテゴリ、現在動作する項目。" },
+    { "slug": "changelog", "file": "changelog.typ", "title": "変更履歴", "description": "Settings の各リリースにおける変更点。" },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "今後の予定", "description": "今後の Settings リリースで計画されている内容。" }
+  ] },
+  { "title": "開発者向け", "audience": "developer", "pages": [
+    { "slug": "cli", "file": "cli.typ", "title": "コマンドライン", "description": "Settings を開くためのコマンドラインオプションと Core コマンド。" },
+    { "slug": "internals", "file": "internals.typ", "title": "内部構造", "description": "Settings が Core と連携し、インストール済みアプリを検出し、システムと通信する仕組み。" }
+  ] }
+] }

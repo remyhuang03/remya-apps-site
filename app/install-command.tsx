@@ -3,7 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 
-export function InstallCommand({ label, command }: { label: string; command: string }) {
+export function InstallCommand({
+  label,
+  command,
+  copyLabel,
+  copiedLabel,
+  copyFailedLabel,
+  copyAriaLabel,
+}: {
+  label: string;
+  command: string;
+  copyLabel: string;
+  copiedLabel: string;
+  copyFailedLabel: string;
+  copyAriaLabel: string;
+}) {
   const [feedback, setFeedback] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -13,9 +27,9 @@ export function InstallCommand({ label, command }: { label: string; command: str
     clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(command);
-      setFeedback("Copied");
+      setFeedback(copiedLabel);
     } catch {
-      setFeedback("Copy failed. Select the command to copy it.");
+      setFeedback(copyFailedLabel);
     }
     timer.current = setTimeout(() => setFeedback(""), 2600);
   }
@@ -25,13 +39,23 @@ export function InstallCommand({ label, command }: { label: string; command: str
       <h3 className="text-title-m font-medium">{label}</h3>
       <div className="flex items-center gap-2 rounded-lg bg-surface-container-highest py-2 ps-4 pe-2">
         <code className="min-w-0 flex-1 text-body-m wrap-anywhere">
-          <span className="text-on-surface-variant select-none" aria-hidden="true">$ </span>{command}
+          <span className="text-on-surface-variant select-none" aria-hidden="true">
+            ${" "}
+          </span>
+          {command}
         </code>
-        <button className="btn btn-filled shrink-0" type="button" onClick={copy} aria-label={`Copy command for ${label}`}>
-          <Icon name="copy" /> Copy
+        <button
+          className="btn btn-filled shrink-0"
+          type="button"
+          onClick={copy}
+          aria-label={copyAriaLabel}
+        >
+          <Icon name="copy" /> {copyLabel}
         </button>
       </div>
-      <span className="min-h-4 text-body-s text-on-surface-variant" role="status">{feedback}</span>
+      <span className="min-h-4 text-body-s text-on-surface-variant" role="status">
+        {feedback}
+      </span>
     </div>
   );
 }

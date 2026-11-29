@@ -4,29 +4,55 @@
 
 #app-meta("screen-capture")
 
-Screen Capture requires #link("/docs/core")[Remy'a Core] `v0.3.0`. The commands below install both.
+Screen Capture requires #link("/docs/core")[Remy'a Core] `v0.3.0`. Install or update Core first, then Screen Capture.
+
+= Install
 
 #tabs(
-  tab("AUR (prebuilt)", [
+  tab("Arch Linux (AUR)", [
+    Install Core and Screen Capture as prebuilt binary packages:
     #raw("paru -S remya-core-bin remya-screen-capture-bin", block: true, lang: "fish")
-  ]),
-  tab("AUR (source)", [
+    Or build from source:
     #raw("paru -S remya-core remya-screen-capture", block: true, lang: "fish")
+    Install the required system packages (the second line is only needed for screen recording and the video editor):
+    #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
   ]),
-  tab("Release archive", [
+  tab("Other Linux (Release archive)", [
     Install Core first, then download `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases], and run:
     #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_screen_capture-0.4.0-linux-x86_64.tar.zst\ncd remya_screen_capture-0.4.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    Make sure your distribution provides `grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `inter-font`, and `fontconfig`, plus `gpu-screen-recorder`, `ffmpeg`, `mpv`, and `libepoxy` if you use screen recording and video trimming.
   ]),
 )
 
-= System packages
+= Set up keyboard bindings
 
-Screen Capture relies on a few system packages. The second line is only needed for screen recording and the video editor.
+Add these lines to your Hyprland configuration (`~/.config/hypr/hyprland.lua`) to open Screen Capture with a key press:
 
-#raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
+```lua
+-- Screenshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
+
+-- Screen recording (press again to stop)
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+
+-- Color picker
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+```
+
+#tip[
+  If nothing happens, Hyprland may not find the app. Replace `remya_screen_capture` with the full path `~/.local/bin/remya_screen_capture`.
+]
+
+#table(
+  columns: 2,
+  table.header([Shortcut], [What it does]),
+  [#kbd("Super") + #kbd("Shift") + #kbd("S")], [Take a screenshot.],
+  [#kbd("Super") + #kbd("R")], [Choose an area to record, or stop the current recording.],
+  [#kbd("Super") + #kbd("Shift") + #kbd("C")], [Open the color picker.],
+)
+
+Shortcuts inside the app are listed on the #link("/docs/screen-capture/screenshots")[screenshots], #link("/docs/screen-capture/recording")[recording] and #link("/docs/screen-capture/color-picker")[color picker] pages.
 
 = Update
 
 Update with your AUR helper (for example `paru -Syu`), or repeat the archive steps with a newer release.
-
-Next: #link("/docs/screen-capture/shortcuts")[set up shortcuts].

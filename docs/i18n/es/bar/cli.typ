@@ -1,0 +1,49 @@
+#import "/components.typ": *
+
+#title[Línea de comandos]
+
+El ejecutable es `remya_bar`, instalado en `~/.local/bin`.
+
+= Comandos y opciones
+
+#table(
+  columns: 2,
+  table.header([Comando], [Comportamiento]),
+  [`remya_bar`], [Inicia Remy'a Bar en todos los monitores conectados o activa la instancia que ya está en ejecución.],
+  [`remya_bar --settings [page]`], [Abre la ventana de configuración independiente, saltando opcionalmente de forma directa a uno de los IDs de página indicados abajo.],
+)
+
+= IDs de páginas de configuración
+
+#table(
+  columns: 2,
+  table.header([ID de página], [Página]),
+  [`layout`], [Diseño],
+  [`osd`], [Indicador en pantalla (incluye la gamma mínima de `hyprsunset`)],
+  [`weather`], [Clima],
+  [`calendar`], [Calendario],
+  [`notifications`], [Notificaciones],
+  [`ai-ring`], [Anillos de cuota de IA],
+  [`tasks`], [Tareas],
+  [`material-theme`], [Tema Material compartido (sincronizado a través de Core)],
+  [`account`], [Cuenta de Google y foto de perfil compartida],
+)
+
+= Señales de atajos en D-Bus
+
+Bar escucha en el bus de sesión en la ruta de objeto `/top/remya/bar` las señales de la interfaz `top.remya.bar.Shortcuts`. Cada señal recibe la firma de instancia de Hyprland (`$HYPRLAND_INSTANCE_SIGNATURE`) como argumento:
+
+#table(
+  columns: 2,
+  table.header([Señal], [Efecto]),
+  [`ToggleSidebar`], [Alterna la barra lateral de Configuración rápida],
+  [`VolumeUp` / `VolumeDown`], [Cambia el volumen y muestra el OSD],
+  [`VolumeMute`], [Alterna el silencio y muestra el OSD],
+  [`BrightnessUp` / `BrightnessDown`], [Cambia el brillo y muestra el OSD],
+)
+
+Ejemplo:
+
+#raw("gdbus emit --session --object-path /top/remya/bar --signal top.remya.bar.Shortcuts.ToggleSidebar \"$HYPRLAND_INSTANCE_SIGNATURE\"", block: true, lang: "fish")
+
+Consulta #link("/docs/bar/install")[Instalar y actualizar] para ver atajos de teclado de Hyprland listos para usar.

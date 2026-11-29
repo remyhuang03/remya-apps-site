@@ -27,7 +27,7 @@ Point at a bar item (or click it, if you choose click-to-open in Layout settings
 
 = Quick Settings
 
-Press #kbd("Super") + #kbd("A") (after you #link("/docs/bar/shortcuts")[set up shortcuts]) to open the Quick Settings sidebar. It has network, Bluetooth, audio, night light, dark mode, Do Not Disturb, airplane mode, power saver, mic mute, power actions, a keep-awake toggle, shortcuts for screenshots, screen recording, the color picker and #link("/docs/launcher")[Launcher] clipboard history, and an on-screen keyboard (which also includes *Characters* and *Clipboard* buttons from Launcher).
+Press #kbd("Super") + #kbd("A") (after you #link("/docs/bar/install#set-up-keyboard-bindings")[set up keyboard bindings]) to open the Quick Settings sidebar. It has network, Bluetooth, audio, night light, dark mode, Do Not Disturb, airplane mode, power saver, mic mute, power actions, a keep-awake toggle, shortcuts for screenshots, screen recording, the color picker and #link("/docs/launcher")[Launcher] clipboard history, and an on-screen keyboard (which also includes *Characters* and *Clipboard* buttons from Launcher).
 
 = Volume, brightness & notifications
 

@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "Руководство", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Обзор", "description": "Превью интерфейса и опциональный кандидат блокировки сессии Wayland для Hyprland, ещё не одобренный для повседневного использования." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Что дальше", "description": "Физические пилотные проверки и условия выпуска, оставшиеся до публичного релиза Screen Locker." }
+  ] },
+  { "title": "Для разработчиков", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "Устройство", "description": "Стек технологий, флаги превью, архитектура защищённой блокировки, политика PAM и оставшиеся критерии релиза." }
+  ] }
+] }

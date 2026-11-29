@@ -1,0 +1,21 @@
+#import "/components.typ": *
+
+#title[Einstellungen]
+
+Öffne das Einstellungsfenster von Bar über die Aktion *Settings* in deinem App-Launcher oder über die Seitenleiste der Schnelleinstellungen.
+
+#table(
+  columns: 2,
+  table.header([Seite], [Was du ändern kannst]),
+  [Layout], [Positionierung oben oder unten, Elemente zeilenweise mit Live-Vorschau anordnen, pro Karte Hover oder Klick zum Öffnen wählen, Anzahl der Arbeitsbereiche (1–10), anzuzeigende Systemwerte samt Aktualisierungsintervall und Diagrammverlauf, durchlaufende Medientitel, App-Namen auf Fenster-Pills, einzuklappende Tray-Apps, Sekunden in der Uhr und Touch-Vorschauen der Bildschirmtastatur.],
+  [Bildschirmanzeige (OSD)], [Lautstärkeschritt, maximale Lautstärkeanhebung (100–150 %), Helligkeitsschritt und minimaler Software-Abdunklungs-Gammawert (10–90 %).],
+  [Wetter], [Aktueller und gespeicherte Orte, Einheiten für Temperatur, Wind und Niederschlag, Pill-Stil (Symbol, Temperatur oder beides), wetterangepasstes oder App-Design, Standardvorhersage (stündlich oder 7 Tage) und Aktualisierungsintervall / Hintergrundaktualisierung.],
+  [Kalender], [Optionale schreibgeschützte Google-Kalender-Verbindung, sichtbare Kalender, Standardansicht (Monat, Woche oder letzte merken), Wochenbeginn, Kalenderwochen, Sekunden in der Karten-Uhr, Agenda-Zeitraum (7, 14 oder 30 Tage), abgelehnte Termine und Einklappen beendeter Termine.],
+  [Benachrichtigungen], [Nicht stören, Anzeigedauer der Pop-ups, Pop-up-Seite (links oder rechts), Benachrichtigungstöne, ob „Alle löschen“ auch kritische Benachrichtigungen entfernt, Ruhezeiten (ein Zeitfenster sowie während ein Fenster im Vollbild ist) und Prioritäts-Apps, die trotzdem durchkommen dürfen, z. B. Anrufe.],
+  [KI-Kontingentringe], [Bis zu drei verfolgte KI-Anbieter anheften und sortieren, verbleibendes oder genutztes Kontingent wählen, Reihenfolge des äußeren Rings (`5h` oder `1w`) und Warnschwelle für niedriges Kontingent.],
+  [Aufgaben], [Optionale Google-Tasks-Verbindung, sichtbare Aufgabenlisten, Zeitraum für „Demnächst“ (3, 7 oder 14 Tage), ob schreibgeschützte zugewiesene Aufgaben angezeigt werden und der lokale Bereich *In Arbeit* (bis zu 3 Aufgaben).],
+  [Material-Design], [Das Material-Design, geteilt mit allen Remy'a-Apps.],
+  [Konto], [Optionales Google-Konto verbinden oder trennen, Google-Profilbild synchronisieren oder ein lokales Bild wählen — geteilt mit allen Remy'a-Apps.],
+)
+
+Änderungen an Design und Profilbild wirken sich sofort auf alle Remy'a-Apps zugleich aus.

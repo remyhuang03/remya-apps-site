@@ -1,0 +1,54 @@
+#import "/components.typ": *
+
+#title[安裝與更新]
+
+#app-meta("launcher")
+
+Launcher 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝或更新 Core，再安裝 Launcher。
+
+= 安裝
+
+#tabs(
+  tab("Arch Linux (AUR)", [
+    安裝 Core 與 Launcher 的預先編譯二進位套件：
+    #raw("paru -S remya-core-bin remya-launcher-bin", block: true, lang: "fish")
+    或從原始碼編譯安裝：
+    #raw("paru -S remya-core remya-launcher", block: true, lang: "fish")
+    安裝所需的系統套件與選用輔助工具（`ripgrep` 用於搜尋檔案內容；`wl-clipboard` 用於啟用 *複製檔案* 動作）：
+    #raw("sudo pacman -S gtk-layer-shell inter-font ripgrep wl-clipboard", block: true, lang: "fish")
+  ]),
+  tab("其他 Linux（發布封存檔）", [
+    請先安裝 Core `v0.3.0`，再從 #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[GitHub Releases] 下載 `remya_launcher-0.1.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`，並執行：
+    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_launcher-0.1.0-linux-x86_64.tar.zst\ncd remya_launcher-0.1.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    請確認系統已安裝 `gtk-layer-shell` 與 `inter-font`；若需使用檔案內容搜尋與 *複製檔案* 功能，請一併安裝 `ripgrep` 與 `wl-clipboard`。
+  ]),
+)
+
+= 啟用背景輔助服務
+
+Launcher 透過背景使用者服務來維持已安裝應用程式清單的最新狀態、記錄剪貼簿歷史，並在 #link("/docs/launcher/settings")[設定] 中啟用 *快速啟動* 時預先在背景載入視窗。安裝程式會自動為您啟用這些服務，您也可以手動執行以下指令啟用：
+
+#raw("systemctl --user enable --now top.remya.launcher.apps.service top.remya.launcher.clipboard.service top.remya.launcher.gui.service", block: true, lang: "fish")
+
+= 設定鍵盤快捷鍵
+
+將以下內容加入您的 Hyprland 設定檔（`~/.config/hypr/hyprland.lua`）。單擊 #kbd("Super") 鍵即可開啟或關閉 Launcher，按下 #kbd("Super") + #kbd("V") 則可開啟剪貼簿歷史記錄：
+
+```lua
+local launcher = '"$HOME/.local/bin/remya_launcher"'
+local toggle = hl.dsp.exec_cmd(launcher .. " --toggle")
+
+for _, key in ipairs({ "SUPER_L", "SUPER_R" }) do
+    hl.unbind("SUPER + " .. key)
+    hl.bind(key, toggle, { release = true, description = "Remya: Toggle launcher" })
+end
+
+hl.bind("SUPER + V", hl.dsp.exec_cmd(launcher .. " --clipboard"),
+    { description = "Remya: Open clipboard history" })
+```
+
+Launcher 內部的操作快捷鍵請參閱 #link("/docs/launcher/search")[搜尋與啟動] 頁面。
+
+= 更新
+
+使用您的 AUR 輔助工具更新（例如 `paru -Syu`），或使用新版發布封存檔重複上述步驟。每次更新請務必先更新 Core，再更新 Launcher。

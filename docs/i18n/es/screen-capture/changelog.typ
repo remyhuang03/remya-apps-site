@@ -1,0 +1,31 @@
+#import "/components.typ": *
+
+#title[Registro de cambios]
+
+= v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- Inicio rápido opcional (`resident-startup`, activado de forma predeterminada) mediante `top.remya.screen_capture.gui.service` (`--background`) para que las superposiciones de captura se abran al instante.
+- Las selecciones arrastradas con el botón izquierdo ahora ofrecen tanto *Copiar* (`Ctrl+C`) como *Editar* (`Enter`), mientras que las selecciones con botón derecho y los clics derechos abren las herramientas de selección con *Escanear QR* (copia el texto decodificado y ofrece abrir enlaces `http`/`https`).
+- Vistas previas multipantalla más nítidas, modo de selector de color separado y arrastre de región limitado a la pantalla inicial.
+- Sugerencias de puntero junto a la lupa en modo región, manejo inmediato de `Esc` al enfocar la superposición, cursores de redimensionamiento en los tiradores de selección del editor, soporte de espacios de trabajo con nombre en Hyprland y un asa para la barra de grabación acoplada.
+- Configuración actualizada para usar los controles de elección MD3E unificados de `remya_ui` (requiere Remy'a Core `v0.3.0`).
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[Notas de lanzamiento en GitHub]
+
+= v0.3.0 #release-date("2026-11-18") #badge("beta", "Beta")
+
+- El tema Material compartido ahora se aplica antes de que aparezcan las ventanas de captura, editor y configuración.
+- Edición de imágenes más fluida, además de avance cuadro a cuadro y tiradores de recorte en la línea temporal del editor de vídeo.
+- Interruptores de audio más claros en la barra de grabación y arrastre de barra más fluido.
+- La captura se recupera de forma más fiable cuando un proceso auxiliar deja de responder.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.3.0")[Notas de lanzamiento en GitHub]
+
+= v0.2.0 #release-date("2026-11-14") #badge("beta", "Beta")
+
+- Nueva ventana de configuración dedicada (`remya_screen_capture --settings`); ahora Remy'a Core guarda las preferencias de grabación y del selector de color.
+- La pantalla ahora se congela mientras se inicia la superposición de captura.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.2.0")[Notas de lanzamiento en GitHub]
+
+= v0.1.0 #release-date("2026-11-13") #badge("beta", "Beta")
+
+- Primera beta: capturas de región, ventana y desplazamiento, editor de anotaciones, grabación de pantalla con dibujo en vivo, recortador y exportación de vídeo y selector de color.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.1.0")[Notas de lanzamiento en GitHub]

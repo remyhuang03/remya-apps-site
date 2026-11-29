@@ -1,0 +1,44 @@
+#import "/components.typ": *
+
+#title[Konfiguration & Interna]
+
+= Einstellungen
+
+Seit `v0.2.0` liegen Aufnahme- und Farbwähler-Einstellungen in Remy'a Core unter `AppPreferences('remya-screen-capture')`. Das Einstellungsfenster (`--settings [page]`) stellt folgende Seiten bereit:
+
+#table(
+  columns: 2,
+  table.header([Seiten-ID], [Schlüssel]),
+  [`recording`], [Standard-Schalter für Systemton, Mikrofon und Mauszeigeraufnahme.],
+  [`color-picker`], [Auswahlaktion (`copyAndOpen`, `copyOnly`, `openOnly`), Standardformat, Liste aktivierter Formate, Großschreibung, Verlaufsgröße (0–128).],
+  [`startup`], [Startmodus (`resident-startup`-Boolean, Standard `true`), steuert, ob `top.remya.screen_capture.gui.service` im Hintergrund vorgewärmt bleibt.],
+  [`material-theme`], [Gemeinsames Material-Design, synchronisiert über #link("/docs/core")[Remy'a Core].],
+)
+
+= Aufnahme-Pipeline
+
+- *Einfrieren beim Start*: der Desktop wird eingefroren, während das Overlay initialisiert, sodass flüchtige UI mit scharfen Multi-Output-Vorschauen erfasst wird.
+- *Scroll-Aufnahme*: automatisches Scrollen über `zwlr_virtual_pointer_v1`, mit PNG-Zusammenfügung in Rust.
+- *QR-Scan*: QR-Code-Dekodierung in Rust mittels `rqrr`.
+- *Aufnahme*: GPU-Screen-Recorder-Backend.
+- *Videoeditor*: `libmpv` für bildgenaue Vorschau und `ffmpeg` für Zuschnitt und Export.
+- *Zwischenablage*: Wayland-Zwischenablage über `wl-clipboard`.
+
+= Abhängigkeiten
+
+#table(
+  columns: 2,
+  table.header([Zweck], [Arch-Pakete]),
+  [Screenshots, Zwischenablage, UI], [`grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `wayland-protocols`, `inter-font`, `fontconfig`],
+  [Aufnahme und Videoeditor], [`gpu-screen-recorder`, `ffmpeg`, `mpv`, `libepoxy`],
+)
+
+= Hintergrunddienst
+
+Eine optionale Benutzereinheit `top.remya.screen_capture.gui.service` hält einen vorgewärmten Prozess aktiv (`--background`), damit Overlays sofort erscheinen. Sie ist standardmäßig aktiviert und berücksichtigt die Einstellung `resident-startup` auf der Einstellungsseite `startup`.
+
+= Tech-Stack
+
+Flutter 3.47.9 · Rust 2024 · GPU Screen Recorder · libmpv · FFmpeg. Lizenziert unter PolyForm Noncommercial 1.0.0.
+
+Quellcode: #link("https://github.com/remyhuang03/remya-screen-capture")[remyhuang03/remya-screen-capture].

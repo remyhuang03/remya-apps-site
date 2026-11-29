@@ -1,0 +1,44 @@
+#import "/components.typ": *
+
+#title[設定と内部構造]
+
+= 環境設定
+
+`v0.2.0` 以降、録画およびカラーピッカーの環境設定は Remy'a Core の `AppPreferences('remya-screen-capture')` 配下に保存されます。設定ウィンドウ（`--settings [page]`）では次のページが提供されます:
+
+#table(
+  columns: 2,
+  table.header([ページ ID], [キー]),
+  [`recording`], [システム音声、マイク、カーソルキャプチャのデフォルトトグル。],
+  [`color-picker`], [取得時の動作（`copyAndOpen`、`copyOnly`、`openOnly`）、デフォルト形式、有効な形式リスト、大文字フォーマット、履歴サイズ（0–128）。],
+  [`startup`], [起動モード（`resident-startup` ブール値、デフォルト `true`）。`top.remya.screen_capture.gui.service` がバックグラウンドで待機し続けるかを制御します。],
+  [`material-theme`], [#link("/docs/core")[Remy'a Core] を通じて同期される共有 Material テーマ。],
+)
+
+= キャプチャパイプライン
+
+- *起動時の画面静止*: オーバーレイの初期化中にデスクトップが静止するため、一時的な UI も鮮明なマルチ出力プレビューでキャプチャできます。
+- *スクロールキャプチャ*: `zwlr_virtual_pointer_v1` を通じた自動スクロールと、Rust での PNG 結合。
+- *QR スキャン*: `rqrr` を使用した Rust での QR コードデコード。
+- *録画*: GPU Screen Recorder バックエンド。
+- *動画エディター*: フレーム単位の正確なプレビューに `libmpv`、トリミングと書き出しに `ffmpeg` を使用。
+- *クリップボード*: `wl-clipboard` 経由の Wayland クリップボード。
+
+= 依存関係
+
+#table(
+  columns: 2,
+  table.header([用途], [Arch パッケージ]),
+  [スクリーンショット、クリップボード、UI], [`grim`、`wl-clipboard`、`gtk-layer-shell`、`wayland`、`wayland-protocols`、`inter-font`、`fontconfig`],
+  [録画および動画エディター], [`gpu-screen-recorder`、`ffmpeg`、`mpv`、`libepoxy`],
+)
+
+= バックグラウンドサービス
+
+任意の `top.remya.screen_capture.gui.service` ユーザーユニットにより、ウォームプロセス（`--background`）を常駐させてオーバーレイを即座に表示できます。デフォルトで有効になっており、`startup` 設定ページの `resident-startup` 設定に従います。
+
+= 技術スタック
+
+Flutter 3.47.9 · Rust 2024 · GPU Screen Recorder · libmpv · FFmpeg。PolyForm Noncommercial 1.0.0 ライセンス。
+
+ソース: #link("https://github.com/remyhuang03/remya-screen-capture")[remyhuang03/remya-screen-capture]。

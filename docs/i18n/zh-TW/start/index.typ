@@ -1,0 +1,33 @@
+#import "/components.typ": *
+
+#title[快速開始]
+
+Remy'a Apps 是一套專為 Arch Linux 上的 Hyprland 打造、採用 Material Design 3 Expressive 設計的桌面應用程式套件。每個應用程式都能獨立安裝與運作，您可以自由挑選自己需要的工具。
+
+= 應用程式一覽
+
+- #link("/docs/bar")[*Bar*] — 整合工作區、媒體播放、系統監控、AI 用量、通知中心、螢幕音量與亮度 OSD 提示，以及快速設定面板的狀態列。
+- #link("/docs/screen-capture")[*Screen Capture*] — 提供螢幕截圖（含捲動截圖）、標註編輯器、附帶剪輯功能的螢幕錄影，以及螢幕取色器。
+- #link("/docs/launcher")[*Launcher*] — 以鍵盤操作為核心的啟動器，可搜尋應用程式、檔案、網頁與已開啟視窗，並內建計算機、Emoji 與剪貼簿歷史記錄。
+- #link("/docs/settings")[*Settings*] — 統整桌面系統設定的應用程式，同時提供一鍵前往已安裝的各款 Remy'a 應用程式專屬設定的入口。
+- #link("/docs/screen-locker")[*Screen Locker*] — 目前仍處於早期設計預覽階段、尚未正式開放使用的鎖定畫面。
+
+每個應用程式同時都需要 *Remy'a Core*。您不需要像上方應用程式那樣另外挑選它：它是一個輕量級背景服務，在安裝任一款應用程式時便會一併安裝，負責在各應用程式之間同步您的主題、帳號與設定。詳情請參閱 #link("/docs/core")[Core]。
+
+= 系統需求
+
+- 64 位元（`x86_64`）電腦上的 Arch Linux，或相容的發行版。
+- Hyprland 桌面工作階段。
+- AUR 輔助工具（如 `paru` 或 `yay`）——或者，您也可以改用可下載的發布封存檔進行安裝。
+
+= 目前成熟度
+
+#note[
+  本套件仍在積極開發中，各應用程式的成熟度不盡相同。Core、Bar、Screen Capture 與 Launcher 目前為 *Beta* 階段；Settings 為 *Dev* 開發預覽版；Screen Locker 則為尚未公開發布的私人 *Preview*。使用過程中可能還會遇到不完善之處，且請務必先安裝或更新 Core，再安裝其他應用程式。
+]
+
+= 下一步
+
+- 前往 #link("/docs/start/install")[安裝頁面] 取得您想使用的應用程式。
+- 閱讀 #link("/docs/start/release-notes")[版本說明] 了解近期的變更內容。
+- 查看 #link("/docs/start/roadmap")[開發藍圖] 掌握接下來的計畫。

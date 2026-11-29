@@ -1,0 +1,9 @@
+{ "groups": [
+  { "title": "Guía", "audience": "user", "pages": [
+    { "slug": "index", "file": "index.typ", "title": "Resumen", "description": "Vista previa de UI y candidato opcional de bloqueo de sesión Wayland para Hyprland, aún no aprobado para bloqueo de uso diario." },
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Próximamente", "description": "Comprobaciones de piloto físico y requisitos pendientes antes del lanzamiento público de Screen Locker." }
+  ] },
+  { "title": "Para desarrolladores", "audience": "developer", "pages": [
+    { "slug": "internals", "file": "internals.typ", "title": "Detalles internos", "description": "Pila tecnológica, opciones de vista previa, arquitectura de bloqueo seguro, política PAM y requisitos pendientes de lanzamiento." }
+  ] }
+] }

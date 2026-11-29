@@ -7,10 +7,18 @@ const stageColors = {
   Release: "bg-primary-container text-on-primary-container",
 } satisfies Record<AppStage, string>;
 
-export function StageBadge({ stage }: { stage: AppStage }) {
+export function StageBadge({
+  stage,
+  label,
+}: {
+  stage: AppStage;
+  label?: string;
+}) {
   return (
-    <span className={`inline-flex h-6 w-fit items-center rounded-sm px-2 text-label-m font-medium whitespace-nowrap ${stageColors[stage]}`}>
-      {stage}
+    <span
+      className={`inline-flex h-6 w-fit items-center rounded-sm px-2 text-label-m font-medium whitespace-nowrap ${stageColors[stage]}`}
+    >
+      {label ?? stage}
     </span>
   );
 }

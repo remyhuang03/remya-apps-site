@@ -1,0 +1,58 @@
+#import "/components.typ": *
+
+#title[Установка и обновление]
+
+#app-meta("screen-capture")
+
+Для Screen Capture требуется #link("/docs/core")[Remy'a Core] `v0.3.0`. Сначала установите или обновите Core, а затем Screen Capture.
+
+= Установка
+
+#tabs(
+  tab("Arch Linux (AUR)", [
+    Установите Core и Screen Capture в виде готовых бинарных пакетов:
+    #raw("paru -S remya-core-bin remya-screen-capture-bin", block: true, lang: "fish")
+    Или соберите из исходников:
+    #raw("paru -S remya-core remya-screen-capture", block: true, lang: "fish")
+    Установите необходимые системные пакеты (вторая строка нужна только для записи экрана и видеоредактора):
+    #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
+  ]),
+  tab("Другие дистрибутивы Linux (архив релиза)", [
+    Сначала установите Core, затем скачайте `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` и `SHA256SUMS` со страницы #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] и выполните:
+    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_screen_capture-0.4.0-linux-x86_64.tar.zst\ncd remya_screen_capture-0.4.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    Убедитесь, что в вашем дистрибутиве установлены `grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `inter-font` и `fontconfig`, а также `gpu-screen-recorder`, `ffmpeg`, `mpv` и `libepoxy`, если вы используете запись экрана и обрезку видео.
+  ]),
+)
+
+= Настройка горячих клавиш
+
+Добавьте эти строки в ваш конфиг Hyprland (`~/.config/hypr/hyprland.lua`), чтобы запускать Screen Capture нажатием клавиш:
+
+```lua
+-- Screenshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
+
+-- Screen recording (press again to stop)
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+
+-- Color picker
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+```
+
+#tip[
+  Если ничего не происходит, возможно, Hyprland не находит приложение. Замените `remya_screen_capture` на полный путь `~/.local/bin/remya_screen_capture`.
+]
+
+#table(
+  columns: 2,
+  table.header([Сочетание], [Действие]),
+  [#kbd("Super") + #kbd("Shift") + #kbd("S")], [Сделать снимок экрана.],
+  [#kbd("Super") + #kbd("R")], [Выбрать область для записи или остановить текущую запись.],
+  [#kbd("Super") + #kbd("Shift") + #kbd("C")], [Открыть пипетку цвета.],
+)
+
+Сочетания клавиш внутри самого приложения перечислены на страницах #link("/docs/screen-capture/screenshots")[скриншотов], #link("/docs/screen-capture/recording")[записи] и #link("/docs/screen-capture/color-picker")[пипетки цвета].
+
+= Обновление
+
+Обновляйтесь через ваш помощник AUR (например, `paru -Syu`) или повторите установку из архива для нового релиза.

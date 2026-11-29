@@ -1,0 +1,48 @@
+#import "/components.typ": *
+
+#title[搜索与启动]
+
+Launcher 分为多个 *作用域（Scopes）*。您可以通过 #kbd("Ctrl") + 数字键在它们之间切换，或直接输入对应的前缀字符，双手无需离开主键盘输入区。
+
+#table(
+  columns: 3,
+  table.header([作用域], [快捷键], [前缀]),
+  [全部（默认）], [#kbd("Ctrl") + #kbd("1")], [—],
+  [应用], [#kbd("Ctrl") + #kbd("2")], [—],
+  [文件], [#kbd("Ctrl") + #kbd("3")], [`/` 或 `~`],
+  [网页], [#kbd("Ctrl") + #kbd("4")], [`?`],
+  [#link("/docs/launcher/calculator")[计算器]], [#kbd("Ctrl") + #kbd("5")], [`=`],
+  [#link("/docs/launcher/clipboard")[剪贴板]], [#kbd("Ctrl") + #kbd("6")], [`;`],
+  [窗口], [#kbd("Ctrl") + #kbd("7")], [`#`],
+  [#link("/docs/launcher/emoji")[字符（表情与符号）]], [#kbd("Ctrl") + #kbd("8")], [`:`],
+)
+
+= 全部与应用
+
+默认的 *全部* 作用域会搜索已安装的应用，同时展示即时计算结果、最多 3 条匹配文件、最多 3 条网页结果，并可直接打开您输入的 URL。*应用* 作用域专注于已安装的应用程序；如果没有匹配的应用，它会从本地软件包元数据中推荐可安装的软件包。
+
+- #kbd("Enter") 启动所选应用。
+- #kbd("Ctrl") + #kbd("Right") 展开该应用已打开的窗口与更多操作。
+
+= 文件
+
+- 按文件名搜索，并可按 #kbd("Right") 自动补全路径。
+- #kbd("Ctrl") + #kbd("G") 在文件内容中搜索。
+- 使用 `ext:md` 或 `in:~/Documents` 等筛选条件缩小搜索范围。
+- 右侧可实时预览选中的文件，按 #kbd("Ctrl") + #kbd("K") 打开快捷操作菜单。
+- 可选包含来自 Launcher 自身历史、桌面最近使用文件列表、`zoxide` 或 `memy` 的最近文件。
+
+= 网页
+
+- 搜索 Firefox 与 Chromium 的书签和历史记录，跨会话保留网站图标。此功能默认关闭，直到您在 #link("/docs/launcher/settings")[设置] 中选择要包含的浏览器配置文件。
+- 使用 #kbd("Alt") + #kbd("1")–#kbd("6") 快速打开常用网站。
+- 输入搜索引擎关键词并加空格，例如 `gh ` 搜索 GitHub、`aw ` 搜索 ArchWiki、`yt ` 搜索 YouTube。选中引擎后，按 #kbd("Tab") 可循环切换引擎；当输入为空时按 #kbd("Backspace") 可移除引擎标签。
+- #kbd("Right") 采纳 URL 补全，#kbd("Enter") 打开输入的网址或选中项，#kbd("Ctrl") + #kbd("Enter") 则改为执行网页搜索。
+- #kbd("Ctrl") + #kbd("K") 提供更多操作：在隐私窗口中打开、复制 URL 或 Markdown 链接、置顶或隐藏。
+
+= 窗口
+
+按标题或所属应用筛选当前打开的 Hyprland 窗口。
+
+- #kbd("Enter") 聚焦并切换到该窗口。
+- #kbd("Ctrl") + #kbd("Enter") 将该窗口移动到您当前所在的工作区。

@@ -1,0 +1,30 @@
+#import "/components.typ": *
+
+#title[Remy'a Bar]
+
+Remy'a Bar ist eine flüssige Statusleiste für Hyprland. Sie sitzt oben oder unten auf jedem Monitor und bündelt deine Arbeitsbereiche, das aktuelle Fenster, Medien, Systemwerte, Wetter, Uhr, Benachrichtigungen und Tray-Symbole an einem Ort. Zeige auf ein Element oder klicke es an, um ein detailliertes Panel zu öffnen; öffne die Schnelleinstellungen für Netzwerk, Bluetooth, Ton und mehr.
+
+#warning[
+  Bar befindet sich in der *Beta*. Es setzt ein installiertes #link("/docs/core")[Remy'a Core] voraus, das leise im Hintergrund läuft und dein Design, Google-Konto und deine Einstellungen mit anderen Remy'a-Apps synchron hält.
+]
+
+= Highlights
+
+- *Arbeitsbereiche auf einen Blick*: Sieh, welche Arbeitsbereiche belegt sind, welche Apps darauf geöffnet sind und welche deine Aufmerksamkeit erfordern.
+- *Mediensteuerung* für die aktuelle Wiedergabe, mit Farben passend zum Albumcover, Suchleiste und Lautstärkeregler.
+- *Live-Systemwerte*: CPU-, Arbeitsspeicher-, Netzwerk- und GPU-Auslastung mit konfigurierbarem Aktualisierungsintervall und Verlaufsdiagrammen.
+- *Wetter*: aktuelle Bedingungen direkt in der Leiste sowie ein Panel mit stündlicher oder 7-Tage-Vorhersage und gespeicherten Orten.
+- *Uhr, Kalender & Aufgaben*: Monats-, Wochen- und Agenda-Ansichten mit optionalen schreibgeschützten Google-Kalender-Terminen und Google-Tasks-Integration.
+- *Seitenleiste für Schnelleinstellungen*: Netzwerk, Bluetooth, Audio, Nachtlicht, Dunkelmodus, Nicht stören, Flugmodus, Energiesparmodus, Mikrofonstummschaltung, Energieaktionen, Verknüpfungen für Screenshot, Aufnahme und Launcher-Zwischenablage sowie eine Bildschirmtastatur.
+- *Lautstärke- und Helligkeits-Pop-ups* mit ziehbaren Reglern, die auch über Vollbild-Apps sichtbar bleiben.
+- *Benachrichtigungsverlauf*, der Neustarts überdauert, mit gruppierten Meldungen, links- oder rechtsseitiger Einblendung, Nicht stören und Ruhezeiten.
+- *Positionierung oben oder unten*, zeilenweise Layout-Anpassung und ein gemeinsames Material-Design über alle Remy'a-Apps hinweg.
+
+= Für wen es gedacht ist
+
+Bar richtet sich an alle, die Hyprland nutzen und eine ausgereifte, sofort einsatzbereite Leiste möchten, statt sich eine aus Skripten zusammenzubauen. Du fügst deiner Hyprland-Konfiguration lediglich ein paar Tastenkombinationen hinzu; alles Weitere richtest du im eigenen Einstellungsfenster von Bar ein.
+
+= Erste Schritte
+
++ #link("/docs/bar/install")[Installiere Bar] (und Core) und #link("/docs/bar/install#set-up-keyboard-bindings")[richte die Tastenkombinationen] für Schnelleinstellungen, Lautstärke und Helligkeit ein.
++ Lies #link("/docs/bar/using-bar")[Bar verwenden] für einen Rundgang und passe danach alles in den #link("/docs/bar/settings")[Einstellungen] an.
