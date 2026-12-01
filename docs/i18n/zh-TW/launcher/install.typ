@@ -19,7 +19,7 @@ Launcher 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝或更�
   ]),
   tab("其他 Linux（發布封存檔）", [
     請先安裝 Core `v0.3.0`，再從 #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[GitHub Releases] 下載 `remya_launcher-0.1.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`，並執行：
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_launcher-0.1.0-linux-x86_64.tar.zst\ncd remya_launcher-0.1.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("launcher")
     請確認系統已安裝 `gtk-layer-shell` 與 `inter-font`；若需使用檔案內容搜尋與 *複製檔案* 功能，請一併安裝 `ripgrep` 與 `wl-clipboard`。
   ]),
 )

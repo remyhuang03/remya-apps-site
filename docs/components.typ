@@ -247,6 +247,17 @@
   matches.at(0)
 }
 
+#let archive-install(slug) = {
+  let archive = _find-app(slug).archiveName
+  let directory = archive.trim(".tar.zst", at: end)
+  raw((
+    "sha256sum " + archive + " | grep -Fxf - SHA256SUMS",
+    "tar --zstd -xf " + archive,
+    "env -C ./" + directory + " python tool/install.py",
+    "cd ./" + directory,
+  ).join(" &&\n"), block: true, lang: "fish")
+}
+
 #let app-meta(slug) = context {
   let app = _find-app(slug)
   let owner = _apps-data.githubOwner

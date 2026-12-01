@@ -19,7 +19,7 @@
   ]),
   tab("其他 Linux（發布封存檔）", [
     請先安裝 Core，再從 #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[GitHub Releases] 下載 `remya_bar-0.3.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`。驗證下載檔案、解壓縮並執行安裝程式：
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_bar-0.3.0-linux-x86_64.tar.zst\ncd remya_bar-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("bar")
   ]),
 )
 

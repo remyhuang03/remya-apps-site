@@ -15,7 +15,7 @@
   ]),
   tab("Другие дистрибутивы Linux (архив релиза)", [
     Скачайте `remya_core-0.3.0-linux-x86_64.tar.zst` и `SHA256SUMS` со страницы #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[GitHub Releases]. Проверьте архив, распакуйте его и запустите установщик:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("core")
     Чтобы также установить опциональный помощник обновления системы:
     #raw("sudo python tool/install_system_updater.py", block: true, lang: "fish")
   ]),

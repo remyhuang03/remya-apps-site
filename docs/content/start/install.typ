@@ -23,7 +23,7 @@ All apps install from the Arch User Repository (AUR) on Arch Linux or from a rel
   ]),
   tab("Other Linux (Release archive)", [
     Download the `.tar.zst` archive and its `SHA256SUMS` file for Core first, then for each app, from the links in the table above. Check and install each one:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("core")
     You need `tar`, `zstd` and `python`. If you install Core this way and want the system update helper too, also run `sudo python tool/install_system_updater.py` from the same folder.
   ]),
 )

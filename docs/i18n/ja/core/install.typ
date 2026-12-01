@@ -15,7 +15,7 @@
   ]),
   tab("その他の Linux（リリースアーカイブ）", [
     #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[GitHub Releases] から `remya_core-0.3.0-linux-x86_64.tar.zst` と `SHA256SUMS` をダウンロードします。ダウンロードを検証して展開し、インストーラーを実行します:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("core")
     オプションのシステムアップデーターもインストールする場合:
     #raw("sudo python tool/install_system_updater.py", block: true, lang: "fish")
   ]),

@@ -19,7 +19,7 @@
   ]),
   tab("Другие дистрибутивы Linux (архив релиза)", [
     Сначала установите Core, затем скачайте `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` и `SHA256SUMS` со страницы #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] и выполните:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_screen_capture-0.4.0-linux-x86_64.tar.zst\ncd remya_screen_capture-0.4.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("screen-capture")
     Убедитесь, что в вашем дистрибутиве установлены `grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `inter-font` и `fontconfig`, а также `gpu-screen-recorder`, `ffmpeg`, `mpv` и `libepoxy`, если вы используете запись экрана и обрезку видео.
   ]),
 )

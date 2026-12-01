@@ -19,7 +19,7 @@ Launcher requiere #link("/docs/core")[Remy'a Core] `v0.3.0`. Instala o actualiza
   ]),
   tab("Otros Linux (Archivo de lanzamiento)", [
     Instala Core `v0.3.0` primero, luego descarga `remya_launcher-0.1.0-linux-x86_64.tar.zst` y `SHA256SUMS` desde #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[GitHub Releases] y ejecuta:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_launcher-0.1.0-linux-x86_64.tar.zst\ncd remya_launcher-0.1.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("launcher")
     Asegúrate de que `gtk-layer-shell` e `inter-font` estén instalados en tu sistema, además de `ripgrep` y `wl-clipboard` si quieres búsqueda en el contenido de archivos y *Copiar archivo*.
   ]),
 )

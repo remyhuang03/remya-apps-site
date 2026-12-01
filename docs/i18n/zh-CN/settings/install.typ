@@ -14,7 +14,7 @@ Settings 需要 #link("/docs/core")[Remy'a Core `v0.3.0`]。请先安装或更�
   ]),
   tab("其他 Linux（发布归档包）", [
     请先安装 Core `v0.3.0`，然后从 #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[GitHub Releases] 下载 `remya_settings-0.1.0-dev.20261126.0-linux-x86_64.tar.zst` 和 `SHA256SUMS`，并运行：
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_settings-0.1.0-dev.20261126.0-linux-x86_64.tar.zst\ncd remya_settings-0.1.0-dev.20261126.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("settings")
   ]),
 )
 

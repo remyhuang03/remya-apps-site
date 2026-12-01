@@ -23,7 +23,7 @@
   ]),
   tab("Другие дистрибутивы Linux (архив релиза)", [
     Скачайте архив `.tar.zst` и файл `SHA256SUMS` сначала для Core, а затем для каждого приложения по ссылкам в таблице выше. Проверьте контрольные суммы и установите каждый пакет:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("core")
     Вам понадобятся `tar`, `zstd` и `python`. Если вы устанавливаете Core этим способом и хотите также использовать помощник обновления системы, выполните `sudo python tool/install_system_updater.py` из той же директории.
   ]),
 )

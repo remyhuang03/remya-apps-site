@@ -10,21 +10,22 @@ concurrency:
   group: remya-apps-site-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  IMAGE_TAG: ghcr.io/${{ github.repository }}:${{ github.sha }}
+
 jobs:
   image:
+    if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
-    outputs:
-      digest: ${{ steps.publish.outputs.digest }}
-    env:
-      IMAGE_TAG: ghcr.io/${{ github.repository }}:${{ github.sha }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Build and smoke-test the container
+      - &build_and_test
+        name: Build and smoke-test the container
         shell: bash
         run: |
           docker build --tag "$IMAGE_TAG" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
@@ -51,17 +52,30 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:3000/zh-CN | grep -F 'lang="zh-CN"' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/zh-CN/docs/bar/install | grep -F 'remya-bar-bin' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/ja/docs/core/cli | grep -F 'remya get' >/dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/install | sed -E 's/<[^>]+>//g' | grep -F ' | grep -Fxf - SHA256SUMS &amp;&amp;' >/dev/null
           for pair in changelog:/docs/start/release-notes roadmap:/docs/start/roadmap \
             docs/changelog:/docs/start/release-notes docs/getting-started:/docs/start \
+            docs/components:/docs/start docs/start/docs-components:/docs/start \
             docs/bar/shortcuts:/docs/bar/install docs/screen-capture/shortcuts:/docs/screen-capture/install \
             docs/launcher/shortcuts:/docs/launcher/install zh-CN/docs/bar/shortcuts:/zh-CN/docs/bar/install; do
-            headers=$(curl -sI "http://127.0.0.1:3000/${pair%%:*}" | tr -d '\r')
-            printf '%s\n' "$headers" | grep -E '^HTTP/[0-9.]+ 301( |$)' >/dev/null
-            printf '%s\n' "$headers" | grep -iE "^location: (https?://[^/]+)?${pair#*:}/?$" >/dev/null
+            result=$(curl --silent --show-error --head --output /dev/null --write-out '%{http_code} %header{location}' \
+              "http://127.0.0.1:3000/${pair%%:*}")
+            [[ "$result" == "301 ${pair#*:}" ]]
           done
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.publish.outputs.digest }}
+    steps:
+      - *checkout
+      - *build_and_test
       - name: Publish the tested image
         id: publish
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -74,19 +88,20 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: image
+    needs: publish
+    environment: production
     runs-on: ubuntu-latest
     permissions:
       packages: read
     steps:
       - name: Deploy the tested image over SSH
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_KEY: ${{ secrets.PRODUCTION_DEPLOY_SSH_KEY }}
           DEPLOY_SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
           DEPLOY_SSH_USER: ${{ vars.DEPLOY_SSH_USER }}
           DEPLOY_SSH_KNOWN_HOSTS: ${{ vars.DEPLOY_SSH_KNOWN_HOSTS }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGE_DIGEST: ${{ needs.image.outputs.digest }}
+          IMAGE_DIGEST: ${{ needs.publish.outputs.digest }}
         shell: bash
         run: |
           [[ -n "$DEPLOY_SSH_KEY" && -n "$DEPLOY_SSH_HOST" && -n "$DEPLOY_SSH_USER" && -n "$DEPLOY_SSH_KNOWN_HOSTS" ]]

@@ -19,7 +19,7 @@
   ]),
   tab("Anderes Linux (Release-Archiv)", [
     Installiere zuerst Core, lade dann `remya_bar-0.3.0-linux-x86_64.tar.zst` und `SHA256SUMS` von #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[GitHub Releases] herunter. Prüfe den Download, entpacke das Archiv und führe das Installationsskript aus:
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_bar-0.3.0-linux-x86_64.tar.zst\ncd remya_bar-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("bar")
   ]),
 )
 

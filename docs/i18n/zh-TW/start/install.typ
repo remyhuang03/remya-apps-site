@@ -23,7 +23,7 @@
   ]),
   tab("其他 Linux（發布封存檔）", [
     請從上方表格的連結依序下載 `.tar.zst` 封存檔與對應的 `SHA256SUMS` 檔案（請先處理 Core，再處理各應用程式）。驗證並安裝每一個封存檔：
-    #raw("sha256sum -c SHA256SUMS\ntar --zstd -xf remya_core-0.3.0-linux-x86_64.tar.zst\ncd remya_core-0.3.0-linux-x86_64\npython tool/install.py", block: true, lang: "fish")
+    #archive-install("core")
     系統需具備 `tar`、`zstd` 與 `python`。若您以此方式安裝 Core 且希望一併安裝系統更新輔助程式，請在同一目錄下再執行 `sudo python tool/install_system_updater.py`。
   ]),
 )
