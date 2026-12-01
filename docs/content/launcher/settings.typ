@@ -21,7 +21,7 @@ Turn on #kbd("Ctrl") + #kbd("Enter") pasting into the previous window, and manag
 = Files
 
 - *Search*: which folders to search and which to exclude.
-- *History*: which other tools' recent-file lists to include.
+- *History*: whether file history affects search (on by default), whether Launcher records what you open, and which other tools to read (`memy` for files and `zoxide` for folders by default). Other tools' data is only read unless you change the write mode. You can also set how long to keep Launcher's own history, or clear it.
 - *Preview*: how much of a file to load for the preview.
 - *Actions*: your own commands for the editor, terminal and file manager.
 

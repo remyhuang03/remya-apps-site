@@ -19,10 +19,12 @@ Launcher is split into *scopes*. Switch between them with #kbd("Ctrl") + a numbe
 
 = All & Apps
 
-The default *All* scope searches installed apps and also shows quick calculations, up to 3 matching files, up to 3 web results, and opens URLs you type directly. *Apps* focuses on installed applications; if no app matches, it suggests packages you could install from local package metadata.
+The default *All* scope searches apps, files, folders, and your browser bookmarks and history in one list, with the most relevant result first, whatever its type (see #link("#how-results-are-ranked")[How results are ranked]). *Apps* focuses on installed applications; if no app matches, it suggests packages you could install from local package metadata.
 
-- #kbd("Enter") launches the app.
-- #kbd("Ctrl") + #kbd("Right") shows the app's open windows and extra actions.
+- #kbd("Enter") opens the selected result.
+- #kbd("Alt") + #kbd("1")–#kbd("9") opens one of the first nine results.
+- #kbd("Ctrl") + #kbd("Right") shows an app's open windows and extra actions.
+- Quick calculations and URLs you type directly stay at the top.
 
 = Files
 
@@ -30,11 +32,12 @@ The default *All* scope searches installed apps and also shows quick calculation
 - #kbd("Ctrl") + #kbd("G") searches inside file contents.
 - Narrow results with filters such as `ext:md` or `in:~/Documents`.
 - See a live preview of the selected file, and press #kbd("Ctrl") + #kbd("K") for actions.
-- Optionally include recently used files from Launcher's own history, your desktop's recent files list, `zoxide` or `memy`.
+- Files and folders you use often rank higher, including ones outside your search folders. Launcher uses its own history plus `memy` for files and `zoxide` for folders, if you have them installed; you can add your desktop's recent files list in #link("/docs/launcher/settings#files")[Settings].
 
 = Web
 
 - Search your Firefox and Chromium bookmarks and history, with favicons preserved across sessions. This is off until you choose which browser profiles to include in #link("/docs/launcher/settings")[Settings].
+- Bookmarks and history appear in one ranked list. The list keeps up with Chromium browsers even while they are open.
 - Open frequent sites with #kbd("Alt") + #kbd("1")–#kbd("6").
 - Type an engine keyword followed by a space, such as `gh ` for GitHub, `aw ` for ArchWiki, or `yt ` for YouTube. With an engine selected, #kbd("Tab") cycles engines and #kbd("Backspace") removes the token when the query is empty.
 - #kbd("Right") accepts URL completion, #kbd("Enter") opens the typed URL or selected row, and #kbd("Ctrl") + #kbd("Enter") searches the web instead.
@@ -46,3 +49,47 @@ Filter open Hyprland windows by title or app.
 
 - #kbd("Enter") focuses the window.
 - #kbd("Ctrl") + #kbd("Enter") moves it to your current workspace.
+
+= How results are ranked
+
+#note[
+  This describes the release after `v0.1.1`. Earlier versions group results by type.
+]
+
+Every app, file and page gets a score on the same scale, so *All* can put them in one list. Apps, Files and Web use the same scores for their own lists. Three things decide the order:
+
+- *How well it matches.* An exact name beats the start of a name, then the start of a later word or its initials, then text in the middle. Loose letter-by-letter matches come last. Names count more than details such as descriptions or folder names.
+- *How much you use it.* Frequent, recent use raises a result. A use counts half as much after 14 days. Pinning gives a result a solid minimum.
+- *What you chose before.* Launcher remembers which result you opened for a search. Choosing the same one a few times can lift it above better text matches, while one accidental choice barely matters. Choices also help shorter versions of the same search: opening an app with `term` helps it for `te`. A choice counts half as much after 30 days.
+
+Usage only reorders results that match; it never adds unrelated ones.
+
+== What appears in All
+
+#table(
+  columns: 2,
+  table.header([Result], [Where it appears]),
+  [Apps and their actions, files, folders, bookmarks, history], [Ranked together, up to 12 results],
+  [Quick calculations, typed URLs], [Fixed at the top],
+  [Windows, clipboard, emoji, search suggestions, installable packages], [Only in their own scope],
+)
+
+Very weak file and page matches are left out. Windows and clipboard items are kept separate because their titles change often or you look for them by time rather than by name; an app's open windows are still one #kbd("Ctrl") + #kbd("Right") away.
+
+While you type, Launcher waits a moment for all sources (normally no more than 0.2 seconds) before showing the new list, and then keeps the first result in place if slower ones arrive. If you press #kbd("Down") or #kbd("Enter") early, it applies to the new list.
+
+== Files and folders
+
+- A folder you visit often is found by name even outside your search folders. Excluded folders stay excluded.
+- Items inside a frequently used folder get part of that folder's boost.
+- Files you have never opened rank a little lower, because there can be very many of them.
+
+== Web pages
+
+- Bookmarked pages get a small boost.
+- Search engine result pages rank lower, so the page you visited comes before the search that led to it.
+- Addresses that differ only in tracking parameters or a trailing slash count as one page. When several addresses share the same title and path, such as tabs of one online spreadsheet, only the best one is shown. Bookmarked and pinned pages always stay, and typing a full URL shows every variant.
+
+== Your data
+
+Usage and choices stay on your computer. Pages opened in a private window are not recorded. You can pin results, hide apps and pages, and control or clear file history in #link("/docs/launcher/settings#files")[Settings].
