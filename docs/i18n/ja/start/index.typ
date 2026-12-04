@@ -6,8 +6,8 @@ Remy'a Apps は、Arch Linux 上の Hyprland 向けに作られた Material Desi
 
 = アプリ一覧
 
-- #link("/docs/bar")[*Bar*] — ワークスペース、メディア、システムモニター、AI 使用量、通知、画面上の音量・輝度インジケーター、クイック設定を備えたステータスバー。
-- #link("/docs/screen-capture")[*Screen Capture*] — スクリーンショット（スクロールキャプチャを含む）、注釈エディター、トリマー付き画面録画、カラーピッカー。
+- #link("/docs/bar")[*Bar*] — ワークスペース、メディア、システムモニター、タイマー、シェルフ、AI 使用量、通知、画面上の音量・輝度インジケーター、クイック設定を備えたステータスバー。
+- #link("/docs/screen-capture")[*Screen Capture*] — スクリーンショット（スクロールキャプチャと現在の画面を含む）、オフラインの文字認識、QR スキャン、注釈エディター、トリマー付き画面録画、カラーピッカー。
 - #link("/docs/launcher")[*Launcher*] — アプリ、ファイル、ウェブ検索、開いているウィンドウ、電卓、絵文字、クリップボード履歴を扱うキーボード中心のランチャー。
 - #link("/docs/settings")[*Settings*] — デスクトップ用のシステム設定アプリ、およびインストール済みの各 Remy'a アプリ独自の設定へのショートカット。
 - #link("/docs/screen-locker")[*Screen Locker*] — まだ初期デザインプレビュー段階であり、まだ公開されていないロック画面。
@@ -30,4 +30,3 @@ Remy'a Apps は、Arch Linux 上の Hyprland 向けに作られた Material Desi
 
 - 必要なアプリを #link("/docs/start/install")[インストール] する。
 - 最近の変更点は #link("/docs/start/release-notes")[リリースノート] で確認できます。
-- 今後の予定は #link("/docs/start/roadmap")[ロードマップ] を参照してください。

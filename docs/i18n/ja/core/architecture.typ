@@ -13,6 +13,6 @@ Core は、Arch Linux および Hyprland 上のすべての Remy'a アプリ向�
 - *`remyad`*: 常駐 Rust デーモン（Flutter 非使用）。`graphical-session.target` 配下の `top.remya.core.service` によって起動されるか、D-Bus アクティベーション（`top.remya.Core1.service`）によりオンデマンドで起動します。
 - *`remya`*: Dart からコンパイルされたコマンドラインインターフェースで、`top.remya.Core1` と完全な操作パリティを持ちます。#link("/docs/core/cli")[CLI リファレンス] を参照してください。
 - *`remya-core-update`*: 専用の root アップデーター（`upgrade [--include-held]`）。`pkexec` 経由で固定の `pacman -Syu` のみを実行し、任意のコマンドやパッケージのインストールは公開しません。
-- *クライアントパッケージ*: 純粋な Dart D-Bus クライアントである `packages/remya_client`、および共有 Material テーマコントローラー、アイデンティティアセット、アカウント・アバターコントロール、MD3E 設定 UI コンポーネント（`SettingsSegmentedButton`、`SettingChoice`）を提供する `packages/remya_ui`。
+- *クライアントパッケージ*: 純粋な Dart D-Bus クライアントである `packages/remya_client`、および共有 Material テーマコントローラー、アイデンティティアセット、アカウントとアバターのコントロール、ファイルとテキストのプレビュー、共有設定コントロールを提供する `packages/remya_ui`。
 
 Core は共有 Material テーマの永続化も担います。設定の保存方法は #link("/docs/core/settings-model")[設定モデル] を、パスは #link("/docs/core/dbus-and-files")[D-Bus とファイル] を参照してください。

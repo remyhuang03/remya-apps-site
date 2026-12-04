@@ -38,6 +38,10 @@ Settings は使い捨て可能な Flutter プロセスです。#link("/docs/core
   [ボリューム暗号化状態], [UDisks2（読み取り専用）],
   [プリンター], [CUPS],
   [既定のアプリ、自動起動], [MIME 関連付け、XDG 自動起動エントリ],
+  [パスキー], [libfido2（USB FIDO2）。キーには資格情報管理、PIN、hidraw デバイスへのデスクトップアクセスが必要です。],
+  [キオスクプレビュー], [一時的なユーザーセッション内の `cage`。],
+  [ファイルのインデックス], [LocalSearch（Tracker 3 の miner 設定）。],
+  [共有フォントと形式], [`remya/shared/typography.toml` と `formats.toml`。],
 )
 
 = ウィンドウ

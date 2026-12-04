@@ -4,7 +4,7 @@
 
 #app-meta("settings")
 
-Settings には #link("/docs/core")[Remy'a Core `v0.3.0`] が必要です。先に Core をインストールまたは更新してください。
+Settings には #link("/docs/core")[Remy'a Core `v0.4.0`] が必要です。先に Core をインストールまたは更新してください。
 
 = インストール
 
@@ -13,7 +13,7 @@ Settings には #link("/docs/core")[Remy'a Core `v0.3.0`] が必要です。先�
     #raw("paru -S remya-core-bin remya-settings-git", block: true, lang: "fish")
   ]),
   tab("その他の Linux（リリースアーカイブ）", [
-    先に Core `v0.3.0` をインストールしてください。続いて #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[GitHub Releases] から `remya_settings-0.1.0-dev.20261126.0-linux-x86_64.tar.zst` と `SHA256SUMS` をダウンロードし、次を実行します:
+    先に Core `v0.4.0` をインストールしてください。続いて #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[GitHub Releases] から `remya_settings-0.1.0-dev.20261204.0-linux-x86_64.tar.zst` と `SHA256SUMS` をダウンロードし、次を実行します:
     #archive-install("settings")
   ]),
 )

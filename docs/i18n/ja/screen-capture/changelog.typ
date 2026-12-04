@@ -2,6 +2,31 @@
 
 #title[変更履歴]
 
+= v0.5.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- テキストと QR のキャプチャモードは、領域またはウィンドウから認識したテキスト、またはデコードした QR コードをコピーします。文字認識はオフライン（PP-OCRv6）で、Fast、Balanced、Accurate のモデルがあります。
+- `remya_screen_capture screen` はポインター下の画面をキャプチャし、選択オーバーレイなしで結果バーを表示します。
+- 注釈エディターはスクリーンショットから色をサンプリングし、各フォントをその書体でプレビューします。
+- *破壊的変更:* キャプチャ操作はサブコマンドになりました。`remya_screen_capture --record` は `remya_screen_capture record` に、`remya_screen_capture --color-picker` は `remya_screen_capture color` になりました。スクリプトと Hyprland のキーバインドを更新してください。`--settings [page]` と `--background` は変わりません。新しいコマンドは `window`、`text`、`qr`、`screen` です（`region` は引き続きデフォルトです）。
+- キャプチャを閉じると、そのオーバーレイサーフェスが解放されます。
+- Remy'a Core `v0.4.0` が必要です。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub のリリースノート]
+
+= v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
+
+- ディスプレイレイアウトの変更は、進行中のスクリーンショットをキャンセルし、キャプチャロックを解放します。
+- 選択を閉じると、クリップボード処理の前にロックが解放されるため、次のスクリーンショットがブロックされません。
+- ネイティブウィンドウの変更は、GTK が描画を終えるまで待ちます。
+- キャプチャバックエンドの起動に失敗したあと、スクリーンショットのショートカットは再試行できます。
+- Remy'a Core `v0.3.0` が必要です。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[GitHub のリリースノート]
+
+= v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- 常駐モードでは、スクリーンショットのショートカットが、直前のスクリーンショットの選択とアクションボタンを表示することがありました。
+- Remy'a Core `v0.3.0` が必要です。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[GitHub のリリースノート]
+
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - キャプチャオーバーレイを即座に開くため、`top.remya.screen_capture.gui.service`（`--background`）経由のオプションの高速起動（`resident-startup`、デフォルトで有効）を追加しました。

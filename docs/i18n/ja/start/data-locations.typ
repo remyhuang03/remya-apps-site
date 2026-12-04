@@ -8,7 +8,7 @@ Remy'a は XDG ベースディレクトリレイアウトに従います。絶�
   columns: 2,
   table.header([用途], [デフォルトの保存場所]),
   [システム設定], [`~/.config/remya/system/`],
-  [共有テーマ、アクセント、Google アカウントおよび AI 設定], [`~/.config/remya/shared/`],
+  [共有テーマ、時刻と日付の形式、フォント、アクセント、Google アカウントおよび AI 設定], [`~/.config/remya/shared/`],
   [アプリ環境設定（Core が管理）], [`~/.config/remya/<app>/settings.toml`],
   [アプリ環境設定の登録情報], [`~/.local/share/remya/apps/<id>.json`],
   [デーモン状態および SQLite データベース], [`~/.local/state/remya/`],

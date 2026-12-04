@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "クリップボード履歴", "description": "コピーした内容を一覧表示、ピン留め、再利用します。" },
     { "slug": "settings", "file": "settings.typ", "title": "設定", "description": "クリップボード、絵文字、ファイル検索、ウェブ、テーマのオプションを調整します。" },
     { "slug": "changelog", "file": "changelog.typ", "title": "変更履歴", "description": "Launcher の各リリースにおける変更点。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "今後の予定", "description": "v0.1.0 以降に先送りされた機能と今後の開発項目。" }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "今後の予定", "description": "v0.2.0 以降に先送りされた機能と今後の開発項目。" }
   ] },
   { "title": "開発者向け", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "コマンドライン", "description": "Launcher が受け付けるすべてのコマンドラインオプション。" },

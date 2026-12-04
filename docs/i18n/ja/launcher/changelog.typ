@@ -2,6 +2,22 @@
 
 #title[変更履歴]
 
+= v0.2.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- アプリケーション、ファイル、ブックマーク、ブラウザー履歴が 1 つの順位付けを共有するため、*All* では最も関連性の高い結果が最初に表示されます。
+- 結果を右クリックすると、そのアクションが開きます。
+- 結果の種類ごとに独自の字形があります。
+- 記号は、生成された絵文字カタログとその検索を共有します。
+- 文字、または電卓の答えをコピーすると、クリップボードサービスがそのコピーを保存したときに Launcher が閉じます。
+- Remy'a Core `v0.4.0` が必要です。
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[GitHub のリリースノート]
+
+= v0.1.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- 常駐モードでは、Launcher を再度開いた直後の最初の #kbd("Esc")、#kbd("Enter")、またはその他のキーが失われなくなりました。
+- 引き続き Remy'a Core `v0.3.0` を対象にビルドされています。
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[GitHub のリリースノート]
+
 = v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Remy'a Core `v0.3.0` を基盤として構築された初の Beta リリース。

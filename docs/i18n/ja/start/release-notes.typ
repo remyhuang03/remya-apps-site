@@ -4,7 +4,55 @@
 
 スイート全体のリリース履歴です（新しい順）。各アプリにも独自の変更履歴があります: #link("/docs/core/changelog")[Core]、#link("/docs/bar/changelog")[Bar]、#link("/docs/screen-capture/changelog")[Screen Capture]、#link("/docs/launcher/changelog")[Launcher]、#link("/docs/settings/changelog")[Settings]。
 
+= 2026-12-05
+
+== Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
+
+- テキストと QR のキャプチャモード、ポインター下の画面を直接撮るスクリーンショット、注釈エディター内の色サンプリング。
+- *破壊的変更:* `--record` と `--color-picker` は、サブコマンド `record` と `color` になりました。スクリプトと Hyprland のキーバインドを更新してください。`--settings` と `--background` はそのままです。
+- Core `v0.4.0` が必要です。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[リリースノート]、#link("/docs/screen-capture")[Screen Capture ドキュメント]
+
+== Remy'a Launcher v0.2.0 #badge("beta", "Beta")
+
+- アプリ、ファイル、ブックマーク、ブラウザー履歴が 1 つの順位付けを共有します。結果を右クリックすると、そのアクションが開きます。記号は絵文字と同じ検索を使います。
+- Core `v0.4.0` が必要です。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[リリースノート]、#link("/docs/launcher")[Launcher ドキュメント]
+
+== Remy'a Bar v0.4.0 #badge("beta", "Beta")
+
+- タイマー、アラーム、ストップウォッチに加え、ファイル、テキスト、新しいダウンロード用のシェルフ。
+- 起動中のバー向けコマンド（`timer`、`stopwatch`、`shelf`）、共有の時刻・日付形式、ピン留めできる AI プロバイダー数の上限の撤廃。
+- Core `v0.4.0` が必要です。#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[リリースノート]、#link("/docs/bar")[Bar ドキュメント]
+
+== Remy'a Settings v0.1.0-dev.20261204.0 #badge("dev", "Dev")
+
+- パスキーとキオスクのページ、共有のフォントと時刻の環境設定、検索内およびページ間のキーボード操作。
+- サウンドデバイスのプロファイルとポート、AppImage のバージョン規則、より分かりやすいディスプレイのセクション。
+- Core `v0.4.0` が必要です。#link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[リリースノート]、#link("/docs/settings")[Settings ドキュメント]
+
+== Remy'a Core v0.4.0 #badge("beta", "Beta")
+
+- 共有のフォントと時刻形式、順位付けされた設定検索、USB セキュリティキーのパスキー、単一アプリケーションのキオスクセッション。
+- 再読み込み後、バックグラウンドサービスのメモリ使用量が減ります。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[リリースノート]、#link("/docs/core")[Core ドキュメント]
+
+= 2026-11-28
+
+== Remy'a Screen Capture v0.4.2 #badge("beta", "Beta")
+
+- ディスプレイレイアウトの変更、または選択を閉じると、キャプチャロックが解放され、次のスクリーンショットを開始できます。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[リリースノート]、#link("/docs/screen-capture")[Screen Capture ドキュメント]
+
 = 2026-11-27
+
+== Remy'a Launcher v0.1.1 #badge("beta", "Beta")
+
+- 常駐モードでは、Launcher を再度開いた直後の最初のキーが失われなくなりました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[リリースノート]、#link("/docs/launcher")[Launcher ドキュメント]
+
+== Remy'a Screen Capture v0.4.1 #badge("beta", "Beta")
+
+- 常駐モードでは、スクリーンショットのショートカットが、直前の選択とそのアクションボタンを表示することがありました。
+- Core `v0.3.0` が必要です。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[リリースノート]、#link("/docs/screen-capture")[Screen Capture ドキュメント]
 
 == Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
 
