@@ -13,6 +13,6 @@ Core — это общий бэкенд для каждого приложени
 - *`remyad`*: резидентный демон на Rust (без Flutter). Запускается юнитом `top.remya.core.service` в рамках `graphical-session.target` или по требованию через активацию D-Bus (`top.remya.Core1.service`).
 - *`remya`*: интерфейс командной строки, скомпилированный из Dart, с полным паритетом операций относительно `top.remya.Core1`. См. #link("/docs/core/cli")[справочник CLI].
 - *`remya-core-update`*: выделенный root-обновитель (`upgrade [--include-held]`). Он запускает единственную фиксированную команду `pacman -Syu` через `pkexec` и не допускает произвольных команд или установки отдельных пакетов.
-- *Клиентские пакеты*: `packages/remya_client` — чистый Dart-клиент D-Bus; и `packages/remya_ui` — общий контроллер темы Material, ресурсы идентичности, элементы управления аккаунтом/аватаром и компоненты UI настроек MD3E (`SettingsSegmentedButton`, `SettingChoice`).
+- *Клиентские пакеты*: `packages/remya_client` — чистый Dart-клиент D-Bus; и `packages/remya_ui` — общий контроллер темы Material, ресурсы идентичности, элементы управления аккаунтом и аватаром, предпросмотры файлов и текста и общие элементы настроек.
 
 Core также хранит общую тему Material. О порядке хранения настроек см. в разделе #link("/docs/core/settings-model")[Модель настроек], а о путях — в разделе #link("/docs/core/dbus-and-files")[D-Bus и файлы].

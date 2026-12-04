@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "История буфера обмена", "description": "Просматривайте, закрепляйте и повторно используйте всё, что копировали." },
     { "slug": "settings", "file": "settings.typ", "title": "Настройки", "description": "Настройте параметры буфера обмена, эмодзи, поиска файлов, веба и темы." },
     { "slug": "changelog", "file": "changelog.typ", "title": "Список изменений", "description": "Что изменилось в каждом релизе Launcher." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "Что дальше", "description": "Отложенные функции и предстоящая работа после v0.1.0." }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Что дальше", "description": "Отложенные функции и предстоящая работа после v0.2.0." }
   ] },
   { "title": "Для разработчиков", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "Командная строка", "description": "Все параметры командной строки, которые принимает Launcher." },

@@ -4,7 +4,55 @@
 
 История релизов всего набора, от самых новых к старым. У каждого приложения также есть собственный список изменений: #link("/docs/core/changelog")[Core], #link("/docs/bar/changelog")[Bar], #link("/docs/screen-capture/changelog")[Screen Capture], #link("/docs/launcher/changelog")[Launcher], #link("/docs/settings/changelog")[Settings].
 
+= 2026-12-05
+
+== Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
+
+- Режимы захвата текста и QR, прямой снимок экрана под указателем и выбор цвета в редакторе аннотаций.
+- *Критическое изменение:* `--record` и `--color-picker` теперь подкоманды `record` и `color`. Обновите скрипты и горячие клавиши Hyprland. `--settings` и `--background` остаются прежними.
+- Требуется Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Примечания к релизу], #link("/docs/screen-capture")[Документация Screen Capture]
+
+== Remy'a Launcher v0.2.0 #badge("beta", "Beta")
+
+- Приложения, файлы, закладки и история браузера используют одно ранжирование. Нажмите правой кнопкой по результату, чтобы открыть его действия. Символы используют тот же поиск, что и эмодзи.
+- Требуется Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Примечания к релизу], #link("/docs/launcher")[Документация Launcher]
+
+== Remy'a Bar v0.4.0 #badge("beta", "Beta")
+
+- Таймеры, будильники и секундомер, а также полка для файлов, текста и новых загрузок.
+- Команды для уже запущенной панели (`timer`, `stopwatch`, `shelf`), общие форматы времени и даты и отсутствие предела на число закреплённых ИИ-провайдеров.
+- Требуется Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Примечания к релизу], #link("/docs/bar")[Документация Bar]
+
+== Remy'a Settings v0.1.0-dev.20261204.0 #badge("dev", "Dev")
+
+- Страницы ключей доступа и киоска, общие настройки шрифтов и времени, а также клавиатурная навигация в поиске и между страницами.
+- Профили и порты звуковых устройств, правила версий AppImage и более понятные разделы дисплея.
+- Требуется Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Примечания к релизу], #link("/docs/settings")[Документация Settings]
+
+== Remy'a Core v0.4.0 #badge("beta", "Beta")
+
+- Общие шрифты и форматы времени, ранжированный поиск настроек, passkey на USB-ключах безопасности и сессии киоска с одним приложением.
+- Фоновый сервис использует меньше памяти после reload.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Примечания к релизу], #link("/docs/core")[Документация Core]
+
+= 2026-11-28
+
+== Remy'a Screen Capture v0.4.2 #badge("beta", "Beta")
+
+- Смена расположения дисплеев или закрытие выделения снимает блокировку захвата, чтобы мог начаться следующий скриншот.
+- Требуется Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Примечания к релизу], #link("/docs/screen-capture")[Документация Screen Capture]
+
 = 2026-11-27
+
+== Remy'a Launcher v0.1.1 #badge("beta", "Beta")
+
+- В резидентном режиме первое нажатие клавиши после повторного открытия Launcher больше не теряется.
+- Требуется Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Примечания к релизу], #link("/docs/launcher")[Документация Launcher]
+
+== Remy'a Screen Capture v0.4.1 #badge("beta", "Beta")
+
+- В резидентном режиме горячая клавиша скриншота могла показать предыдущее выделение и его кнопки действий.
+- Требуется Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Примечания к релизу], #link("/docs/screen-capture")[Документация Screen Capture]
 
 == Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
 
