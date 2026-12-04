@@ -2,6 +2,16 @@
 
 #title[更新日志]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- 为 Remy'a 应用提供共享的时间与日期格式以及字体列表：12 小时或 24 小时时间、短日期、一周的第一天，以及显示字体、等宽字体与表情字体。
+- 设置搜索会把精确的名称和 ID 排在最前，其次是前缀，然后是更宽泛的匹配。
+- 键盘重复、Num Lock、感知键盘布局的快捷键，以及声音设备的配置文件与端口。
+- USB 安全密钥：列出并删除可发现的通行密钥。只运行一个应用的信息亭会话，带有嵌套预览和可选的登录会话。
+- 导出并恢复共享的 Material 主题，并为 Remy'a 应用提供共享的文件与文本预览。
+- 后台服务在重新加载后占用更少内存。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[发布说明]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - 共享 Google 账号服务：基于 PKCE S256 + OpenID Connect 的桌面端 OAuth 流程，令牌存储在 Secret Service 密钥环（`libsecret`）中；支持可选头像同步、只读 Google 日历快照以及 Google Tasks 读写操作。

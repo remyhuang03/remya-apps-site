@@ -4,7 +4,7 @@
 
 #app-meta("screen-capture")
 
-Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。请先安装或更新 Core，然后再安装或更新 Screen Capture。
+Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.4.0`。请先安装或更新 Core，然后再安装或更新 Screen Capture。
 
 = 安装
 
@@ -18,7 +18,7 @@ Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。请先安装�
     #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
   ]),
   tab("其他 Linux（发布归档包）", [
-    请先安装 Core，然后从 #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] 下载 `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` 和 `SHA256SUMS`，并运行以下命令：
+    请先安装 Core，然后从 #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub Releases] 下载 `remya_screen_capture-0.5.0-linux-x86_64.tar.zst` 和 `SHA256SUMS`，并运行以下命令：
     #archive-install("screen-capture")
     请确保您的发行版已安装 `grim`、`wl-clipboard`、`gtk-layer-shell`、`wayland`、`inter-font` 和 `fontconfig`；如需使用录屏和视频裁剪功能，还需安装 `gpu-screen-recorder`、`ffmpeg`、`mpv` 和 `libepoxy`。
   ]),
@@ -33,10 +33,15 @@ Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。请先安装�
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
 
 -- 屏幕录制（再次按下停止录制）
-hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture record"))
 
 -- 取色器
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture color"))
+
+-- 当前屏幕、文字与二维码
+hl.bind("Print", hl.dsp.exec_cmd("remya_screen_capture screen"))
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("remya_screen_capture text"))
+hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("remya_screen_capture qr"))
 ```
 
 #tip[
@@ -49,6 +54,9 @@ hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picke
   [#kbd("Super") + #kbd("Shift") + #kbd("S")], [开始截图。],
   [#kbd("Super") + #kbd("R")], [选择录制区域，或停止当前正在进行的录制。],
   [#kbd("Super") + #kbd("Shift") + #kbd("C")], [打开取色器。],
+  [#kbd("Print")], [捕获指针所在的屏幕。],
+  [#kbd("Super") + #kbd("Shift") + #kbd("T")], [从区域或窗口复制文字。],
+  [#kbd("Super") + #kbd("Shift") + #kbd("Q")], [扫描区域或窗口中的二维码。],
 )
 
 应用内的快捷键已分别列在 #link("/docs/screen-capture/screenshots")[截图]、#link("/docs/screen-capture/recording")[录屏] 与 #link("/docs/screen-capture/color-picker")[取色器] 页面中。

@@ -44,11 +44,11 @@
 - *文件*：内容搜索使用 `ripgrep`；*复制文件* 操作使用 `wl-clipboard` 中的 `wl-copy`。
 - *网页*：基于 Firefox 与 Chromium 历史及书签的本地索引（附带持久化网站图标），仅针对用户主动勾选的配置文件构建。
 - *计算器*：基于 `fend-core`，支持化学摩尔质量与浓度换算；可选从欧洲央行（ECB）获取汇率。
-- *字符*：离线内置 7 种语言的 Emoji 18.0 数据及符号目录。
+- *字符*：离线内置 7 种语言的 Emoji 18.0 数据。符号目录按同一结构生成，并使用同一套搜索。
 
 = 依赖项
 
-- *必需*：Remy'a Core `v0.3.0`、`gtk-layer-shell`、`inter-font`。
+- *必需*：Remy'a Core `v0.4.0`、`gtk-layer-shell`、`inter-font`。
 - *可选*：`ripgrep`、`wl-clipboard`。
 
 = 技术栈

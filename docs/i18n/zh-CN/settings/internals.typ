@@ -38,6 +38,10 @@ Settings 是一个可随时退出的 Flutter 进程。#link("/docs/core")[Remy'a
   [磁盘卷加密状态], [UDisks2（只读）],
   [打印机], [CUPS],
   [默认应用、自启动], [MIME 关联、XDG 自启动条目],
+  [通行密钥], [libfido2（USB FIDO2）。密钥需要凭据管理、PIN，以及桌面对其 hidraw 设备的访问权限。],
+  [信息亭预览], [在临时用户会话中的 `cage`。],
+  [文件索引], [LocalSearch（Tracker 3 索引器设置）。],
+  [共享字体与格式], [`remya/shared/typography.toml` 与 `formats.toml`。],
 )
 
 = 窗口规格

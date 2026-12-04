@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "剪贴板历史", "description": "浏览、置顶并重用您复制过的所有内容。" },
     { "slug": "settings", "file": "settings.typ", "title": "设置", "description": "调整剪贴板、表情、文件搜索、网页与主题选项。" },
     { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Launcher 各版本的更新内容。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "v0.1.0 之后暂缓的功能与接下来的工作方向。" }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "v0.2.0 之后暂缓的功能与接下来的工作方向。" }
   ] },
   { "title": "开发者文档", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "命令行", "description": "Launcher 支持的所有命令行参数。" },

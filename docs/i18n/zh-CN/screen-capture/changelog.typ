@@ -2,6 +2,31 @@
 
 #title[更新日志]
 
+= v0.5.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- 文字与二维码捕获模式会从区域或窗口复制识别出的文字或解码后的二维码。文字识别离线运行（PP-OCRv6），提供快速、均衡与精确模型。
+- `remya_screen_capture screen` 捕获指针所在的屏幕并显示结果栏，不显示选区遮罩层。
+- 标注编辑器可从截图中采样颜色，并以每种字体自身的字样预览。
+- *破坏性变更：* 截图操作改为子命令。`remya_screen_capture --record` 现为 `remya_screen_capture record`，`remya_screen_capture --color-picker` 现为 `remya_screen_capture color`。请更新脚本和 Hyprland 快捷键绑定。`--settings [page]` 与 `--background` 不变。新命令：`window`、`text`、`qr` 与 `screen`（`region` 仍是默认）。
+- 关闭一次捕获会释放其遮罩表面。
+- 需要 Remy'a Core `v0.4.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub 发布说明]
+
+= v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
+
+- 显示器布局变化会取消进行中的截图并释放捕获锁。
+- 关闭选区会在剪贴板工作之前释放锁，因此下一次截图不会被阻塞。
+- 原生窗口变更会等到 GTK 完成绘制。
+- 捕获后端启动失败后，截图快捷键可以重试。
+- 需要 Remy'a Core `v0.3.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[GitHub 发布说明]
+
+= v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- 在常驻模式下，截图快捷键可能会显示上一次截图的选区与操作按钮。
+- 需要 Remy'a Core `v0.3.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[GitHub 发布说明]
+
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - 通过 `top.remya.screen_capture.gui.service`（`--background`）提供可选的快速启动模式（`resident-startup`，默认开启），让截图遮罩层得以瞬间打开。
