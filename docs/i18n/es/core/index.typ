@@ -16,7 +16,6 @@ Cada aplicación Remy'a habla con Core en lugar de hablar con las demás aplicac
 
 - *Un tema en todas partes*: cambia el tema Material o tu foto de perfil en una aplicación y todas las aplicaciones Remy'a la siguen.
 - *Fuentes y formatos de hora compartidos*: fuentes de pantalla, monoespaciada y de emoji, además de hora de 12 o 24 horas, una fecha corta y el primer día de la semana, se aplican a todas las aplicaciones Remy'a y dejan sin cambios los demás programas.
-- *Fuentes y formatos de hora compartidos*: fuentes de pantalla, monoespaciada y de emoji, además de hora de 12 o 24 horas, fechas cortas y el primer día de la semana. Se aplican a las aplicaciones Remy'a y no cambian otros programas.
 - *Cuenta de Google compartida (opcional)*: conéctala una vez y comparte tu sesión iniciada, la sincronización de foto de perfil, las instantáneas de solo lectura de Calendar y Tasks entre las aplicaciones Remy'a, con tokens almacenados en el depósito de claves de tu sistema.
 - *Deja tu escritorio tranquilo*: Core no toca un ajuste del escritorio hasta que trabajas con él en una aplicación Remy'a, por ejemplo abriendo su página en Settings. Si tu ajuste guardado y tu escritorio actual discrepan más adelante, te pregunta cuál conservar en lugar de sobrescribir alguno.
 - *Actualizaciones seguras del sistema (opcional)*: un actualizador opcional permite que las aplicaciones Remy'a ejecuten una actualización completa del sistema tras pedir tu contraseña. Solo puede ejecutar esa única actualización, nada más.
