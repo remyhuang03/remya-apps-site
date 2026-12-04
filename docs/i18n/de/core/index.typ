@@ -16,7 +16,6 @@ Jede Remy'a-App kommuniziert mit Core statt direkt mit den anderen Apps. So kann
 
 - *Ein Design überall*: Ändere das Material-Design oder dein Profilbild in einer App, und jede Remy'a-App zieht nach.
 - *Gemeinsame Schriftarten und Zeitformate*: Anzeige-, Monospace- und Emoji-Schriftarten sowie 12- oder 24-Stunden-Zeit, ein kurzes Datum und der erste Wochentag gelten für jede Remy'a-App und lassen andere Programme unverändert.
-- *Gemeinsame Schriftarten und Zeitformate*: Anzeige-, Monospace- und Emoji-Schriftarten sowie 12- oder 24-Stunden-Zeit, kurze Datumsangaben und der erste Wochentag. Sie gelten für Remy'a-Apps und ändern andere Programme nicht.
 - *Gemeinsames Google-Konto (optional)*: Einmal verbinden und Anmeldung, Profilbild-Synchronisierung, schreibgeschützte Kalender-Snapshots sowie Tasks über alle Remy'a-Apps hinweg teilen — Tokens werden im System-Schlüsselbund gespeichert.
 - *Lässt deinen Desktop in Ruhe*: Core fasst keine Desktop-Einstellung an, bevor du nicht in einer Remy'a-App damit arbeitest, etwa durch Öffnen ihrer Seite in Settings. Wenn deine gespeicherte Einstellung später vom aktuellen Desktop-Zustand abweicht, fragt Core dich, welchen Wert du behalten möchtest, statt einfach einen zu überschreiben.
 - *Sichere System-Updates (optional)*: Ein optionaler Updater ermöglicht es Remy'a-Apps, nach Passwortabfrage ein vollständiges System-Update auszuführen. Er kann ausschließlich dieses eine Update ausführen, sonst nichts.
