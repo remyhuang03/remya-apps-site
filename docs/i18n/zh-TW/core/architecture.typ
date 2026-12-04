@@ -13,6 +13,6 @@ Core 是 Arch Linux 與 Hyprland 上每一款 Remy'a 應用程式共用的後端
 - *`remyad`*：常駐執行的 Rust 背景服務（不含 Flutter）。在 `graphical-session.target` 下由 `top.remya.core.service` 啟動，或透過 D-Bus 隨需啟用（`top.remya.Core1.service`）。
 - *`remya`*：以 Dart 編譯的命令列介面，與 `top.remya.Core1` 具備完整對等的操作能力。詳見 #link("/docs/core/cli")[CLI 參考]。
 - *`remya-core-update`*：專責的 root 權限更新程式（`upgrade [--include-held]`）。僅透過 `pkexec` 執行單一固定的 `pacman -Syu` 指令，不開放執行任意指令或安裝指定套件。
-- *用戶端套件*：`packages/remya_client`（純 Dart D-Bus 用戶端）與 `packages/remya_ui`（共用的 Material 主題控制器、品牌識別資產、帳號／頭像控制項，以及 MD3E 設定 UI 元件 `SettingsSegmentedButton`、`SettingChoice`）。
+- *用戶端套件*：`packages/remya_client`（純 Dart D-Bus 用戶端）與 `packages/remya_ui`（共用的 Material 主題控制器、品牌識別資產、帳號與頭像控制項、檔案與文字預覽，以及共用的設定控制項）。
 
 Core 亦負責持久化儲存共用的 Material 主題。設定儲存方式請參閱 #link("/docs/core/settings-model")[設定模型]，檔案路徑請參閱 #link("/docs/core/dbus-and-files")[D-Bus 與檔案]。

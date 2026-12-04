@@ -11,6 +11,7 @@
   table.header([頁面 ID], [設定鍵值]),
   [`recording`], [系統音訊、麥克風與滑鼠游標擷取的預設開關。],
   [`color-picker`], [取色後動作（`copyAndOpen`、`copyOnly`、`openOnly`）、預設格式、啟用的格式清單、大寫格式輸出、歷史記錄數量上限（0–128）。],
+  [`text-recognition`], [動作（`copyAndShow`、`copyOnly`、`openOnly`）、版面（`auto`、`lines`、`paragraph`、`code`）、符號還原、模型（`tiny`、`small`、`medium`）與下載來源。],
   [`startup`], [啟動模式（`resident-startup` 布林值，預設 `true`），控制是否在背景維持 `top.remya.screen_capture.gui.service` 常駐預熱。],
   [`material-theme`], [透過 #link("/docs/core")[Remy'a Core] 同步的共用 Material 主題。],
 )
@@ -20,6 +21,8 @@
 - *啟動時凍結畫面*：覆蓋層初始化時立即凍結桌面畫面，確保暫時性 UI 完整保留，並提供清晰的多螢幕輸出預覽。
 - *捲動截圖*：透過 `zwlr_virtual_pointer_v1` 自動捲動，並以 Rust 進行 PNG 影像拼接。
 - *QR 碼掃描*：在 Rust 中使用 `rqrr` 解碼 QR 碼。
+- *文字辨識*：Rust `ocr` crate 中的離線 PP-OCRv6。Fast 涵蓋 49 種語言且不含日文。Balanced 與 Accurate 涵蓋 50 種語言。模型檔位於 `$XDG_DATA_HOME/remya-screen-capture/ocr`。
+- *色彩取樣*：取色器的凍結畫面在 Rust 中解碼為 RGBA8。
 - *螢幕錄影*：採用 GPU Screen Recorder 後端。
 - *影片編輯器*：使用 `libmpv` 提供逐格精準預覽，並以 `ffmpeg` 進行剪輯與匯出。
 - *剪貼簿*：透過 `wl-clipboard` 操作 Wayland 剪貼簿。

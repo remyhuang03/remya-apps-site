@@ -8,7 +8,7 @@ Remy'a 遵循 XDG 基本目錄規範。系統僅採納絕對路徑的 XDG 環境
   columns: 2,
   table.header([用途], [預設位置]),
   [系統設定], [`~/.config/remya/system/`],
-  [共用主題、強調色、Google 帳號與 AI 設定], [`~/.config/remya/shared/`],
+  [共用主題、時間與日期格式、字型、強調色、Google 帳號與 AI 設定], [`~/.config/remya/shared/`],
   [應用程式偏好設定（由 Core 管理）], [`~/.config/remya/<app>/settings.toml`],
   [應用程式偏好設定註冊檔], [`~/.local/share/remya/apps/<id>.json`],
   [背景服務狀態與 SQLite 資料庫], [`~/.local/state/remya/`],

@@ -4,7 +4,55 @@
 
 全系列應用程式的發布紀錄，依最新版本排列。每個應用程式也都有各自的更新日誌：#link("/docs/core/changelog")[Core]、#link("/docs/bar/changelog")[Bar]、#link("/docs/screen-capture/changelog")[Screen Capture]、#link("/docs/launcher/changelog")[Launcher]、#link("/docs/settings/changelog")[Settings]。
 
+= 2026-12-05
+
+== Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
+
+- 文字與 QR 擷取模式、直接截取指標所在的螢幕，以及標註編輯器內的取色。
+- *破壞性變更*：`--record` 與 `--color-picker` 現在是子指令 `record` 與 `color`。請更新指令碼與 Hyprland 快捷鍵。`--settings` 與 `--background` 維持不變。
+- 需要 Core `v0.4.0`。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[版本說明]、#link("/docs/screen-capture")[Screen Capture 文件]
+
+== Remy'a Launcher v0.2.0 #badge("beta", "Beta")
+
+- 應用程式、檔案、書籤與瀏覽器歷史共用同一套排序。在結果上按右鍵可使用其動作。符號與 Emoji 使用同一套搜尋。
+- 需要 Core `v0.4.0`。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[版本說明]、#link("/docs/launcher")[Launcher 文件]
+
+== Remy'a Bar v0.4.0 #badge("beta", "Beta")
+
+- 計時器、鬧鐘與碼錶，以及用來暫存檔案、文字與新下載項目的置物架。
+- 針對正在執行的狀態列提供 `timer`、`stopwatch`、`shelf` 指令，共用的時間與日期格式，以及不再限制釘選的 AI 供應商數量。
+- 需要 Core `v0.4.0`。#link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[版本說明]、#link("/docs/bar")[Bar 文件]
+
+== Remy'a Settings v0.1.0-dev.20261204.0 #badge("dev", "Dev")
+
+- 通行金鑰與 Kiosk 頁面、共用的字型與時間偏好設定，以及搜尋中與頁面之間的鍵盤導覽。
+- 音效裝置的設定檔與連接埠、AppImage 版本規則，以及更清楚的顯示器區段。
+- 需要 Core `v0.4.0`。#link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[版本說明]、#link("/docs/settings")[Settings 文件]
+
+== Remy'a Core v0.4.0 #badge("beta", "Beta")
+
+- 共用的字型與時間格式、會排序的設定搜尋、USB 安全金鑰通行金鑰，以及單一應用程式的 Kiosk 工作階段。
+- 背景服務在重新載入後使用較少記憶體。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[版本說明]、#link("/docs/core")[Core 文件]
+
+= 2026-11-28
+
+== Remy'a Screen Capture v0.4.2 #badge("beta", "Beta")
+
+- 顯示器配置變更或關閉選取範圍時會釋放擷取鎖定，讓下一張截圖可以開始。
+- 需要 Core `v0.3.0`。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[版本說明]、#link("/docs/screen-capture")[Screen Capture 文件]
+
 = 2026-11-27
+
+== Remy'a Launcher v0.1.1 #badge("beta", "Beta")
+
+- 在常駐模式下，重新開啟 Launcher 後的第一個按鍵不再被捨棄。
+- 需要 Core `v0.3.0`。#link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[版本說明]、#link("/docs/launcher")[Launcher 文件]
+
+== Remy'a Screen Capture v0.4.1 #badge("beta", "Beta")
+
+- 在常駐模式下，截圖快捷鍵可能顯示上一次的選取範圍與其動作按鈕。
+- 需要 Core `v0.3.0`。#link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[版本說明]、#link("/docs/screen-capture")[Screen Capture 文件]
 
 == Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
 

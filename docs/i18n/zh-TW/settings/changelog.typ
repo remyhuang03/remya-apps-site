@@ -2,6 +2,14 @@
 
 #title[更新日誌]
 
+= v0.1.0-dev.20261204.0 #release-date("2026-12-05") #badge("dev", "Dev")
+
+- USB 安全金鑰上的通行金鑰、單一應用程式的 Kiosk 頁面，以及共用的字型、時間與日期偏好設定。
+- 搜尋結果與目前分類中各頁面的鍵盤導覽。
+- 音效裝置會顯示設定檔與連接埠。AppImage 更新可依版本模式篩選、包含預發行版，並在匿名請求受限時使用 GitHub CLI 登入。
+- 顯示器設定分為排列、亮度與色彩、縮放與版面，以及進階色彩。電源頁面已移除鎖定畫面計時。
+- 需要 Core `v0.4.0`。#link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[GitHub 版本頁面]
+
 = v0.1.0-dev.20261126.0 #release-date("2026-11-26") #badge("dev", "Dev")
 
 - 透過 `remya_ui` 在各設定頁面統一採用 Material Design 3 Expressive 分段按鈕與選項清單。

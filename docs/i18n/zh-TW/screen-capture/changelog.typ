@@ -2,6 +2,31 @@
 
 #title[更新日誌]
 
+= v0.5.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- 文字與 QR 擷取模式可從區域或視窗複製辨識出的文字或解碼後的 QR 碼。文字辨識離線進行（PP-OCRv6），提供 Fast、Balanced 與 Accurate 模型。
+- `remya_screen_capture screen` 擷取指標所在的螢幕並顯示結果列，不出現選取覆蓋層。
+- 標註編輯器可從截圖取色，並以各字型自身的字體預覽字型。
+- *破壞性變更*：擷取動作改為子指令。`remya_screen_capture --record` 現在是 `remya_screen_capture record`，`remya_screen_capture --color-picker` 現在是 `remya_screen_capture color`。請更新指令碼與 Hyprland 快捷鍵。`--settings [page]` 與 `--background` 維持不變。新指令：`window`、`text`、`qr` 與 `screen`（`region` 仍是預設）。
+- 關閉擷取時會釋放其覆蓋層表面。
+- 需要 Remy'a Core `v0.4.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub 版本說明]
+
+= v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
+
+- 顯示器配置變更會取消進行中的截圖並釋放擷取鎖定。
+- 關閉選取範圍時會在剪貼簿工作之前釋放鎖定，因此下一張截圖不會被擋住。
+- 原生視窗變更會等到 GTK 繪製完成。
+- 擷取後端啟動失敗後，截圖快捷鍵可以重試。
+- 需要 Remy'a Core `v0.3.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[GitHub 版本說明]
+
+= v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- 在常駐模式下，截圖快捷鍵可能顯示上一張截圖的選取範圍與動作按鈕。
+- 需要 Remy'a Core `v0.3.0`。
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[GitHub 版本說明]
+
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - 透過 `top.remya.screen_capture.gui.service`（`--background`）提供選用的快速啟動模式（`resident-startup`，預設啟用），讓擷取覆蓋層立即彈出。

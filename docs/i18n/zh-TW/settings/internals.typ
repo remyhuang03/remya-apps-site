@@ -38,6 +38,10 @@ Settings 是一個可隨時結束的 Flutter 處理程序。#link("/docs/core")[
   [磁碟區加密狀態], [UDisks2（唯讀）],
   [印表機], [CUPS],
   [預設應用程式、開機自啟動], [MIME 關聯、XDG autostart 項目],
+  [通行金鑰], [libfido2（USB FIDO2）。金鑰需要憑證管理、PIN，以及桌面對其 hidraw 裝置的存取權。],
+  [Kiosk 預覽], [`cage`，於暫時的使用者工作階段中執行。],
+  [檔案索引], [LocalSearch（Tracker 3 miner 設定）。],
+  [共用字型與格式], [`remya/shared/typography.toml` 與 `formats.toml`。],
 )
 
 = 視窗

@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "剪貼簿歷史記錄", "description": "瀏覽、釘選並重複使用您複製過的所有內容。" },
     { "slug": "settings", "file": "settings.typ", "title": "設定", "description": "調整剪貼簿、Emoji、檔案搜尋、網頁搜尋與主題選項。" },
     { "slug": "changelog", "file": "changelog.typ", "title": "更新日誌", "description": "Launcher 各個版本的變更紀錄。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "後續規劃", "description": "v0.1.0 之後延後實作的功能與後續工作。" }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "後續規劃", "description": "v0.2.0 之後延後實作的功能與後續工作。" }
   ] },
   { "title": "開發者文件", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "命令列", "description": "Launcher 支援的所有命令列選項。" },

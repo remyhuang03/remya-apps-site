@@ -4,7 +4,7 @@
 
 #app-meta("screen-capture")
 
-Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝或更新 Core，再安裝 Screen Capture。
+Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.4.0`。請先安裝或更新 Core，再安裝 Screen Capture。
 
 = 安裝
 
@@ -18,7 +18,7 @@ Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝�
     #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
   ]),
   tab("其他 Linux（發布封存檔）", [
-    請先安裝 Core，再從 #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] 下載 `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`，並執行：
+    請先安裝 Core，再從 #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub Releases] 下載 `remya_screen_capture-0.5.0-linux-x86_64.tar.zst` 與 `SHA256SUMS`，並執行：
     #archive-install("screen-capture")
     請確認您的發行版已安裝 `grim`、`wl-clipboard`、`gtk-layer-shell`、`wayland`、`inter-font` 與 `fontconfig`；若要使用螢幕錄影與影片剪輯功能，還需安裝 `gpu-screen-recorder`、`ffmpeg`、`mpv` 與 `libepoxy`。
   ]),
@@ -33,10 +33,15 @@ Screen Capture 需要 #link("/docs/core")[Remy'a Core] `v0.3.0`。請先安裝�
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
 
 -- Screen recording (press again to stop)
-hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture record"))
 
 -- Color picker
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture color"))
+
+-- Current screen, text and QR
+hl.bind("Print", hl.dsp.exec_cmd("remya_screen_capture screen"))
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("remya_screen_capture text"))
+hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("remya_screen_capture qr"))
 ```
 
 #tip[
@@ -49,6 +54,9 @@ hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picke
   [#kbd("Super") + #kbd("Shift") + #kbd("S")], [進行螢幕截圖。],
   [#kbd("Super") + #kbd("R")], [選擇要錄影的區域，或停止目前的錄影。],
   [#kbd("Super") + #kbd("Shift") + #kbd("C")], [開啟取色器。],
+  [#kbd("Print")], [擷取指標所在的螢幕。],
+  [#kbd("Super") + #kbd("Shift") + #kbd("T")], [從區域或視窗複製文字。],
+  [#kbd("Super") + #kbd("Shift") + #kbd("Q")], [掃描區域或視窗中的 QR 碼。],
 )
 
 應用程式內部的快捷鍵請參閱 #link("/docs/screen-capture/screenshots")[截圖]、#link("/docs/screen-capture/recording")[錄影] 與 #link("/docs/screen-capture/color-picker")[取色器] 頁面。

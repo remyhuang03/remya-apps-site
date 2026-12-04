@@ -2,6 +2,16 @@
 
 #title[更新日誌]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- 為 Remy'a 應用程式提供共用的時間與日期格式以及字型清單：12 小時制或 24 小時制、短日期、每週的第一天，以及顯示、等寬與 Emoji 字型。
+- 設定搜尋會先排列完全相符的名稱與 ID，其次是前綴，再來是較寬鬆的相符項目。
+- 鍵盤重複、Num Lock、隨鍵盤配置調整的快捷鍵，以及音效裝置的設定檔與連接埠。
+- USB 安全金鑰：列出並刪除可發現的通行金鑰。單一應用程式的 Kiosk 工作階段，附帶巢狀預覽與選用的登入工作階段。
+- 匯出與還原共用的 Material 主題，以及供 Remy'a 應用程式使用的共用檔案與文字預覽。
+- 背景服務在重新載入後使用較少記憶體。
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[版本說明]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - 共用 Google 帳號服務：採用 PKCE S256 + OpenID Connect 桌面 OAuth 流程，權杖儲存於 Secret Service 金鑰圈（`libsecret`），支援選用的個人頭像同步、唯讀 Google 日曆快照以及 Google Tasks 讀寫功能。

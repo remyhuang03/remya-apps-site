@@ -2,6 +2,22 @@
 
 #title[更新日誌]
 
+= v0.2.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- 應用程式、檔案、書籤與瀏覽器歷史共用同一套排序，因此 *全部* 會把最相關的結果排在最前。
+- 在結果上按右鍵可開啟其動作。
+- 每種結果都有自己的圖示形狀。
+- 符號與產生的 Emoji 目錄共用同一套搜尋。
+- 複製字元或計算機答案時，若剪貼簿服務已儲存該複本，Launcher 會關閉。
+- 需要 Remy'a Core `v0.4.0`。
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[GitHub 版本說明]
+
+= v0.1.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- 在常駐模式下，重新開啟 Launcher 後的第一個 #kbd("Esc")、#kbd("Enter") 或其他按鍵不再被捨棄。
+- 仍基於 Remy'a Core `v0.3.0` 建置。
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[GitHub 版本說明]
+
 = v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - 首個 Beta 版本，基於 Remy'a Core `v0.3.0` 建置。
