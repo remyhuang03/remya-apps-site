@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "Historial del portapapeles", "description": "Explora, fija y reutiliza todo lo que has copiado." },
     { "slug": "settings", "file": "settings.typ", "title": "Configuración", "description": "Ajusta las opciones de portapapeles, emoji, búsqueda de archivos, web y tema." },
     { "slug": "changelog", "file": "changelog.typ", "title": "Registro de cambios", "description": "Qué cambió en cada lanzamiento de Launcher." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "Próximamente", "description": "Funciones aplazadas y próximo trabajo tras la v0.1.0." }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Próximamente", "description": "Funciones aplazadas y próximo trabajo tras la v0.2.0." }
   ] },
   { "title": "Para desarrolladores", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "Línea de comandos", "description": "Todas las opciones de línea de comandos que acepta Launcher." },

@@ -4,7 +4,7 @@
 
 #app-meta("screen-capture")
 
-Screen Capture requiere #link("/docs/core")[Remy'a Core] `v0.3.0`. Instala o actualiza Core primero y luego Screen Capture.
+Screen Capture requiere #link("/docs/core")[Remy'a Core] `v0.4.0`. Instala o actualiza Core primero y luego Screen Capture.
 
 = Instalar
 
@@ -18,7 +18,7 @@ Screen Capture requiere #link("/docs/core")[Remy'a Core] `v0.3.0`. Instala o act
     #raw("sudo pacman -S grim wl-clipboard gtk-layer-shell wayland wayland-protocols inter-font fontconfig\nsudo pacman -S gpu-screen-recorder ffmpeg mpv libepoxy", block: true, lang: "fish")
   ]),
   tab("Otros Linux (Archivo de lanzamiento)", [
-    Instala Core primero, luego descarga `remya_screen_capture-0.4.0-linux-x86_64.tar.zst` y `SHA256SUMS` desde #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[GitHub Releases] y ejecuta:
+    Instala Core primero, luego descarga `remya_screen_capture-0.5.0-linux-x86_64.tar.zst` y `SHA256SUMS` desde #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[GitHub Releases] y ejecuta:
     #archive-install("screen-capture")
     Asegúrate de que tu distribución proporcione `grim`, `wl-clipboard`, `gtk-layer-shell`, `wayland`, `inter-font` y `fontconfig`, además de `gpu-screen-recorder`, `ffmpeg`, `mpv` y `libepoxy` si usas grabación de pantalla y recorte de vídeo.
   ]),
@@ -33,10 +33,15 @@ Añade estas líneas a tu configuración de Hyprland (`~/.config/hypr/hyprland.l
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("remya_screen_capture"))
 
 -- Screen recording (press again to stop)
-hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture --record"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("remya_screen_capture record"))
 
 -- Color picker
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picker"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture color"))
+
+-- Current screen, text and QR
+hl.bind("Print", hl.dsp.exec_cmd("remya_screen_capture screen"))
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("remya_screen_capture text"))
+hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("remya_screen_capture qr"))
 ```
 
 #tip[
@@ -49,6 +54,9 @@ hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("remya_screen_capture --color-picke
   [#kbd("Super") + #kbd("Shift") + #kbd("S")], [Hacer una captura de pantalla.],
   [#kbd("Super") + #kbd("R")], [Elegir un área para grabar o detener la grabación actual.],
   [#kbd("Super") + #kbd("Shift") + #kbd("C")], [Abrir el selector de color.],
+  [#kbd("Print")], [Capturar la pantalla bajo el puntero.],
+  [#kbd("Super") + #kbd("Shift") + #kbd("T")], [Copiar texto de una región o ventana.],
+  [#kbd("Super") + #kbd("Shift") + #kbd("Q")], [Escanear un código QR en una región o ventana.],
 )
 
 Los atajos dentro de la aplicación se enumeran en las páginas de #link("/docs/screen-capture/screenshots")[capturas de pantalla], #link("/docs/screen-capture/recording")[grabación] y #link("/docs/screen-capture/color-picker")[selector de color].

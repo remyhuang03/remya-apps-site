@@ -9,4 +9,4 @@ Aplazado por ahora en la Calculadora:
 - Inspección opcional de FP8.
 - Aritmética general de calendario.
 
-A más largo plazo, el enfoque está en estabilizar el rendimiento, el uso de memoria y los casos límite en todos los ámbitos. Consulta la #link("/docs/start/roadmap")[hoja de ruta de Remy'a].
+A más largo plazo, el enfoque está en estabilizar el rendimiento, el uso de memoria y los casos límite en todos los ámbitos.

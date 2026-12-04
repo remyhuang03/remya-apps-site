@@ -23,6 +23,8 @@ El ámbito predeterminado *Todo* busca en las aplicaciones instaladas y también
 
 - #kbd("Enter") abre la aplicación.
 - #kbd("Ctrl") + #kbd("Right") muestra las ventanas abiertas de la aplicación y acciones adicionales.
+- Haz clic derecho en un resultado para abrir sus acciones. El mismo menú está en las filas de Aplicaciones, Archivos, Web, Calculadora y Portapapeles.
+- En la lista mezclada, las aplicaciones conservan sus propios iconos. Los archivos usan un cuadrado, las páginas web un círculo y los comandos una forma de galleta.
 
 = Archivos
 

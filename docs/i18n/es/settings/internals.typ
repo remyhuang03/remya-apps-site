@@ -38,6 +38,10 @@ Las páginas implementadas controlan estos componentes del sistema:
   [Estado de cifrado de volúmenes], [UDisks2 (solo lectura)],
   [Impresoras], [CUPS],
   [Aplicaciones predeterminadas, inicio automático], [Asociaciones MIME, entradas de inicio automático XDG],
+  [Passkeys], [libfido2 (USB FIDO2). La llave necesita gestión de credenciales, un PIN y acceso del escritorio a su dispositivo hidraw.],
+  [Vista previa de quiosco], [`cage`, en una sesión de usuario temporal.],
+  [Indexación de archivos], [Ajustes del minero LocalSearch (Tracker 3).],
+  [Fuentes y formatos compartidos], [`remya/shared/typography.toml` y `formats.toml`.],
 )
 
 = Ventana

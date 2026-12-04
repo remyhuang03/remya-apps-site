@@ -2,6 +2,31 @@
 
 #title[Registro de cambios]
 
+= v0.5.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Los modos de captura de texto y QR copian el texto reconocido o los códigos QR decodificados de una región o una ventana. El reconocimiento de texto es sin conexión (PP-OCRv6), con modelos Fast, Balanced y Accurate.
+- `remya_screen_capture screen` captura la pantalla bajo el puntero y muestra la barra de resultado, sin la superposición de selección.
+- El editor de anotaciones muestrea colores de la captura y previsualiza cada fuente con su propio tipo de letra.
+- *Cambio incompatible:* las acciones de captura son subcomandos. `remya_screen_capture --record` ahora es `remya_screen_capture record`, y `remya_screen_capture --color-picker` ahora es `remya_screen_capture color`. Actualiza los scripts y los atajos de teclado de Hyprland. `--settings [page]` y `--background` no cambian. Comandos nuevos: `window`, `text`, `qr` y `screen` (`region` sigue siendo el predeterminado).
+- Descartar una captura libera sus superficies de superposición.
+- Requiere Remy'a Core `v0.4.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Notas de lanzamiento en GitHub]
+
+= v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
+
+- Un cambio de disposición de pantallas cancela una captura en curso y libera el bloqueo de captura.
+- Cerrar una selección libera el bloqueo antes del trabajo del portapapeles, de modo que la siguiente captura no queda bloqueada.
+- Los cambios de ventana nativos esperan a que GTK haya terminado de dibujar.
+- Si el backend de captura no consigue iniciarse, el atajo de captura puede reintentarlo.
+- Requiere Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Notas de lanzamiento en GitHub]
+
+= v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- En modo residente, el atajo de captura podía mostrar la selección de la captura anterior y sus botones de acción.
+- Requiere Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Notas de lanzamiento en GitHub]
+
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Inicio rápido opcional (`resident-startup`, activado de forma predeterminada) mediante `top.remya.screen_capture.gui.service` (`--background`) para que las superposiciones de captura se abran al instante.

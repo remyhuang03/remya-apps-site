@@ -14,7 +14,9 @@ Remy'a Bar es una barra de estado fluida para Hyprland. Se sitúa en el borde su
 - *Controles multimedia* para lo que se esté reproduciendo, con colores de la carátula del álbum, barra de progreso y deslizador de volumen.
 - *Estadísticas del sistema en vivo*: uso de CPU, memoria, red y GPU, con tasa de actualización configurable e historial en gráficos.
 - *Clima*: condiciones actuales en la barra y un panel de pronóstico por hora o de 7 días con ubicaciones guardadas.
-- *Reloj, Calendario y Tareas*: vistas de mes, semana y agenda con integración opcional de solo lectura con eventos de Google Calendar y Google Tasks.
+- *Reloj, Calendario y Tareas*: vistas de mes, semana y agenda con integración opcional de solo lectura con eventos de Google Calendar y Google Tasks. El reloj sigue los formatos de hora y fecha compartidos de Remy'a.
+- *Temporizadores*: cuentas atrás, alarmas y un cronómetro, con el siguiente en la barra y un temporizador que puedes fijar al escritorio.
+- *Estante*: archivos, texto y descargas nuevas, preparados mediante arrastre, pegado o `remya_bar shelf add`.
 - *Barra lateral de Configuración rápida*: red, Bluetooth, audio, luz nocturna, modo oscuro, No molestar, modo avión, ahorro de energía, silenciar micrófono, acciones de energía, accesos directos a capturas, grabación y portapapeles de Launcher, y un teclado en pantalla.
 - *Ventanas emergentes de volumen y brillo* con deslizadores arrastrables que siguen visibles incluso sobre aplicaciones en pantalla completa.
 - *Historial de notificaciones* que se conserva entre reinicios, con alertas agrupadas, ubicación emergente a la izquierda o derecha, No molestar y horas de silencio.

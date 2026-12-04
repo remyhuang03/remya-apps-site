@@ -2,6 +2,16 @@
 
 #title[Registro de cambios]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Formatos de hora y fecha y listas de fuentes compartidos para las aplicaciones Remy'a: hora de 12 o 24 horas, fecha corta, primer día de la semana y fuentes de pantalla, monoespaciada y de emoji.
+- La búsqueda de configuración coloca primero los nombres e IDs exactos, luego los prefijos y después las coincidencias más amplias.
+- Repetición de teclado, Num Lock, atajos según la distribución y perfiles y puertos de dispositivos de sonido.
+- Llaves de seguridad USB: enumerar y eliminar passkeys detectables. Sesiones de quiosco de una sola aplicación, con una vista previa anidada y una sesión de inicio de sesión opcional.
+- Exportación y restauración del tema Material compartido, y vistas previas compartidas de archivos y texto para las aplicaciones Remy'a.
+- El servicio en segundo plano usa menos memoria tras una recarga.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Notas de lanzamiento]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Servicio compartido de cuenta de Google: flujo OAuth de escritorio con PKCE S256 + OpenID Connect y tokens almacenados en el depósito de claves Secret Service (`libsecret`), sincronización opcional de foto de perfil, instantáneas de solo lectura de Google Calendar y lectura/escritura de Google Tasks.

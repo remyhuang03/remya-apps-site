@@ -11,7 +11,12 @@ El ejecutable es `remya_bar`, instalado en `~/.local/bin`.
   table.header([Comando], [Comportamiento]),
   [`remya_bar`], [Inicia Remy'a Bar en todos los monitores conectados o activa la instancia que ya está en ejecución.],
   [`remya_bar --settings [page]`], [Abre la ventana de configuración independiente, saltando opcionalmente de forma directa a uno de los IDs de página indicados abajo.],
+  [`remya_bar timer`], [Lista las cuentas atrás, o añade una con una duración (temporizador) o una hora del reloj (alarma). `pause`, `resume`, `cancel`, `snooze`, `pin` y `wait` controlan la barra en ejecución.],
+  [`remya_bar stopwatch`], [Inicia, alterna, marca una vuelta o reinicia el cronómetro. Sin verbo, indica si está en marcha.],
+  [`remya_bar shelf`], [Lista los archivos y el texto preparados. `add`, `copy`, `open`, `rm`, `clear`, `paste` y `show` gestionan el estante.],
 )
+
+Los comandos de temporizador, cronómetro y estante hablan con la barra que ya está en ejecución. No la inician. Si Bar no está en ejecución, terminan con "Remy'a Bar is not running".
 
 = IDs de páginas de configuración
 
@@ -27,6 +32,7 @@ El ejecutable es `remya_bar`, instalado en `~/.local/bin`.
   [`tasks`], [Tareas],
   [`material-theme`], [Tema Material compartido (sincronizado a través de Core)],
   [`account`], [Cuenta de Google y foto de perfil compartida],
+  [`formats`], [Formatos de hora y fecha, compartidos con otras aplicaciones Remy'a],
 )
 
 = Señales de atajos en D-Bus

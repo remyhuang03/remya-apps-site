@@ -2,6 +2,16 @@
 
 #title[Registro de cambios]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- *Temporizadores*: cuentas atrás, alarmas y un cronómetro, con una píldora y un panel de Tiempo y un temporizador que se puede fijar al escritorio.
+- *Estante*: archivos, texto y descargas nuevas. Arrastra elementos a la barra, pega en el panel o usa `remya_bar shelf`.
+- *Comandos*: `remya_bar timer`, `stopwatch` y `shelf` hablan con la barra que ya está en ejecución. No la inician.
+- *Hora y fecha*: el reloj usa los formatos de hora y fecha compartidos de Remy'a.
+- *Cuota de IA*: ya no hay un límite de tres proveedores fijados. Si no hay ninguno fijado, la barra muestra todos los proveedores monitorizados. La píldora compacta muestra la hora de reinicio de la ventana más ajustada cuando la cuota es baja.
+- *Recursos*: el historial de uso de GPU se mantiene relleno mientras la tarjeta de Recursos está cerrada. Los widgets visibles se actualizan por su cuenta y las métricas del sistema solo se muestrean cuando algo en pantalla las necesita.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Notas de lanzamiento]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - *Clima*: se añadió un elemento de clima en la barra y un panel de pronóstico con previsiones por hora y de 7 días, ubicaciones guardadas, ajustes de unidades y colores adaptados al tiempo.

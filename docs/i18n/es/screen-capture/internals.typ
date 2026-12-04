@@ -11,6 +11,7 @@ Desde la `v0.2.0`, las preferencias de grabación y del selector de color reside
   table.header([ID de página], [Claves]),
   [`recording`], [Interruptores predeterminados para audio del sistema, micrófono y captura del cursor.],
   [`color-picker`], [Acción al elegir (`copyAndOpen`, `copyOnly`, `openOnly`), formato predeterminado, lista de formatos habilitados, formato en mayúsculas y tamaño del historial (0–128).],
+  [`text-recognition`], [Acción (`copyAndShow`, `copyOnly`, `openOnly`), disposición (`auto`, `lines`, `paragraph`, `code`), restauración de símbolos, modelo (`tiny`, `small`, `medium`) y origen de descarga.],
   [`startup`], [Modo de inicio (booleano `resident-startup`, predeterminado `true`), que controla si `top.remya.screen_capture.gui.service` permanece preparado en segundo plano.],
   [`material-theme`], [Tema Material compartido sincronizado mediante #link("/docs/core")[Remy'a Core].],
 )
@@ -20,6 +21,8 @@ Desde la `v0.2.0`, las preferencias de grabación y del selector de color reside
 - *Congelación al iniciar*: el escritorio se congela mientras la superposición se inicializa, de modo que se captura la interfaz transitoria, con vistas previas multipantalla nítidas.
 - *Captura con desplazamiento*: desplazamiento automático mediante `zwlr_virtual_pointer_v1`, con unión de PNG realizada en Rust.
 - *Escaneo QR*: decodificación de códigos QR en Rust usando `rqrr`.
+- *Reconocimiento de texto*: PP-OCRv6 sin conexión en el crate de Rust `ocr`. Fast cubre 49 idiomas y omite el japonés. Balanced y Accurate cubren 50 idiomas. Los archivos de modelo viven en `$XDG_DATA_HOME/remya-screen-capture/ocr`.
+- *Muestras de color*: los fotogramas congelados del selector de color se decodifican a RGBA8 en Rust.
 - *Grabación*: backend GPU Screen Recorder.
 - *Editor de vídeo*: `libmpv` para vista previa precisa por cuadro y `ffmpeg` para recorte y exportación.
 - *Portapapeles*: portapapeles de Wayland mediante `wl-clipboard`.

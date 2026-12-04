@@ -4,7 +4,55 @@
 
 Historial de lanzamientos de toda la suite, del más reciente al más antiguo. Cada aplicación también tiene su propio registro de cambios: #link("/docs/core/changelog")[Core], #link("/docs/bar/changelog")[Bar], #link("/docs/screen-capture/changelog")[Screen Capture], #link("/docs/launcher/changelog")[Launcher], #link("/docs/settings/changelog")[Settings].
 
+= 2026-12-05
+
+== Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
+
+- Modos de captura de texto y QR, una captura directa de la pantalla bajo el puntero y muestreo de color dentro del editor de anotaciones.
+- *Cambio incompatible:* `--record` y `--color-picker` ahora son los subcomandos `record` y `color`. Actualiza los scripts y los atajos de teclado de Hyprland. `--settings` y `--background` siguen igual.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Notas de lanzamiento], #link("/docs/screen-capture")[Documentación de Screen Capture]
+
+== Remy'a Launcher v0.2.0 #badge("beta", "Beta")
+
+- Las aplicaciones, los archivos, los marcadores y el historial del navegador comparten una clasificación. Haz clic derecho en un resultado para ver sus acciones. Los símbolos usan la misma búsqueda que los emojis.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Notas de lanzamiento], #link("/docs/launcher")[Documentación de Launcher]
+
+== Remy'a Bar v0.4.0 #badge("beta", "Beta")
+
+- Temporizadores, alarmas y un cronómetro, además de un estante para archivos, texto y descargas nuevas.
+- Comandos para la barra en ejecución (`timer`, `stopwatch`, `shelf`), formatos de hora y fecha compartidos y sin límite de proveedores de IA fijados.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Notas de lanzamiento], #link("/docs/bar")[Documentación de Bar]
+
+== Remy'a Settings v0.1.0-dev.20261204.0 #badge("dev", "Dev")
+
+- Páginas de passkeys y de quiosco, preferencias compartidas de fuentes y de hora, y navegación por teclado en la búsqueda y entre páginas.
+- Perfiles y puertos de dispositivos de sonido, reglas de versión de AppImage y secciones de pantalla más claras.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Notas de lanzamiento], #link("/docs/settings")[Documentación de Settings]
+
+== Remy'a Core v0.4.0 #badge("beta", "Beta")
+
+- Fuentes y formatos de hora compartidos, búsqueda de configuración ordenada por relevancia, passkeys de llaves de seguridad USB y sesiones de quiosco de una sola aplicación.
+- El servicio en segundo plano usa menos memoria tras una recarga.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Notas de lanzamiento], #link("/docs/core")[Documentación de Core]
+
+= 2026-11-28
+
+== Remy'a Screen Capture v0.4.2 #badge("beta", "Beta")
+
+- Un cambio de disposición de pantallas, o cerrar una selección, libera el bloqueo de captura para que la siguiente captura pueda empezar.
+- Requiere Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Notas de lanzamiento], #link("/docs/screen-capture")[Documentación de Screen Capture]
+
 = 2026-11-27
+
+== Remy'a Launcher v0.1.1 #badge("beta", "Beta")
+
+- En modo residente, la primera tecla tras volver a abrir Launcher ya no se pierde.
+- Requiere Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Notas de lanzamiento], #link("/docs/launcher")[Documentación de Launcher]
+
+== Remy'a Screen Capture v0.4.1 #badge("beta", "Beta")
+
+- En modo residente, el atajo de captura podía mostrar la selección anterior y sus botones de acción.
+- Requiere Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Notas de lanzamiento], #link("/docs/screen-capture")[Documentación de Screen Capture]
 
 == Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
 

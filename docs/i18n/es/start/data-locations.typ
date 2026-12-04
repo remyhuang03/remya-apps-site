@@ -8,7 +8,7 @@ Remy'a sigue la estructura de directorios base XDG. Solo se respetan las variabl
   columns: 2,
   table.header([Propósito], [Ubicación predeterminada]),
   [Configuración del sistema], [`~/.config/remya/system/`],
-  [Tema compartido, acento, cuenta de Google y configuración de IA], [`~/.config/remya/shared/`],
+  [Tema compartido, formatos de hora y fecha, fuentes, acento, cuenta de Google y configuración de IA], [`~/.config/remya/shared/`],
   [Preferencias de aplicaciones (gestionadas por Core)], [`~/.config/remya/<app>/settings.toml`],
   [Registros de preferencias de aplicaciones], [`~/.local/share/remya/apps/<id>.json`],
   [Estado del demonio y bases de datos SQLite], [`~/.local/state/remya/`],

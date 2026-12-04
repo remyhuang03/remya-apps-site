@@ -44,11 +44,11 @@ Páginas registradas para `remya_launcher --settings <page>` (también mostradas
 - *Archivos*: la búsqueda de contenido usa `ripgrep`; la acción *Copiar archivo* usa `wl-copy` de `wl-clipboard`.
 - *Web*: índice local del historial y marcadores de Firefox y Chromium (con favicons persistentes), creado únicamente para los perfiles activados.
 - *Calculadora*: `fend-core` con masa molar química y conversiones de concentración; tipos de cambio del BCE (opcional).
-- *Caracteres*: datos sin conexión de Emoji 18.0 en 7 idiomas más un catálogo de Símbolos.
+- *Caracteres*: datos sin conexión de Emoji 18.0 en 7 idiomas. El catálogo de símbolos se genera con el mismo esquema y usa la misma búsqueda.
 
 = Dependencias
 
-- *Requeridas*: Remy'a Core `v0.3.0`, `gtk-layer-shell`, `inter-font`.
+- *Requeridas*: Remy'a Core `v0.4.0`, `gtk-layer-shell`, `inter-font`.
 - *Opcionales*: `ripgrep`, `wl-clipboard`.
 
 = Pila tecnológica

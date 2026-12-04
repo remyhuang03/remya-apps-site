@@ -7,22 +7,20 @@
 Pulsa tu atajo de captura de pantalla. La pantalla se congela de inmediato, así que los menús abiertos y los efectos al pasar el puntero permanecen exactamente como estaban. Después elige qué capturar:
 
 - *Región*: arrastra con el botón izquierdo para seleccionar cualquier área (permanece limitada a la pantalla inicial) o haz clic para capturar la pantalla completa. Junto a la lupa de color aparecen sugerencias de puntero.
-- *Ventana*: elige una sola ventana (pulsa #kbd("Tab") para cambiar entre los modos Región y Ventana).
+- *Ventana*: elige una sola ventana. Un clic la copia y #kbd("Enter") la abre en el editor.
+- *Texto*: arrastrar copia el texto reconocido. Un clic lee la ventana bajo el puntero, o toda la pantalla si no hay ventana. Mantén #kbd("Shift") para ajustar la selección y luego elige *Extraer texto*.
+- *Código QR*: arrastrar escanea de inmediato. Un clic escanea la ventana. El texto decodificado se copia, y un único enlace `http` o `https` ofrece *Abrir*. Mantén #kbd("Shift") y luego *Escanear QR* para ajustar primero.
 - *Desplazamiento*: selecciona una región y luego elige *Desplazamiento*; Screen Capture desplazará hacia abajo automáticamente y unirá las partes en una sola imagen larga.
 
-Después de arrastrar una región con el botón izquierdo, elige *Copiar* (#kbd("Ctrl") + #kbd("C")), *Editar* (#kbd("Enter")) o *Desplazamiento*.
+Pulsa #kbd("Tab") para rotar entre Región, Ventana, Texto y Código QR. Después de arrastrar una región con el botón izquierdo, elige *Copiar* (#kbd("Ctrl") + #kbd("C")), *Editar* (#kbd("Enter")) o *Desplazamiento*.
+
+`remya_screen_capture screen` captura la pantalla bajo el puntero y abre la barra de resultado (copiar, guardar o editar) sin la superposición.
 
 Para ajustar con precisión una selección, mantén #kbd("Shift") mientras arrastras para conservar la relación de aspecto, o mueve sus bordes 1 píxel con las teclas de flecha, o 10 píxeles con #kbd("Shift") + teclas de flecha.
 
-= Herramientas de selección y escaneo QR
-
-Arrastra una región con el botón derecho (o haz clic derecho en una ventana) para abrir las herramientas de selección en lugar de copiar o editar:
-
-- *Escanear QR* (#kbd("Enter")): decodifica los códigos QR del área seleccionada, copia el texto decodificado al portapapeles y ofrece un botón *Abrir* cuando el resultado es un único enlace `http` o `https`.
-
 = Anotar y recortar
 
-Tras capturar, la imagen se abre en el editor integrado. Dibuja anotaciones, recorta y luego copia el resultado al portapapeles o guárdalo en tu carpeta Imágenes.
+Tras capturar, la imagen se abre en el editor integrado. Dibuja anotaciones, recorta y luego copia el resultado al portapapeles o guárdalo en tu carpeta Imágenes. El control de color puede muestrear un píxel de la captura, con una lupa y HEX, RGB, HSL u OKLCH. Las anotaciones de texto eligen una fuente de una lista que dibuja cada familia con su propio tipo de letra.
 
 #table(
   columns: 2,

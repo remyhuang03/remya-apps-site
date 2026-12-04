@@ -9,10 +9,12 @@ Bar aparece en cada monitor conectado, en el borde superior o inferior. Se ajust
 - *Espacios de trabajo*: muestra los espacios de trabajo activos y ocupados, las aplicaciones en ellos, la ventana enfocada y los espacios de trabajo que requieren atención. Haz scroll para cambiar de espacio de trabajo, usa el botón atrás para salir de un espacio de trabajo especial y haz clic derecho para abrir una vista general.
 - *Ventana actual y multimedia*: el título y la aplicación de la ventana enfocada, además de controles multimedia para lo que se esté reproduciendo. Los títulos largos pueden desplazarse.
 - *Recursos del sistema*: uso en vivo de CPU, memoria, red y GPU, incluidas tarjetas NVIDIA.
-- *Reloj y notificaciones*: hora y fecha (segundos opcionales) y un contador de notificaciones sin leer.
+- *Reloj y notificaciones*: hora y fecha (segundos opcionales, siguiendo los formatos compartidos de Remy'a) y un contador de notificaciones sin leer.
+- *Temporizadores*: la siguiente cuenta atrás, alarma o el cronómetro.
+- *Estante*: archivos, texto y descargas nuevas. Arrastra elementos a la barra, o pega con #kbd("Ctrl") + #kbd("V") en el panel.
 - *Bandeja*: iconos y menús de aplicaciones que se ejecutan en segundo plano. Las aplicaciones que rara vez necesitas pueden replegarse.
 - *Clima*: icono del clima actual, temperatura o ambos, opcionalmente coloreado según las condiciones.
-- *Batería y uso de IA*: estado de carga y anillos de uso para tus suscripciones de IA (requiere el paquete opcional `codexbar-cli`).
+- *Batería y uso de IA*: estado de carga y anillos de uso para tus suscripciones de IA (requiere el paquete opcional `codexbar-cli`). La píldora compacta muestra cuánto falta para que se reinicie la ventana más ajustada cuando la cuota es baja.
 
 = Paneles
 
@@ -20,6 +22,8 @@ Pasa el puntero sobre un elemento de la barra (o haz clic en él, si eliges abri
 
 - *Monitor del sistema*: uso de CPU, GPU y memoria, y un gráfico de tráfico de red con tasa de actualización e intervalo de historial configurables.
 - *Fecha y hora*: un reloj grande, números de semana, calendarios mensual y semanal, una agenda opcional de solo lectura de Google Calendar con enlaces a reuniones, y Google Tasks opcional (vistas *Trabajando en*, *Hoy* y *Próximas* donde puedes marcar o deshacer tareas, o abrir Google Tasks en el navegador para editarlas por completo).
+- *Tiempo*: cuentas atrás y alarmas (una duración o una hora del reloj), un cronómetro con vueltas y un temporizador fijado al escritorio.
+- *Estante*: archivos y texto preparados. Las descargas nuevas pueden prepararse y luego salir una vez que se usan, o al cabo de un día.
 - *Clima*: pronósticos por hora y de 7 días con ubicaciones guardadas, viento, precipitación y apariencia adaptada al tiempo.
 - *Multimedia*: colores adaptados a la carátula del álbum, barra de búsqueda y deslizador de volumen.
 - *Batería y energía*: nivel de carga, consumo eléctrico, salud de la batería y ciclos de carga, y cambio de perfil de energía.

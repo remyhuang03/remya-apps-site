@@ -2,6 +2,14 @@
 
 #title[Registro de cambios]
 
+= v0.1.0-dev.20261204.0 #release-date("2026-12-05") #badge("dev", "Dev")
+
+- Passkeys en una llave de seguridad USB, una página de quiosco de una sola aplicación y preferencias compartidas de fuentes, hora y fecha.
+- Navegación por teclado para los resultados de búsqueda y para las páginas de la categoría actual.
+- Los dispositivos de sonido muestran perfiles y puertos. Las actualizaciones de AppImage pueden seguir un patrón de versión, incluir versiones preliminares y usar el inicio de sesión de GitHub CLI cuando las solicitudes anónimas están limitadas.
+- La configuración de pantalla se agrupa en disposición, brillo y color, escala y diseño, y color avanzado. Se quitó el temporizado de la pantalla de bloqueo de Energía.
+- Requiere Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Lanzamiento en GitHub]
+
 = v0.1.0-dev.20261126.0 #release-date("2026-11-26") #badge("dev", "Dev")
 
 - Botones segmentados y listas de opciones Material Design 3 Expressive unificados en las páginas de configuración usando `remya_ui`.
