@@ -9,10 +9,12 @@ Bar appears on every connected monitor, at the top or bottom edge. It adjusts by
 - *Workspaces*: shows active and occupied workspaces, the apps on them, the focused window, and workspaces that need attention. Scroll to switch workspace, use the back button to leave a special workspace, and right-click for an overview.
 - *Current window & media*: the title and app of the focused window, plus media controls for whatever is playing. Long titles can scroll.
 - *System resources*: live CPU, memory, network and GPU usage, including NVIDIA cards.
-- *Clock & notifications*: time and date (seconds optional) and a count of unread notifications.
+- *Clock & notifications*: time and date (seconds optional, following the shared Remy'a formats) and a count of unread notifications.
+- *Timers*: the next countdown, alarm, or the stopwatch.
+- *Shelf*: files, text and new downloads. Drag items onto the bar, or paste with #kbd("Ctrl") + #kbd("V") in the panel.
 - *Tray*: icons and menus from apps running in the background. Apps you rarely need can be folded away.
 - *Weather*: current weather icon, temperature, or both, optionally colored to match the conditions.
-- *Battery & AI usage*: charge status and usage rings for your AI subscriptions (needs the optional `codexbar-cli`).
+- *Battery & AI usage*: charge status and usage rings for your AI subscriptions (needs the optional `codexbar-cli`). The compact pill shows how soon the tightest window resets when quota is low.
 
 = Panels
 
@@ -20,6 +22,8 @@ Point at a bar item (or click it, if you choose click-to-open in Layout settings
 
 - *System monitor*: CPU, GPU and memory use, and a network traffic graph with configurable refresh rate and history range.
 - *Date & time*: a large clock, week numbers, monthly and weekly calendars, an optional read-only Google Calendar agenda with meeting links, and optional Google Tasks (*Working on*, *Today* and *Upcoming* views where you can check off or undo tasks, or open Google Tasks in the browser for full edits).
+- *Time*: countdowns and alarms (a duration or a clock time), a stopwatch with laps, and a timer pinned to the desktop.
+- *Shelf*: staged files and text. New downloads can be staged and then leave once they are used, or after a day.
 - *Weather*: hourly and 7-day forecasts with saved locations, wind, precipitation and weather-matched appearance.
 - *Media*: colors matched to the album art, a seek bar and a volume slider.
 - *Battery & power*: charge level, power draw, battery health and cycle count, and power-profile switching.

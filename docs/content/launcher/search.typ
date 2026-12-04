@@ -25,6 +25,8 @@ The default *All* scope searches apps, files, folders, and your browser bookmark
 - #kbd("Alt") + #kbd("1")–#kbd("9") opens one of the first nine results.
 - #kbd("Ctrl") + #kbd("Right") shows an app's open windows and extra actions.
 - Quick calculations and URLs you type directly stay at the top.
+- Right-click a result to open its actions. The same menu is on Apps, Files, Web, Calculator and Clipboard rows.
+- In the mixed list, apps keep their own icons. Files use a square, web pages a circle, and commands a cookie shape.
 
 = Files
 
@@ -51,10 +53,6 @@ Filter open Hyprland windows by title or app.
 - #kbd("Ctrl") + #kbd("Enter") moves it to your current workspace.
 
 = How results are ranked
-
-#note[
-  This describes the release after `v0.1.1`. Earlier versions group results by type.
-]
 
 Every app, file and page gets a score on the same scale, so *All* can put them in one list. Apps, Files and Web use the same scores for their own lists. Three things decide the order:
 

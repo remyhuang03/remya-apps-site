@@ -11,7 +11,12 @@ The executable is `remya_bar`, installed to `~/.local/bin`.
   table.header([Command], [Behavior]),
   [`remya_bar`], [Start Remy'a Bar across all connected monitors, or activate the already running instance.],
   [`remya_bar --settings [page]`], [Open the standalone settings window, optionally jumping straight to a page ID listed below.],
+  [`remya_bar timer`], [List countdowns, or add one with a duration (timer) or a clock time (alarm). `pause`, `resume`, `cancel`, `snooze`, `pin` and `wait` control the running bar.],
+  [`remya_bar stopwatch`], [Start, toggle, lap or reset the stopwatch. With no verb, print whether it is running.],
+  [`remya_bar shelf`], [List staged files and text. `add`, `copy`, `open`, `rm`, `clear`, `paste` and `show` manage the shelf.],
 )
+
+Timer, stopwatch and shelf commands talk to the bar that is already running. They do not start it. If Bar is not running they exit with "Remy'a Bar is not running".
 
 = Settings page IDs
 
@@ -27,6 +32,7 @@ The executable is `remya_bar`, installed to `~/.local/bin`.
   [`tasks`], [Tasks],
   [`material-theme`], [Shared Material theme (synced via Core)],
   [`account`], [Google account and shared profile picture],
+  [`formats`], [Time and date formats, shared with other Remy'a apps],
 )
 
 = D-Bus shortcut signals

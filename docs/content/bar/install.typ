@@ -5,7 +5,7 @@
 #app-meta("bar")
 
 #note[
-  Bar `v0.3.0` requires #link("/docs/core")[Remy'a Core] `v0.3.0`. Install or update Core first, then Bar.
+  Bar `v0.4.0` requires #link("/docs/core")[Remy'a Core] `v0.4.0`. Install or update Core first, then Bar.
 ]
 
 = Install
@@ -18,7 +18,7 @@
     #raw("paru -S remya-core remya-bar", block: true, lang: "fish")
   ]),
   tab("Other Linux (Release archive)", [
-    Install Core first, then download `remya_bar-0.3.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.3.0")[GitHub Releases]. Check the download, unpack it and run the installer:
+    Install Core first, then download `remya_bar-0.4.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[GitHub Releases]. Check the download, unpack it and run the installer:
     #archive-install("bar")
   ]),
 )

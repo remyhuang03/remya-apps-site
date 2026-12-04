@@ -17,7 +17,8 @@ pnpm dev
 The development server serves `/`, `/privacy`, `/terms`, and `/docs` at
 `http://localhost:3000`. In production NGINX permanently redirects the old
 single-page docs URLs (`/changelog`, `/roadmap`, `/docs/changelog`,
-`/docs/roadmap`, and `/docs/getting-started`) into the new collections. The former
+`/docs/roadmap`, and `/docs/getting-started`) into the current collections. Retired
+roadmap pages redirect to release notes or the app changelog. The former
 component reference URLs redirect to `/docs/start`.
 
 ```sh
@@ -44,8 +45,8 @@ with the site. Text uses Google Sans Flex (SIL Open Font License 1.1), which
 
 User documentation is authored in Typst and published at
 [apps.remya.top/docs](https://apps.remya.top/docs). Docs are split into
-collections, each a small standalone doc site: `start` (suite-wide guide,
-release notes, roadmap), one per app (`bar`, `screen-capture`, `launcher`,
+collections, each a small standalone doc site: `start` (suite-wide guide and
+release notes), one per app (`bar`, `screen-capture`, `launcher`,
 `settings`, `screen-locker`) and `core` (the shared platform service).
 `docs/manifest.json` lists the collections; each
 `docs/content/<collection>/pages.json` lists its pages in a **Guide** group

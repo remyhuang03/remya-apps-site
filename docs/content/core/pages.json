@@ -1,14 +1,58 @@
-{ "groups": [
-  { "title": "Guide", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Overview", "description": "The background service every Remy'a app needs: install it once and there is nothing to open." },
-    { "slug": "install", "file": "install.typ", "title": "Install & update", "description": "Install Core from the AUR or a release archive before any other Remy'a app." },
-    { "slug": "changelog", "file": "changelog.typ", "title": "Changelog", "description": "What changed in each Core release." }
-  ] },
-  { "title": "For developers", "audience": "developer", "pages": [
-    { "slug": "architecture", "file": "architecture.typ", "title": "Architecture", "description": "The daemon, command-line tool, system updater and client packages that make up Core." },
-    { "slug": "settings-model", "file": "settings-model.typ", "title": "Settings model", "description": "How Core splits settings into tiers, when it takes over a system feature, and how apps store preferences." },
-    { "slug": "cli", "file": "cli.typ", "title": "CLI reference", "description": "Every remya command and what it does." },
-    { "slug": "dbus-and-files", "file": "dbus-and-files.typ", "title": "D-Bus & files", "description": "Where Core installs files, which services it registers, and which Hyprland files it writes." },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "What's next", "description": "Core work that is in progress but not released yet." }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "Guide",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "Overview",
+          "description": "The background service every Remy'a app needs: install it once and there is nothing to open."
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "Install & update",
+          "description": "Install Core from the AUR or a release archive before any other Remy'a app."
+        },
+        {
+          "slug": "changelog",
+          "file": "changelog.typ",
+          "title": "Changelog",
+          "description": "What changed in each Core release."
+        }
+      ]
+    },
+    {
+      "title": "For developers",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "architecture",
+          "file": "architecture.typ",
+          "title": "Architecture",
+          "description": "The daemon, command-line tool, system updater and client packages that make up Core."
+        },
+        {
+          "slug": "settings-model",
+          "file": "settings-model.typ",
+          "title": "Settings model",
+          "description": "How Core splits settings into tiers, when it takes over a system feature, and how apps store preferences."
+        },
+        {
+          "slug": "cli",
+          "file": "cli.typ",
+          "title": "CLI reference",
+          "description": "Every remya command and what it does."
+        },
+        {
+          "slug": "dbus-and-files",
+          "file": "dbus-and-files.typ",
+          "title": "D-Bus & files",
+          "description": "Where Core installs files, which services it registers, and which Hyprland files it writes."
+        }
+      ]
+    }
+  ]
+}

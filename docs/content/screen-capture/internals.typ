@@ -11,6 +11,7 @@ Since `v0.2.0`, recording and color picker preferences live in Remy'a Core under
   table.header([Page ID], [Keys]),
   [`recording`], [Default toggles for system audio, microphone, and cursor capture.],
   [`color-picker`], [Pick action (`copyAndOpen`, `copyOnly`, `openOnly`), default format, enabled formats list, uppercase formatting, history size (0–128).],
+  [`text-recognition`], [Action (`copyAndShow`, `copyOnly`, `openOnly`), layout (`auto`, `lines`, `paragraph`, `code`), symbol restoration, model (`tiny`, `small`, `medium`) and download source.],
   [`startup`], [Startup mode (`resident-startup` boolean, default `true`), controlling whether `top.remya.screen_capture.gui.service` stays warm in the background.],
   [`material-theme`], [Shared Material theme synced through #link("/docs/core")[Remy'a Core].],
 )
@@ -20,6 +21,8 @@ Since `v0.2.0`, recording and color picker preferences live in Remy'a Core under
 - *Freeze on launch*: the desktop is frozen while the overlay initializes, so transient UI is captured, with sharp multi-output previews.
 - *Scrolling capture*: auto-scrolling through `zwlr_virtual_pointer_v1`, with PNG stitching done in Rust.
 - *QR scanning*: QR code decoding in Rust using `rqrr`.
+- *Text recognition*: offline PP-OCRv6 in the Rust `ocr` crate. Fast covers 49 languages and omits Japanese. Balanced and Accurate cover 50 languages. Model files live in `$XDG_DATA_HOME/remya-screen-capture/ocr`.
+- *Color samples*: frozen frames for the color picker are decoded to RGBA8 in Rust.
 - *Recording*: GPU Screen Recorder backend.
 - *Video editor*: `libmpv` for frame-accurate preview and `ffmpeg` for trimming and export.
 - *Clipboard*: Wayland clipboard via `wl-clipboard`.

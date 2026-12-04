@@ -2,6 +2,16 @@
 
 #title[Changelog]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- *Timers*: countdowns, alarms and a stopwatch, with a Time pill and panel and a timer that can be pinned to the desktop.
+- *Shelf*: files, text and new downloads. Drag items to the bar, paste in the panel, or use `remya_bar shelf`.
+- *Commands*: `remya_bar timer`, `stopwatch` and `shelf` talk to the bar that is already running. They do not start it.
+- *Time and date*: the clock uses the shared Remy'a time and date formats.
+- *AI quota*: there is no longer a three-provider pin limit. With none pinned, the bar shows every tracked provider. The compact pill shows the tightest window's reset time when quota is low.
+- *Resources*: GPU utilization history stays filled in while the Resources card is closed. Visible widgets update on their own, and system metrics are sampled only when something on screen needs them.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Release notes]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - *Weather*: added a weather bar item and forecast panel with hourly and 7-day forecasts, saved locations, unit settings and weather-matched colors.

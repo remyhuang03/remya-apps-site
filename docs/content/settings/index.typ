@@ -5,12 +5,14 @@
 Remy'a Settings is a Material Design 3 Expressive settings app for your Hyprland desktop on Arch Linux. It brings displays, sound, power, devices, network, appearance and more into one window, and gives you a single place to open the settings of every installed Remy'a app.
 
 #warning[
-  Settings is an *early development preview* (`Dev`). Many controls are still shown as disabled previews of what's planned, and the working ones are experimental.
+  Settings is an *early development preview* (`Dev`). The pages in this release are implemented. A control stays disabled when this hardware, service or permission cannot use it.
 ]
 
 = What you can do
 
-- Change system settings across 13 categories — displays and Night Light, sound devices and per-app volume, battery and power saving, Bluetooth and input devices, Wi-Fi and VPN, wallpapers, themes and fonts, default apps, time and language, and system updates.
+- Change system settings across 13 categories: displays and Night Light, sound devices and per-app volume, battery and power saving, Bluetooth and input devices, Wi-Fi and VPN, wallpapers, themes and fonts, default apps, time and language, and system updates.
+- On Accounts, set a kiosk session that runs one application. On Privacy & security, manage passkeys on a USB security key and choose which folders are indexed.
+- On Colors and themes, choose display, monospace and emoji fonts used by Remy'a apps. On Language and Region, choose their time format, short date and first day of the week.
 - Search every setting from one search box.
 - Pick a shared Material theme and profile picture that other Remy'a apps use too.
 - Open the dedicated settings window of each installed Remy'a app from one list.

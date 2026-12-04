@@ -2,6 +2,22 @@
 
 #title[Changelog]
 
+= v0.2.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Applications, files, bookmarks and browser history share one ranking, so *All* shows the most relevant result first.
+- Right-click a result to open its actions.
+- Each result kind has its own glyph shape.
+- Symbols share the generated emoji catalog and its search.
+- Copying a character, or a calculator answer, closes Launcher when the clipboard service stores the copy.
+- Requires Remy'a Core `v0.4.0`.
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Release notes on GitHub]
+
+= v0.1.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- In resident mode, the first #kbd("Esc"), #kbd("Enter") or other key after reopening Launcher is no longer dropped.
+- Still built against Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Release notes on GitHub]
+
 = v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - First Beta release, built against Remy'a Core `v0.3.0`.

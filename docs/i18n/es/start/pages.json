@@ -1,11 +1,40 @@
-{ "groups": [
-  { "title": "Guía", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Resumen", "description": "Qué son las aplicaciones Remy'a, cuáles existen y qué necesitas para ejecutarlas." },
-    { "slug": "install", "file": "install.typ", "title": "Instalar", "description": "Instala cualquier aplicación Remy'a desde el AUR o desde un archivo de lanzamiento." },
-    { "slug": "release-notes", "file": "release-notes.typ", "title": "Notas de lanzamiento", "description": "Qué cambió en cada lanzamiento en toda la suite." },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "Hoja de ruta", "description": "En qué punto se encuentra cada aplicación y qué viene después." }
-  ] },
-  { "title": "Para desarrolladores", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "Ubicaciones de datos", "description": "Dónde almacena Remy'a la configuración, el estado y la caché, y qué servicios se ejecutan en segundo plano." }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "Guía",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "Resumen",
+          "description": "Qué son las aplicaciones Remy'a, cuáles existen y qué necesitas para ejecutarlas."
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "Instalar",
+          "description": "Instala cualquier aplicación Remy'a desde el AUR o desde un archivo de lanzamiento."
+        },
+        {
+          "slug": "release-notes",
+          "file": "release-notes.typ",
+          "title": "Notas de lanzamiento",
+          "description": "Qué cambió en cada lanzamiento en toda la suite."
+        }
+      ]
+    },
+    {
+      "title": "Para desarrolladores",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "data-locations",
+          "file": "data-locations.typ",
+          "title": "Ubicaciones de datos",
+          "description": "Dónde almacena Remy'a la configuración, el estado y la caché, y qué servicios se ejecutan en segundo plano."
+        }
+      ]
+    }
+  ]
+}

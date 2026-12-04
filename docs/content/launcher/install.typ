@@ -4,7 +4,7 @@
 
 #app-meta("launcher")
 
-Launcher requires #link("/docs/core")[Remy'a Core] `v0.3.0`. Install or update Core first, then Launcher.
+Launcher requires #link("/docs/core")[Remy'a Core] `v0.4.0`. Install or update Core first, then Launcher.
 
 = Install
 
@@ -18,7 +18,7 @@ Launcher requires #link("/docs/core")[Remy'a Core] `v0.3.0`. Install or update C
     #raw("sudo pacman -S gtk-layer-shell inter-font ripgrep wl-clipboard", block: true, lang: "fish")
   ]),
   tab("Other Linux (Release archive)", [
-    Install Core `v0.3.0` first, then download `remya_launcher-0.1.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[GitHub Releases], and run:
+    Install Core `v0.4.0` first, then download `remya_launcher-0.2.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[GitHub Releases], and run:
     #archive-install("launcher")
     Make sure `gtk-layer-shell` and `inter-font` are installed on your system, plus `ripgrep` and `wl-clipboard` if you want file-content search and *Copy file*.
   ]),

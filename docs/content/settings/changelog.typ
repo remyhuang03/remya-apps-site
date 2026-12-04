@@ -2,6 +2,14 @@
 
 #title[Changelog]
 
+= v0.1.0-dev.20261204.0 #release-date("2026-12-05") #badge("dev", "Dev")
+
+- Passkeys on a USB security key, a single-application kiosk page, and shared font, time and date preferences.
+- Keyboard navigation for search results and for pages in the current category.
+- Sound devices show profiles and ports. AppImage updates can follow a version pattern, include pre-releases, and use GitHub CLI sign-in when anonymous requests are limited.
+- Display settings are grouped into arrangement, brightness and color, scale and layout, and advanced color. Lock-screen timing was removed from Power.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Release on GitHub]
+
 = v0.1.0-dev.20261126.0 #release-date("2026-11-26") #badge("dev", "Dev")
 
 - Unified Material Design 3 Expressive segmented buttons and option lists across settings pages using `remya_ui`.

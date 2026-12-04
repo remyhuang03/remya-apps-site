@@ -1,14 +1,58 @@
-{ "groups": [
-  { "title": "Руководство", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Обзор", "description": "Фоновый сервис, необходимый каждому приложению Remy'a: установите один раз — открывать в нём ничего не нужно." },
-    { "slug": "install", "file": "install.typ", "title": "Установка и обновление", "description": "Установите Core из AUR или архива релиза перед любым другим приложением Remy'a." },
-    { "slug": "changelog", "file": "changelog.typ", "title": "Список изменений", "description": "Что изменилось в каждом релизе Core." }
-  ] },
-  { "title": "Для разработчиков", "audience": "developer", "pages": [
-    { "slug": "architecture", "file": "architecture.typ", "title": "Архитектура", "description": "Демон, инструмент командной строки, системный обновитель и клиентские пакеты, составляющие Core." },
-    { "slug": "settings-model", "file": "settings-model.typ", "title": "Модель настроек", "description": "Как Core разделяет настройки на уровни, когда берёт под управление системную функцию и как приложения хранят параметры." },
-    { "slug": "cli", "file": "cli.typ", "title": "Справочник CLI", "description": "Каждая команда remya и что она делает." },
-    { "slug": "dbus-and-files", "file": "dbus-and-files.typ", "title": "D-Bus и файлы", "description": "Куда Core устанавливает файлы, какие сервисы регистрирует и какие файлы Hyprland записывает." },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "Что дальше", "description": "Работа над Core, которая находится в процессе, но ещё не выпущена." }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "Руководство",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "Обзор",
+          "description": "Фоновый сервис, необходимый каждому приложению Remy'a: установите один раз — открывать в нём ничего не нужно."
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "Установка и обновление",
+          "description": "Установите Core из AUR или архива релиза перед любым другим приложением Remy'a."
+        },
+        {
+          "slug": "changelog",
+          "file": "changelog.typ",
+          "title": "Список изменений",
+          "description": "Что изменилось в каждом релизе Core."
+        }
+      ]
+    },
+    {
+      "title": "Для разработчиков",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "architecture",
+          "file": "architecture.typ",
+          "title": "Архитектура",
+          "description": "Демон, инструмент командной строки, системный обновитель и клиентские пакеты, составляющие Core."
+        },
+        {
+          "slug": "settings-model",
+          "file": "settings-model.typ",
+          "title": "Модель настроек",
+          "description": "Как Core разделяет настройки на уровни, когда берёт под управление системную функцию и как приложения хранят параметры."
+        },
+        {
+          "slug": "cli",
+          "file": "cli.typ",
+          "title": "Справочник CLI",
+          "description": "Каждая команда remya и что она делает."
+        },
+        {
+          "slug": "dbus-and-files",
+          "file": "dbus-and-files.typ",
+          "title": "D-Bus и файлы",
+          "description": "Куда Core устанавливает файлы, какие сервисы регистрирует и какие файлы Hyprland записывает."
+        }
+      ]
+    }
+  ]
+}

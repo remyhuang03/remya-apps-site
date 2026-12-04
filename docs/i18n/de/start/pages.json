@@ -1,11 +1,40 @@
-{ "groups": [
-  { "title": "Leitfaden", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "Was Remy'a Apps ist, welche Apps es gibt und was du zum Ausführen brauchst." },
-    { "slug": "install", "file": "install.typ", "title": "Installation", "description": "Installiere jede Remy'a-App aus dem AUR oder über ein Release-Archiv." },
-    { "slug": "release-notes", "file": "release-notes.typ", "title": "Versionshinweise", "description": "Was sich in jedem Release der gesamten Suite geändert hat." },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "Roadmap", "description": "Wo jede App aktuell steht und was als Nächstes kommt." }
-  ] },
-  { "title": "Für Entwickler", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "Speicherorte", "description": "Wo Remy'a Einstellungen, Zustände und Zwischenspeicher ablegt und welche Dienste im Hintergrund laufen." }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "Leitfaden",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "Übersicht",
+          "description": "Was Remy'a Apps ist, welche Apps es gibt und was du zum Ausführen brauchst."
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "Installation",
+          "description": "Installiere jede Remy'a-App aus dem AUR oder über ein Release-Archiv."
+        },
+        {
+          "slug": "release-notes",
+          "file": "release-notes.typ",
+          "title": "Versionshinweise",
+          "description": "Was sich in jedem Release der gesamten Suite geändert hat."
+        }
+      ]
+    },
+    {
+      "title": "Für Entwickler",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "data-locations",
+          "file": "data-locations.typ",
+          "title": "Speicherorte",
+          "description": "Wo Remy'a Einstellungen, Zustände und Zwischenspeicher ablegt und welche Dienste im Hintergrund laufen."
+        }
+      ]
+    }
+  ]
+}

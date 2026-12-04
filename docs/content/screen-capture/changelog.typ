@@ -2,6 +2,31 @@
 
 #title[Changelog]
 
+= v0.5.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Text and QR capture modes copy recognized text or decoded QR codes from a region or a window. Text recognition is offline (PP-OCRv6), with Fast, Balanced and Accurate models.
+- `remya_screen_capture screen` captures the screen under the pointer and shows the result bar, without the selection overlay.
+- The annotation editor samples colors from the screenshot and previews each font in its own typeface.
+- *Breaking:* capture actions are subcommands. `remya_screen_capture --record` is now `remya_screen_capture record`, and `remya_screen_capture --color-picker` is now `remya_screen_capture color`. Update scripts and Hyprland keybindings. `--settings [page]` and `--background` are unchanged. New commands: `window`, `text`, `qr` and `screen` (`region` is still the default).
+- Dismissing a capture releases its overlay surfaces.
+- Requires Remy'a Core `v0.4.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Release notes on GitHub]
+
+= v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
+
+- A display layout change cancels an in-progress screenshot and releases the capture lock.
+- Closing a selection releases the lock before clipboard work, so the next screenshot is not blocked.
+- Native window changes wait until GTK has finished drawing.
+- After the capture backend fails to start, the screenshot shortcut can retry.
+- Requires Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Release notes on GitHub]
+
+= v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- In resident mode, the screenshot shortcut could show the previous screenshot's selection and action buttons.
+- Requires Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Release notes on GitHub]
+
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Optional fast startup (`resident-startup`, enabled by default) via `top.remya.screen_capture.gui.service` (`--background`) so capture overlays open immediately.

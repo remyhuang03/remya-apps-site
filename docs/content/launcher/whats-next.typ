@@ -9,4 +9,4 @@ Deferred for now in Calculator:
 - Optional FP8 inspection.
 - General calendar arithmetic.
 
-Longer term, the focus is on stabilizing performance, memory use and edge cases across scopes. See the #link("/docs/start/roadmap")[Remy'a roadmap].
+Longer term, the focus is on stabilizing performance, memory use and edge cases across scopes.

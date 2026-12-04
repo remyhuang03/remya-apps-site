@@ -38,6 +38,10 @@ Implemented pages drive these system components:
   [Volume encryption status], [UDisks2 (read-only)],
   [Printers], [CUPS],
   [Default apps, autostart], [MIME associations, XDG autostart entries],
+  [Passkeys], [libfido2 (USB FIDO2). The key needs credential management, a PIN, and desktop access to its hidraw device.],
+  [Kiosk preview], [`cage`, in a temporary user session.],
+  [File indexing], [LocalSearch (Tracker 3 miner settings).],
+  [Shared fonts and formats], [`remya/shared/typography.toml` and `formats.toml`.],
 )
 
 = Window

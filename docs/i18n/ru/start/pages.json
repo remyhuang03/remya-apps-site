@@ -1,11 +1,40 @@
-{ "groups": [
-  { "title": "Руководство", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Обзор", "description": "Что такое Remy'a Apps, какие приложения входят в набор и что нужно для их запуска." },
-    { "slug": "install", "file": "install.typ", "title": "Установка", "description": "Установка любого приложения Remy'a из AUR или архива релиза." },
-    { "slug": "release-notes", "file": "release-notes.typ", "title": "Примечания к релизам", "description": "Что изменилось в каждом релизе всего набора приложений." },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "План развития", "description": "Текущее состояние каждого приложения и ближайшие планы." }
-  ] },
-  { "title": "Для разработчиков", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "Расположение данных", "description": "Где Remy'a хранит настройки, состояние и кэш, а также какие фоновые сервисы запускаются." }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "Руководство",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "Обзор",
+          "description": "Что такое Remy'a Apps, какие приложения входят в набор и что нужно для их запуска."
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "Установка",
+          "description": "Установка любого приложения Remy'a из AUR или архива релиза."
+        },
+        {
+          "slug": "release-notes",
+          "file": "release-notes.typ",
+          "title": "Примечания к релизам",
+          "description": "Что изменилось в каждом релизе всего набора приложений."
+        }
+      ]
+    },
+    {
+      "title": "Для разработчиков",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "data-locations",
+          "file": "data-locations.typ",
+          "title": "Расположение данных",
+          "description": "Где Remy'a хранит настройки, состояние и кэш, а также какие фоновые сервисы запускаются."
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,40 @@
-{ "groups": [
-  { "title": "ガイド", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概要", "description": "Remy'a Apps とは何か、どのアプリがあるか、実行に必要な環境について。" },
-    { "slug": "install", "file": "install.typ", "title": "インストール", "description": "AUR またはリリースアーカイブから任意の Remy'a アプリをインストールする方法。" },
-    { "slug": "release-notes", "file": "release-notes.typ", "title": "リリースノート", "description": "スイート全体の各リリースにおける変更点。" },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "ロードマップ", "description": "各アプリの現在の状況と今後の予定。" }
-  ] },
-  { "title": "開発者向け", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "データの保存場所", "description": "Remy'a が設定・状態・キャッシュを保存する場所と、バックグラウンドで動作するサービス。" }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "ガイド",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "概要",
+          "description": "Remy'a Apps とは何か、どのアプリがあるか、実行に必要な環境について。"
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "インストール",
+          "description": "AUR またはリリースアーカイブから任意の Remy'a アプリをインストールする方法。"
+        },
+        {
+          "slug": "release-notes",
+          "file": "release-notes.typ",
+          "title": "リリースノート",
+          "description": "スイート全体の各リリースにおける変更点。"
+        }
+      ]
+    },
+    {
+      "title": "開発者向け",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "data-locations",
+          "file": "data-locations.typ",
+          "title": "データの保存場所",
+          "description": "Remy'a が設定・状態・キャッシュを保存する場所と、バックグラウンドで動作するサービス。"
+        }
+      ]
+    }
+  ]
+}

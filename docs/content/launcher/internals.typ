@@ -44,13 +44,9 @@ Pages registered for `remya_launcher --settings <page>` (also shown under *Setti
 - *Files*: content search uses `ripgrep`; the *Copy file* action uses `wl-copy` from `wl-clipboard`.
 - *Web*: local index of Firefox and Chromium history and bookmarks (with persistent favicons), built only for opted-in profiles.
 - *Calculator*: `fend-core` with chemistry molar mass and concentration conversions; exchange rates from the ECB (opt-in).
-- *Characters*: offline Emoji 18.0 data in 7 languages plus a Symbols catalog.
+- *Characters*: offline Emoji 18.0 data in 7 languages. The symbols catalog is generated in the same schema and uses the same search.
 
 = Search ranking
-
-#note[
-  Applies to the release after `v0.1.1`.
-]
 
 Apps, Files and Web run as separate processes but share one scoring function (the `remya_launcher_core` crate), so their scores are directly comparable and the GUI only merges and sorts. For background and user-facing behavior, see #link("/docs/launcher/search#how-results-are-ranked")[How results are ranked].
 
@@ -97,7 +93,7 @@ Each source keeps its own choices under the same user: Apps and Files up to 365 
 
 = Dependencies
 
-- *Required*: Remy'a Core `v0.3.0`, `gtk-layer-shell`, `inter-font`.
+- *Required*: Remy'a Core `v0.4.0`, `gtk-layer-shell`, `inter-font`.
 - *Optional*: `ripgrep`, `wl-clipboard`.
 
 = Tech stack

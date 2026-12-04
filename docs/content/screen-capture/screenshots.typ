@@ -7,22 +7,20 @@
 Press your screenshot shortcut. The screen freezes right away, so open menus and hover effects stay exactly as they were. Then choose what to capture:
 
 - *Region*: left-drag to select any area (stays confined to the starting display), or click to capture the full screen. Pointer hints appear beside the color loupe.
-- *Window*: pick a single window (press #kbd("Tab") to switch between Region and Window modes).
+- *Window*: pick a single window. Click copies it, and #kbd("Enter") opens it in the editor.
+- *Text*: drag copies recognized text. Click reads the window under the pointer, or the whole screen if there is no window. Hold #kbd("Shift") to adjust the selection, then choose *Extract text*.
+- *QR code*: drag scans immediately. Click scans the window. Decoded text is copied, and a single `http` or `https` link offers *Open*. Hold #kbd("Shift"), then *Scan QR*, to adjust first.
 - *Scrolling*: select a region, then choose *Scrolling*; Screen Capture scrolls down for you and joins the parts into one tall image.
 
-After left-dragging a region, choose *Copy* (#kbd("Ctrl") + #kbd("C")), *Edit* (#kbd("Enter")), or *Scrolling*.
+Press #kbd("Tab") to cycle Region, Window, Text and QR code. After left-dragging a region, choose *Copy* (#kbd("Ctrl") + #kbd("C")), *Edit* (#kbd("Enter")), or *Scrolling*.
+
+`remya_screen_capture screen` captures the display under the pointer and opens the result bar (copy, save or edit) without the overlay.
 
 To fine-tune a selection, hold #kbd("Shift") while dragging to keep the aspect ratio, move its edges by 1 pixel with the arrow keys, or by 10 pixels with #kbd("Shift") + arrow keys.
 
-= Selection tools & QR scan
-
-Right-drag a region (or right-click a window) to open selection tools instead of copying or editing:
-
-- *Scan QR* (#kbd("Enter")): decodes QR codes in the selected area, copies the decoded text to the clipboard, and offers an *Open* button when the result is a single `http` or `https` link.
-
 = Annotate and crop
 
-After capturing, the image opens in the built-in editor. Draw annotations, crop, then copy the result to the clipboard or save it to your Pictures folder.
+After capturing, the image opens in the built-in editor. Draw annotations, crop, then copy the result to the clipboard or save it to your Pictures folder. The color control can sample a pixel from the screenshot, with a loupe and HEX, RGB, HSL or OKLCH. Text annotations pick a font from a list that draws each family in its own typeface.
 
 #table(
   columns: 2,

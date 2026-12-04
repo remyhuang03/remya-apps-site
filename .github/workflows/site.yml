@@ -48,12 +48,15 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings/install | grep -F 'remya-settings-git' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-locker | grep -F 'Screen Locker' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/release-notes | grep -F 'Release notes' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/roadmap | grep -F 'Roadmap' >/dev/null
+          curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/docs/start/roadmap | grep -qx 301
           curl --fail --silent --show-error http://127.0.0.1:3000/zh-CN | grep -F 'lang="zh-CN"' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/zh-CN/docs/bar/install | grep -F 'remya-bar-bin' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/ja/docs/core/cli | grep -F 'remya get' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/install | sed -E 's/<[^>]+>//g' | grep -F ' | grep -Fxf - SHA256SUMS &amp;&amp;' >/dev/null
-          for pair in changelog:/docs/start/release-notes roadmap:/docs/start/roadmap \
+          for pair in changelog:/docs/start/release-notes roadmap:/docs/start/release-notes \
+            docs/roadmap:/docs/start/release-notes docs/start/roadmap:/docs/start/release-notes \
+            docs/core/roadmap:/docs/core/changelog docs/bar/roadmap:/docs/bar/changelog \
+            zh-CN/docs/start/roadmap:/zh-CN/docs/start/release-notes \
             docs/changelog:/docs/start/release-notes docs/getting-started:/docs/start \
             docs/components:/docs/start docs/start/docs-components:/docs/start \
             docs/bar/shortcuts:/docs/bar/install docs/screen-capture/shortcuts:/docs/screen-capture/install \

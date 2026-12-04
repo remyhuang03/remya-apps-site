@@ -1,11 +1,40 @@
-{ "groups": [
-  { "title": "指南", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概览", "description": "了解 Remy'a Apps 的定位、包含的应用以及运行所需的环境。" },
-    { "slug": "install", "file": "install.typ", "title": "安装", "description": "通过 AUR 或发布归档包安装任意 Remy'a 应用。" },
-    { "slug": "release-notes", "file": "release-notes.typ", "title": "发布说明", "description": "整个套件各版本的更新内容汇总。" },
-    { "slug": "roadmap", "file": "roadmap.typ", "title": "路线图", "description": "各应用当前进展及接下来的开发计划。" }
-  ] },
-  { "title": "开发者文档", "audience": "developer", "pages": [
-    { "slug": "data-locations", "file": "data-locations.typ", "title": "数据位置", "description": "Remy'a 存储设置、状态与缓存的位置，以及后台运行的服务。" }
-  ] }
-] }
+{
+  "groups": [
+    {
+      "title": "指南",
+      "audience": "user",
+      "pages": [
+        {
+          "slug": "index",
+          "file": "index.typ",
+          "title": "概览",
+          "description": "了解 Remy'a Apps 的定位、包含的应用以及运行所需的环境。"
+        },
+        {
+          "slug": "install",
+          "file": "install.typ",
+          "title": "安装",
+          "description": "通过 AUR 或发布归档包安装任意 Remy'a 应用。"
+        },
+        {
+          "slug": "release-notes",
+          "file": "release-notes.typ",
+          "title": "发布说明",
+          "description": "整个套件各版本的更新内容汇总。"
+        }
+      ]
+    },
+    {
+      "title": "开发者文档",
+      "audience": "developer",
+      "pages": [
+        {
+          "slug": "data-locations",
+          "file": "data-locations.typ",
+          "title": "数据位置",
+          "description": "Remy'a 存储设置、状态与缓存的位置，以及后台运行的服务。"
+        }
+      ]
+    }
+  ]
+}

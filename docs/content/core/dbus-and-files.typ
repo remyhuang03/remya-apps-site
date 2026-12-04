@@ -36,5 +36,5 @@ For built-in panels verified to remain visible at raw brightness `1`, set `REMYA
 - *Source installs* (`sudo python tool/install_system_updater.py`): `/usr/local/libexec/remya-core-update`, with a per-user polkit rule.
 
 #note[
-  Core performs no automatic migration from the pre-split all-in-one Settings package. See #link("https://github.com/remyhuang03/remya-core/blob/v0.3.0/docs/xdg-layout.md#moving-existing-configuration")[Moving existing configuration] for the exact file paths.
+  Core performs no automatic migration from the pre-split all-in-one Settings package. See #link("https://github.com/remyhuang03/remya-core/blob/v0.4.0/docs/xdg-layout.md#moving-existing-configuration")[Moving existing configuration] for the exact file paths.
 ]

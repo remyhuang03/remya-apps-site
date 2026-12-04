@@ -4,7 +4,55 @@
 
 Release history across the whole suite, newest first. Each app also has its own changelog: #link("/docs/core/changelog")[Core], #link("/docs/bar/changelog")[Bar], #link("/docs/screen-capture/changelog")[Screen Capture], #link("/docs/launcher/changelog")[Launcher], #link("/docs/settings/changelog")[Settings].
 
+= 2026-12-05
+
+== Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
+
+- Text and QR capture modes, a direct screenshot of the screen under the pointer, and color sampling inside the annotation editor.
+- *Breaking:* `--record` and `--color-picker` are now the subcommands `record` and `color`. Update scripts and Hyprland keybindings. `--settings` and `--background` stay the same.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Release notes], #link("/docs/screen-capture")[Screen Capture docs]
+
+== Remy'a Launcher v0.2.0 #badge("beta", "Beta")
+
+- Apps, files, bookmarks and browser history share one ranking. Right-click a result for its actions. Symbols use the same search as emoji.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Release notes], #link("/docs/launcher")[Launcher docs]
+
+== Remy'a Bar v0.4.0 #badge("beta", "Beta")
+
+- Timers, alarms and a stopwatch, plus a shelf for files, text and new downloads.
+- Commands for the running bar (`timer`, `stopwatch`, `shelf`), shared time and date formats, and no cap on pinned AI providers.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Release notes], #link("/docs/bar")[Bar docs]
+
+== Remy'a Settings v0.1.0-dev.20261204.0 #badge("dev", "Dev")
+
+- Passkey and kiosk pages, shared font and time preferences, and keyboard navigation in search and between pages.
+- Sound device profiles and ports, AppImage version rules, and clearer display sections.
+- Requires Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Release notes], #link("/docs/settings")[Settings docs]
+
+== Remy'a Core v0.4.0 #badge("beta", "Beta")
+
+- Shared fonts and time formats, ranked settings search, USB security-key passkeys, and single-application kiosk sessions.
+- The background service uses less memory after a reload.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Release notes], #link("/docs/core")[Core docs]
+
+= 2026-11-28
+
+== Remy'a Screen Capture v0.4.2 #badge("beta", "Beta")
+
+- A display layout change, or closing a selection, releases the capture lock so the next screenshot can start.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Release notes], #link("/docs/screen-capture")[Screen Capture docs]
+
 = 2026-11-27
+
+== Remy'a Launcher v0.1.1 #badge("beta", "Beta")
+
+- In resident mode, the first key after reopening Launcher is no longer dropped.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Release notes], #link("/docs/launcher")[Launcher docs]
+
+== Remy'a Screen Capture v0.4.1 #badge("beta", "Beta")
+
+- In resident mode, the screenshot shortcut could show the previous selection and its action buttons.
+- Requires Core `v0.3.0`. #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Release notes], #link("/docs/screen-capture")[Screen Capture docs]
 
 == Remy'a Screen Capture v0.4.0 #badge("beta", "Beta")
 
