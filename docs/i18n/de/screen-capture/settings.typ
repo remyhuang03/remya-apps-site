@@ -16,6 +16,14 @@ Ob Systemton, Mikrofon und Mauszeiger standardmäßig mit aufgenommen werden.
 - *Formate*: das Standardformat, durch welche Formate gewechselt werden kann und Ausgabe in Großbuchstaben.
 - *Verlauf*: wie viele aufgenommene Farben behalten werden (0–128).
 
+= Texterkennung
+
+- *Nach der Erkennung*: Ergebnis kopieren und anzeigen, nur kopieren oder das Panel ohne Kopieren öffnen.
+- *Textlayout*: Auto, Zeilen, Absatz oder Code. Auto verwendet Code für Monospace-Text und sonst Zeilen.
+- *Codesymbole wiederherstellen*: im Code-Layout Ligaturen und vollbreite Satzzeichen zurück in ASCII wandeln.
+- *Modell*: Fast, Balanced (Standard) oder Accurate. Modelle werden bei Bedarf heruntergeladen.
+- *Downloadquelle*: Hugging Face oder ModelScope. Ist eine Quelle nicht erreichbar, wird die andere verwendet.
+
 = Startverhalten
 
 Wähle zwischen *Schnellstart* (Standard) und *Bei Bedarf*. Schnellstart hält Screen Capture im Hintergrund bereit, sodass Aufnahme-Overlays sofort erscheinen.

@@ -11,7 +11,12 @@ Die ausführbare Datei heißt `remya_bar` und wird nach `~/.local/bin` installie
   table.header([Befehl], [Verhalten]),
   [`remya_bar`], [Startet Remy'a Bar auf allen angeschlossenen Monitoren oder aktiviert die bereits laufende Instanz.],
   [`remya_bar --settings [page]`], [Öffnet das eigenständige Einstellungsfenster und springt optional direkt zu einer der unten aufgeführten Seiten-IDs.],
+  [`remya_bar timer`], [Listet Countdowns oder fügt einen mit einer Dauer (Timer) oder einer Uhrzeit (Wecker) hinzu. `pause`, `resume`, `cancel`, `snooze`, `pin` und `wait` steuern die laufende Leiste.],
+  [`remya_bar stopwatch`], [Startet, schaltet um, speichert eine Runde oder setzt die Stoppuhr zurück. Ohne Verb wird ausgegeben, ob sie läuft.],
+  [`remya_bar shelf`], [Listet abgelegte Dateien und Text. `add`, `copy`, `open`, `rm`, `clear`, `paste` und `show` verwalten die Ablage.],
 )
+
+Timer-, Stoppuhr- und Ablage-Befehle sprechen mit der bereits laufenden Leiste. Sie starten sie nicht. Läuft Bar nicht, beenden sie sich mit "Remy'a Bar is not running".
 
 = Seiten-IDs der Einstellungen
 
@@ -27,6 +32,7 @@ Die ausführbare Datei heißt `remya_bar` und wird nach `~/.local/bin` installie
   [`tasks`], [Aufgaben],
   [`material-theme`], [Gemeinsames Material-Design (über Core synchronisiert)],
   [`account`], [Google-Konto und gemeinsames Profilbild],
+  [`formats`], [Zeit- und Datumsformate, geteilt mit anderen Remy'a-Apps],
 )
 
 = D-Bus-Tastenkürzelsignale

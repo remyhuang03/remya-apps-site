@@ -2,6 +2,16 @@
 
 #title[Änderungsprotokoll]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Gemeinsame Zeit- und Datumsformate sowie Schriftlisten für Remy'a-Apps: 12- oder 24-Stunden-Zeit, kurzes Datum, erster Wochentag sowie Anzeige-, Monospace- und Emoji-Schriftarten.
+- Die Einstellungssuche reiht exakte Namen und IDs zuerst, dann Präfixe, dann breitere Treffer.
+- Tastaturwiederholung, Num Lock, layoutbewusste Kürzel sowie Profile und Ports von Audiogeräten.
+- USB-Sicherheitsschlüssel: discoverable Passkeys auflisten und löschen. Kiosk-Sitzungen für eine einzelne Anwendung, mit verschachtelter Vorschau und optionaler Anmeldesitzung.
+- Export und Wiederherstellung des gemeinsamen Material-Designs sowie gemeinsame Datei- und Textvorschauen für Remy'a-Apps.
+- Der Hintergrunddienst verbraucht nach einem Neuladen weniger Speicher.
+- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Versionshinweise]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Gemeinsamer Google-Konto-Dienst: PKCE-S256- + OpenID-Connect-Desktop-OAuth-Flow mit Token-Speicherung im Secret-Service-Schlüsselbund (`libsecret`), optionaler Profilbild-Synchronisierung, schreibgeschützten Google-Kalender-Snapshots sowie Google Tasks mit Lese-/Schreibzugriff.

@@ -11,6 +11,7 @@ Seit `v0.2.0` liegen Aufnahme- und Farbwähler-Einstellungen in Remy'a Core unte
   table.header([Seiten-ID], [Schlüssel]),
   [`recording`], [Standard-Schalter für Systemton, Mikrofon und Mauszeigeraufnahme.],
   [`color-picker`], [Auswahlaktion (`copyAndOpen`, `copyOnly`, `openOnly`), Standardformat, Liste aktivierter Formate, Großschreibung, Verlaufsgröße (0–128).],
+  [`text-recognition`], [Aktion (`copyAndShow`, `copyOnly`, `openOnly`), Layout (`auto`, `lines`, `paragraph`, `code`), Symbolwiederherstellung, Modell (`tiny`, `small`, `medium`) und Downloadquelle.],
   [`startup`], [Startmodus (`resident-startup`-Boolean, Standard `true`), steuert, ob `top.remya.screen_capture.gui.service` im Hintergrund vorgewärmt bleibt.],
   [`material-theme`], [Gemeinsames Material-Design, synchronisiert über #link("/docs/core")[Remy'a Core].],
 )
@@ -20,6 +21,8 @@ Seit `v0.2.0` liegen Aufnahme- und Farbwähler-Einstellungen in Remy'a Core unte
 - *Einfrieren beim Start*: der Desktop wird eingefroren, während das Overlay initialisiert, sodass flüchtige UI mit scharfen Multi-Output-Vorschauen erfasst wird.
 - *Scroll-Aufnahme*: automatisches Scrollen über `zwlr_virtual_pointer_v1`, mit PNG-Zusammenfügung in Rust.
 - *QR-Scan*: QR-Code-Dekodierung in Rust mittels `rqrr`.
+- *Texterkennung*: Offline-PP-OCRv6 in der Rust-Crate `ocr`. Fast deckt 49 Sprachen ab und lässt Japanisch aus. Balanced und Accurate decken 50 Sprachen ab. Modelldateien liegen in `$XDG_DATA_HOME/remya-screen-capture/ocr`.
+- *Farbproben*: eingefrorene Frames für den Farbwähler werden in Rust nach RGBA8 dekodiert.
 - *Aufnahme*: GPU-Screen-Recorder-Backend.
 - *Videoeditor*: `libmpv` für bildgenaue Vorschau und `ffmpeg` für Zuschnitt und Export.
 - *Zwischenablage*: Wayland-Zwischenablage über `wl-clipboard`.

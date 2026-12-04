@@ -4,7 +4,7 @@
 
 #app-meta("settings")
 
-Settings benötigt #link("/docs/core")[Remy'a Core `v0.3.0`]. Installiere oder aktualisiere Core zuerst.
+Settings benötigt #link("/docs/core")[Remy'a Core `v0.4.0`]. Installiere oder aktualisiere Core zuerst.
 
 = Installation
 
@@ -13,7 +13,7 @@ Settings benötigt #link("/docs/core")[Remy'a Core `v0.3.0`]. Installiere oder a
     #raw("paru -S remya-core-bin remya-settings-git", block: true, lang: "fish")
   ]),
   tab("Anderes Linux (Release-Archiv)", [
-    Installiere zuerst Core `v0.3.0`. Lade dann `remya_settings-0.1.0-dev.20261126.0-linux-x86_64.tar.zst` und `SHA256SUMS` von #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261126.0")[GitHub Releases] herunter und führe Folgendes aus:
+    Installiere zuerst Core `v0.4.0`. Lade dann `remya_settings-0.1.0-dev.20261204.0-linux-x86_64.tar.zst` und `SHA256SUMS` von #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[GitHub Releases] herunter und führe Folgendes aus:
     #archive-install("settings")
   ]),
 )

@@ -2,6 +2,14 @@
 
 #title[Änderungsprotokoll]
 
+= v0.1.0-dev.20261204.0 #release-date("2026-12-05") #badge("dev", "Dev")
+
+- Passkeys auf einem USB-Sicherheitsschlüssel, eine Kiosk-Seite für eine einzelne Anwendung sowie gemeinsame Schrift-, Zeit- und Datumseinstellungen.
+- Tastaturnavigation für Suchergebnisse und für Seiten der aktuellen Kategorie.
+- Audiogeräte zeigen Profile und Ports. AppImage-Updates können einem Versionsmuster folgen, Vorabversionen einschließen und die GitHub-CLI-Anmeldung nutzen, wenn anonyme Anfragen begrenzt sind.
+- Display-Einstellungen sind in Anordnung, Helligkeit und Farbe, Skalierung und Layout sowie erweiterte Farbe gruppiert. Die Sperrbildschirm-Zeitvorgabe wurde aus Energie entfernt.
+- Erfordert Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[Release auf GitHub]
+
 = v0.1.0-dev.20261126.0 #release-date("2026-11-26") #badge("dev", "Dev")
 
 - Segmentierte Schaltflächen und Optionslisten in Material Design 3 Expressive auf allen Einstellungsseiten über `remya_ui` vereinheitlicht.

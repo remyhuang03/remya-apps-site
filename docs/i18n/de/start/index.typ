@@ -6,8 +6,8 @@ Remy'a Apps ist eine Suite von Desktop-Apps in Material Design 3 Expressive für
 
 = Die Apps
 
-- #link("/docs/bar")[*Bar*] — eine Statusleiste mit Arbeitsbereichen, Mediensteuerung, Systemmonitor, KI-Nutzungsanzeige, Benachrichtigungen, Lautstärke- und Helligkeitseinblendungen sowie Schnelleinstellungen.
-- #link("/docs/screen-capture")[*Screen Capture*] — Screenshots (einschließlich Scroll-Aufnahmen), ein Markierungseditor, Bildschirmaufnahmen mit Schnittfunktion und ein Farbwähler.
+- #link("/docs/bar")[*Bar*] — eine Statusleiste mit Arbeitsbereichen, Mediensteuerung, Systemmonitor, Timern, einer Ablage, KI-Nutzungsanzeige, Benachrichtigungen, Lautstärke- und Helligkeitseinblendungen sowie Schnelleinstellungen.
+- #link("/docs/screen-capture")[*Screen Capture*] — Screenshots (einschließlich Scroll-Aufnahmen und des aktuellen Bildschirms), Offline-Texterkennung, QR-Scan, ein Markierungseditor, Bildschirmaufnahmen mit Schnittfunktion und ein Farbwähler.
 - #link("/docs/launcher")[*Launcher*] — ein tastaturzentrierter Launcher für Apps, Dateien, Websuche, offene Fenster, Taschenrechner, Emojis und Zwischenablageverlauf.
 - #link("/docs/settings")[*Settings*] — eine Systemeinstellungs-App für deinen Desktop sowie ein Schnellzugriff auf die eigenen Einstellungen jeder installierten Remy'a-App.
 - #link("/docs/screen-locker")[*Screen Locker*] — ein Sperrbildschirm, der sich noch in einer frühen Design-Vorschau befindet und noch nicht verfügbar ist.
@@ -30,4 +30,3 @@ Jede App benötigt außerdem *Remy'a Core*. Du wählst es nicht wie die Apps obe
 
 - #link("/docs/start/install")[Installiere] die gewünschten Apps.
 - Lies in den #link("/docs/start/release-notes")[Versionshinweisen], was sich kürzlich geändert hat.
-- Sieh dir in der #link("/docs/start/roadmap")[Roadmap] an, was als Nächstes kommt.

@@ -7,22 +7,20 @@
 Drücke dein Screenshot-Tastenkürzel. Der Bildschirm friert sofort ein, sodass geöffnete Menüs und Hover-Effekte genau so bleiben, wie sie waren. Wähle dann aus, was aufgenommen werden soll:
 
 - *Bereich*: mit gedrückter linker Maustaste ziehen, um einen beliebigen Bereich auszuwählen (bleibt auf den Startbildschirm begrenzt), oder klicken, um den gesamten Bildschirm aufzunehmen. Zeigerhinweise erscheinen neben der Farblupe.
-- *Fenster*: ein einzelnes Fenster auswählen (drücke #kbd("Tab"), um zwischen Bereichs- und Fenstermodus zu wechseln).
+- *Fenster*: ein einzelnes Fenster auswählen. Ein Klick kopiert es, und #kbd("Enter") öffnet es im Editor.
+- *Text*: Ziehen kopiert erkannten Text. Ein Klick liest das Fenster unter dem Zeiger oder den gesamten Bildschirm, wenn kein Fenster da ist. Halte #kbd("Shift"), um die Auswahl anzupassen, und wähle dann *Text extrahieren*.
+- *QR-Code*: Ziehen scannt sofort. Ein Klick scannt das Fenster. Dekodierter Text wird kopiert, und ein einzelner `http`- oder `https`-Link bietet *Öffnen*. Halte #kbd("Shift") und wähle dann *QR scannen*, um zuerst anzupassen.
 - *Scrollen*: einen Bereich auswählen und dann *Scrollen* wählen; Screen Capture scrollt automatisch für dich nach unten und fügt die Einzelbilder zu einem langen Bild zusammen.
 
-Nach dem Ziehen eines Bereichs mit der linken Maustaste wähle *Kopieren* (#kbd("Ctrl") + #kbd("C")), *Bearbeiten* (#kbd("Enter")) oder *Scrollen*.
+Drücke #kbd("Tab"), um zwischen Bereich, Fenster, Text und QR-Code zu wechseln. Nach dem Ziehen eines Bereichs mit der linken Maustaste wähle *Kopieren* (#kbd("Ctrl") + #kbd("C")), *Bearbeiten* (#kbd("Enter")) oder *Scrollen*.
+
+`remya_screen_capture screen` nimmt den Bildschirm unter dem Zeiger auf und öffnet die Ergebnisleiste (kopieren, speichern oder bearbeiten) ohne das Overlay.
 
 Zur Feinabstimmung einer Auswahl halte beim Ziehen #kbd("Shift") gedrückt, um das Seitenverhältnis beizubehalten, verschiebe die Kanten um 1 Pixel mit den Pfeiltasten oder um 10 Pixel mit #kbd("Shift") + Pfeiltasten.
 
-= Auswahlwerkzeuge & QR-Scan
-
-Ziehe einen Bereich mit der rechten Maustaste auf (oder klicke rechts auf ein Fenster), um Auswahlwerkzeuge statt Kopieren oder Bearbeiten zu öffnen:
-
-- *QR scannen* (#kbd("Enter")): dekodiert QR-Codes im ausgewählten Bereich, kopiert den dekodierten Text in die Zwischenablage und bietet eine Schaltfläche *Öffnen*, wenn das Ergebnis ein einzelner `http`- oder `https`-Link ist.
-
 = Markieren und zuschneiden
 
-Nach der Aufnahme öffnet sich das Bild im integrierten Editor. Zeichne Markierungen, schneide zu und kopiere das Ergebnis anschließend in die Zwischenablage oder speichere es in deinem Bilder-Ordner.
+Nach der Aufnahme öffnet sich das Bild im integrierten Editor. Zeichne Markierungen, schneide zu und kopiere das Ergebnis anschließend in die Zwischenablage oder speichere es in deinem Bilder-Ordner. Die Farbsteuerung kann ein Pixel aus dem Screenshot aufnehmen, mit Lupe und HEX, RGB, HSL oder OKLCH. Textmarkierungen wählen eine Schrift aus einer Liste, die jede Familie in ihrer eigenen Schriftart zeichnet.
 
 #table(
   columns: 2,

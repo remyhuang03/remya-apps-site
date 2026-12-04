@@ -8,7 +8,7 @@
     { "slug": "clipboard", "file": "clipboard.typ", "title": "Zwischenablageverlauf", "description": "Durchsuche, hefte an und nutze alles wieder, was du kopiert hast." },
     { "slug": "settings", "file": "settings.typ", "title": "Einstellungen", "description": "Passe Optionen für Zwischenablage, Emojis, Dateisuche, Web und Design an." },
     { "slug": "changelog", "file": "changelog.typ", "title": "Änderungsprotokoll", "description": "Was sich in jedem Launcher-Release geändert hat." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Zurückgestellte Funktionen und geplante Arbeiten nach v0.1.0." }
+    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Zurückgestellte Funktionen und geplante Arbeiten nach v0.2.0." }
   ] },
   { "title": "Für Entwickler", "audience": "developer", "pages": [
     { "slug": "cli", "file": "cli.typ", "title": "Befehlszeile", "description": "Jede Befehlszeilenoption, die Launcher annimmt." },

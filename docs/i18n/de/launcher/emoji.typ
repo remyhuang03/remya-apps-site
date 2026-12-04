@@ -2,9 +2,9 @@
 
 #title[Emojis & Symbole]
 
-Drücke #kbd("Ctrl") + #kbd("8"), tippe `:` oder führe `remya_launcher --characters` aus, um *Zeichen* zu öffnen und den gesamten Emoji-18.0-Satz zusammen mit Pfeilen, Mathematik-, Währungs- und anderen Symbolen zu durchsuchen. Nutze die Filter-Chips *Alle*, *Emoji* oder *Symbole*, um Ergebnisse einzugrenzen. Die Suche funktioniert offline und versteht 7 Sprachen.
+Drücke #kbd("Ctrl") + #kbd("8"), tippe `:` oder führe `remya_launcher --characters` aus, um *Zeichen* zu öffnen und den gesamten Emoji-18.0-Satz zusammen mit Pfeilen, Mathematik-, Währungs- und anderen Symbolen zu durchsuchen. Symbole werden im selben Katalog erzeugt und nutzen dieselbe Suche: offline, in 7 Sprachen, einschließlich Namen, Codepoints und Wörtern in beliebiger Reihenfolge. Nutze die Filter-Chips *Alle*, *Emoji* oder *Symbole*, um Ergebnisse einzugrenzen.
 
-- #kbd("Enter") kopiert das ausgewählte Zeichen.
+- #kbd("Enter") kopiert das ausgewählte Zeichen. Speichert der Zwischenablagedienst diese Kopie, schließt sich Launcher. Eine fehlgeschlagene Kopie bleibt offen.
 - #kbd("Ctrl") + #kbd("Right") zeigt Hauttöne und weitere Varianten.
 - #kbd("Ctrl") + #kbd("Enter") fügt es direkt in das zuvor genutzte Fenster ein. Aktiviere dies in den #link("/docs/launcher/settings")[Einstellungen].
 

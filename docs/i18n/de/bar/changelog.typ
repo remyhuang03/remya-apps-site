@@ -2,6 +2,16 @@
 
 #title[Änderungsprotokoll]
 
+= v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- *Timer*: Countdowns, Wecker und eine Stoppuhr, mit einer Zeit-Pill und einem Panel sowie einem Timer, der auf dem Desktop angeheftet werden kann.
+- *Ablage*: Dateien, Text und neue Downloads. Ziehe Einträge auf die Leiste, füge im Panel ein oder nutze `remya_bar shelf`.
+- *Befehle*: `remya_bar timer`, `stopwatch` und `shelf` sprechen mit der bereits laufenden Leiste. Sie starten sie nicht.
+- *Zeit und Datum*: Die Uhr verwendet die gemeinsamen Zeit- und Datumsformate von Remy'a.
+- *KI-Kontingent*: Es gibt keine Begrenzung mehr auf drei angeheftete Anbieter. Ist keiner angeheftet, zeigt die Leiste jeden verfolgten Anbieter. Die kompakte Pill zeigt die Reset-Zeit des engsten Fensters, wenn das Kontingent niedrig ist.
+- *Ressourcen*: Der GPU-Auslastungsverlauf bleibt gefüllt, während die Ressourcenkarte geschlossen ist. Sichtbare Widgets aktualisieren sich selbst, und Systemwerte werden nur gemessen, wenn etwas auf dem Bildschirm sie braucht.
+- Erfordert Core `v0.4.0`. #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.0")[Versionshinweise]
+
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - *Wetter*: Wetter-Element in der Leiste und Vorhersage-Panel mit stündlicher und 7-Tage-Vorhersage, gespeicherten Orten, Einheiteneinstellungen und wetterangepassten Farben hinzugefügt.

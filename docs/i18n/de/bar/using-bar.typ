@@ -9,10 +9,12 @@ Bar erscheint auf jedem angeschlossenen Monitor am oberen oder unteren Bildschir
 - *Arbeitsbereiche*: Zeigt aktive und belegte Arbeitsbereiche, die darauf geöffneten Apps, das fokussierte Fenster sowie Arbeitsbereiche, die Aufmerksamkeit erfordern. Scrolle zum Wechseln, nutze die Zurück-Schaltfläche zum Verlassen eines speziellen Arbeitsbereichs und klicke rechts für eine Übersicht.
 - *Aktuelles Fenster & Medien*: Titel und App des fokussierten Fensters sowie Mediensteuerung für die laufende Wiedergabe. Lange Titel können durchlaufen.
 - *Systemressourcen*: Live-Auslastung von CPU, Arbeitsspeicher, Netzwerk und GPU einschließlich NVIDIA-Karten.
-- *Uhr & Benachrichtigungen*: Uhrzeit und Datum (Sekunden optional) sowie die Anzahl ungelesener Benachrichtigungen.
+- *Uhr & Benachrichtigungen*: Uhrzeit und Datum (Sekunden optional, gemäß den gemeinsamen Remy'a-Formaten) sowie die Anzahl ungelesener Benachrichtigungen.
+- *Timer*: der nächste Countdown, Wecker oder die Stoppuhr.
+- *Ablage*: Dateien, Text und neue Downloads. Ziehe Einträge auf die Leiste oder füge sie im Panel mit #kbd("Ctrl") + #kbd("V") ein.
 - *Tray*: Symbole und Menüs von Apps, die im Hintergrund laufen. Selten benötigte Apps lassen sich einklappen.
 - *Wetter*: aktuelles Wettersymbol, Temperatur oder beides – optional farblich passend zu den Bedingungen eingefärbt.
-- *Akku & KI-Nutzung*: Ladestatus und Nutzungsringe für deine KI-Abonnements (benötigt das optionale `codexbar-cli`).
+- *Akku & KI-Nutzung*: Ladestatus und Nutzungsringe für deine KI-Abonnements (benötigt das optionale `codexbar-cli`). Die kompakte Pill zeigt, wie bald das engste Fenster zurückgesetzt wird, wenn das Kontingent niedrig ist.
 
 = Panels
 
@@ -20,6 +22,8 @@ Zeige auf ein Element in der Leiste (oder klicke darauf, wenn in den Layout-Eins
 
 - *Systemmonitor*: CPU-, GPU- und Speichernutzung sowie ein Netzwerkverkehrsdiagramm mit konfigurierbarem Aktualisierungsintervall und Verlaufszeitraum.
 - *Datum & Uhrzeit*: große Uhr, Kalenderwochen, Monats- und Wochenkalender, eine optionale schreibgeschützte Google-Kalender-Agenda mit Besprechungslinks sowie optionales Google Tasks (Ansichten *In Arbeit*, *Heute* und *Demnächst*, in denen du Aufgaben abhaken, rückgängig machen oder für vollständige Bearbeitungen im Browser öffnen kannst).
+- *Zeit*: Countdowns und Wecker (eine Dauer oder eine Uhrzeit), eine Stoppuhr mit Runden und ein auf dem Desktop angehefteter Timer.
+- *Ablage*: abgelegte Dateien und Text. Neue Downloads können abgelegt werden und verschwinden danach, sobald sie verwendet wurden oder nach einem Tag.
 - *Wetter*: stündliche und 7-Tage-Vorhersagen mit gespeicherten Orten, Wind, Niederschlag und wetterabhängiger Darstellung.
 - *Medien*: Farben passend zum Albumcover, Suchleiste und Lautstärkeregler.
 - *Akku & Energie*: Ladestand, Leistungsaufnahme, Akkuzustand und Ladezyklen sowie Wechsel des Energieprofils.

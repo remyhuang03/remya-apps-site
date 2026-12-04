@@ -2,6 +2,22 @@
 
 #title[Änderungsprotokoll]
 
+= v0.2.0 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Anwendungen, Dateien, Lesezeichen und Browserverlauf teilen eine Rangfolge, sodass *Alle* das relevanteste Ergebnis zuerst zeigt.
+- Klicke ein Ergebnis mit der rechten Maustaste, um seine Aktionen zu öffnen.
+- Jede Ergebnisart hat ihre eigene Glyphenform.
+- Symbole teilen den erzeugten Emoji-Katalog und dessen Suche.
+- Das Kopieren eines Zeichens oder eines Taschenrechner-Ergebnisses schließt Launcher, wenn der Zwischenablagedienst die Kopie speichert.
+- Erfordert Remy'a Core `v0.4.0`.
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Versionshinweise auf GitHub]
+
+= v0.1.1 #release-date("2026-11-27") #badge("beta", "Beta")
+
+- Im residenten Modus geht die erste #kbd("Esc"), #kbd("Enter") oder andere Taste nach dem erneuten Öffnen von Launcher nicht mehr verloren.
+- Weiterhin gebaut auf Basis von Remy'a Core `v0.3.0`.
+- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Versionshinweise auf GitHub]
+
 = v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - Erstes Beta-Release, gebaut auf Basis von Remy'a Core `v0.3.0`.

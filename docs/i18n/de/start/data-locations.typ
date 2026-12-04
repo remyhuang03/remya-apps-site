@@ -8,7 +8,7 @@ Remy'a folgt der XDG-Basisverzeichnis-Struktur. Es werden nur absolute XDG-Varia
   columns: 2,
   table.header([Zweck], [Standardpfad]),
   [Systemeinstellungen], [`~/.config/remya/system/`],
-  [Gemeinsames Design, Akzentfarbe, Google-Konto und KI-Konfiguration], [`~/.config/remya/shared/`],
+  [Gemeinsames Design, Zeit- und Datumsformate, Schriftarten, Akzentfarbe, Google-Konto und KI-Konfiguration], [`~/.config/remya/shared/`],
   [App-Einstellungen (verwaltet von Core)], [`~/.config/remya/<app>/settings.toml`],
   [Registrierungen für App-Einstellungen], [`~/.local/share/remya/apps/<id>.json`],
   [Daemon-Zustand und SQLite-Datenbanken], [`~/.local/state/remya/`],

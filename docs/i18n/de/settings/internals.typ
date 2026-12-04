@@ -38,6 +38,10 @@ Implementierte Seiten steuern folgende Systemkomponenten an:
   [Verschlüsselungsstatus von Datenträgern], [UDisks2 (schreibgeschützt)],
   [Drucker], [CUPS],
   [Standard-Apps, Autostart], [MIME-Zuordnungen, XDG-Autostart-Einträge],
+  [Passkeys], [libfido2 (USB FIDO2). Der Schlüssel benötigt Credential Management, eine PIN und Desktop-Zugriff auf sein hidraw-Gerät.],
+  [Kiosk-Vorschau], [`cage`, in einer temporären Benutzersitzung.],
+  [Dateiindizierung], [LocalSearch (Tracker-3-Miner-Einstellungen).],
+  [Gemeinsame Schriftarten und Formate], [`remya/shared/typography.toml` und `formats.toml`.],
 )
 
 = Fenster
