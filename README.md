@@ -15,11 +15,7 @@ pnpm dev
 ```
 
 The development server serves `/`, `/privacy`, `/terms`, and `/docs` at
-`http://localhost:3000`. In production NGINX permanently redirects the old
-single-page docs URLs (`/changelog`, `/roadmap`, `/docs/changelog`,
-`/docs/roadmap`, and `/docs/getting-started`) into the current collections. Retired
-roadmap pages redirect to release notes or the app changelog. The former
-component reference URLs redirect to `/docs/start`.
+`http://localhost:3000`. Retired URLs return HTTP 404.
 
 ```sh
 docker build -t remya-apps-site .

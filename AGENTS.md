@@ -11,3 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Documentation languages
 
 Update only the English pages in `docs/content/` for routine content changes. Leave `docs/i18n/` unchanged unless the user asks for translations.
+
+## Retired routes
+
+Let retired URLs return HTTP 404. Update internal links when a page moves and omit compatibility redirects or aliases for its old URLs.
