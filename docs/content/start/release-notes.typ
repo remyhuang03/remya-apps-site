@@ -6,6 +6,11 @@ Release history across the whole suite, newest first. Each app also has its own 
 
 = 2026-12-05
 
+== Remy'a Bar v0.4.1 #badge("beta", "Beta")
+
+- Fixed the Quick Settings Screen record and Color picker tiles with Screen Capture v0.5.0.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.1")[Release notes], #link("/docs/bar")[Bar docs]
+
 == Remy'a Screen Capture v0.5.0 #badge("beta", "Beta")
 
 - Text and QR capture modes, a direct screenshot of the screen under the pointer, and color sampling inside the annotation editor.

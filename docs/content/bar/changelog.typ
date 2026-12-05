@@ -2,6 +2,11 @@
 
 #title[Changelog]
 
+= v0.4.1 #release-date("2026-12-05") #badge("beta", "Beta")
+
+- Fixed the Quick Settings Screen record and Color picker tiles with Screen Capture v0.5.0.
+- #link("https://github.com/remyhuang03/remya-bar/releases/tag/v0.4.1")[Release notes]
+
 = v0.4.0 #release-date("2026-12-05") #badge("beta", "Beta")
 
 - *Timers*: countdowns, alarms and a stopwatch, with a Time pill and panel and a timer that can be pinned to the desktop.
