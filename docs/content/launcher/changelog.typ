@@ -10,13 +10,13 @@
 - Symbols share the generated emoji catalog and its search.
 - Copying a character, or a calculator answer, closes Launcher when the clipboard service stores the copy.
 - Requires Remy'a Core `v0.4.0`.
-- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.2.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-launcher/releases/tag/v0.2.0")[Release notes on GitHub]
 
 = v0.1.1 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - In resident mode, the first #kbd("Esc"), #kbd("Enter") or other key after reopening Launcher is no longer dropped.
 - Still built against Remy'a Core `v0.3.0`.
-- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.1")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-launcher/releases/tag/v0.1.1")[Release notes on GitHub]
 
 = v0.1.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
@@ -27,7 +27,7 @@
 - Aligned scope shortcuts and navigation (#kbd("Ctrl") + #kbd("1") for All, #kbd("Ctrl") + #kbd("2") for Apps, #kbd("Ctrl") + #kbd("8") for Chars; #kbd("Right") for file path and URL completion; #kbd("Tab") to cycle Web search engines).
 - Persistent Web history favicons across sessions.
 - Unified Material Design 3 Expressive choice controls in Files and Web settings.
-- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-launcher/releases/tag/v0.1.0")[Release notes on GitHub]
 
 = v0.1.0-dev.20261118.0 #release-date("2026-11-18") #badge("dev", "Dev")
 
@@ -36,4 +36,4 @@
 - Files: name and content search, previews and actions.
 - Web: opt-in browser profiles and search engine keywords.
 - Calculator, offline Emoji 18 & Symbols, and clipboard history.
-- #link("https://github.com/remyhuang03/remya-launcher/releases/tag/v0.1.0-dev.20261118.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-launcher/releases/tag/v0.1.0-dev.20261118.0")[Release notes on GitHub]

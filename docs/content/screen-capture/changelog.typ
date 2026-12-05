@@ -10,7 +10,7 @@
 - *Breaking:* capture actions are subcommands. `remya_screen_capture --record` is now `remya_screen_capture record`, and `remya_screen_capture --color-picker` is now `remya_screen_capture color`. Update scripts and Hyprland keybindings. `--settings [page]` and `--background` are unchanged. New commands: `window`, `text`, `qr` and `screen` (`region` is still the default).
 - Dismissing a capture releases its overlay surfaces.
 - Requires Remy'a Core `v0.4.0`.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.5.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.5.0")[Release notes on GitHub]
 
 = v0.4.2 #release-date("2026-11-28") #badge("beta", "Beta")
 
@@ -19,13 +19,13 @@
 - Native window changes wait until GTK has finished drawing.
 - After the capture backend fails to start, the screenshot shortcut can retry.
 - Requires Remy'a Core `v0.3.0`.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.2")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.4.2")[Release notes on GitHub]
 
 = v0.4.1 #release-date("2026-11-27") #badge("beta", "Beta")
 
 - In resident mode, the screenshot shortcut could show the previous screenshot's selection and action buttons.
 - Requires Remy'a Core `v0.3.0`.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.1")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.4.1")[Release notes on GitHub]
 
 = v0.4.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
@@ -34,7 +34,7 @@
 - Sharp multi-output previews, separated color picker mode, and region drags confined to the starting display.
 - Pointer hints beside the loupe in region mode, immediate `Esc` handling on overlay focus, resize cursors on editor selection handles, Hyprland named workspace support, and a handle for the docked recording toolbar.
 - Settings updated to use unified MD3E choice controls from `remya_ui` (requires Remy'a Core `v0.3.0`).
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.4.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.4.0")[Release notes on GitHub]
 
 = v0.3.0 #release-date("2026-11-18") #badge("beta", "Beta")
 
@@ -42,15 +42,15 @@
 - Smoother image editing, plus frame stepping and trim handles in the video editor timeline.
 - Clearer audio switches in the recording toolbar and smoother toolbar dragging.
 - Capture recovers more reliably when a helper stops responding.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.3.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.3.0")[Release notes on GitHub]
 
 = v0.2.0 #release-date("2026-11-14") #badge("beta", "Beta")
 
 - New dedicated settings window (`remya_screen_capture --settings`); recording and color picker preferences are now kept by Remy'a Core.
 - The screen now freezes while the capture overlay starts.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.2.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.2.0")[Release notes on GitHub]
 
 = v0.1.0 #release-date("2026-11-13") #badge("beta", "Beta")
 
 - First beta: region, window and scrolling screenshots, annotation editor, screen recording with live drawing, video trimmer and export, and color picker.
-- #link("https://github.com/remyhuang03/remya-screen-capture/releases/tag/v0.1.0")[Release notes on GitHub]
+- #link("https://github.com/remya-apps/remya-screen-capture/releases/tag/v0.1.0")[Release notes on GitHub]

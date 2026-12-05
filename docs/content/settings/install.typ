@@ -13,7 +13,7 @@ Settings needs #link("/docs/core")[Remy'a Core `v0.4.0`]. Install or update Core
     #raw("paru -S remya-core-bin remya-settings-git", block: true, lang: "fish")
   ]),
   tab("Other Linux (Release archive)", [
-    Install Core `v0.4.0` first. Then download `remya_settings-0.1.0-dev.20261204.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remyhuang03/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[GitHub Releases], and run:
+    Install Core `v0.4.0` first. Then download `remya_settings-0.1.0-dev.20261204.0-linux-x86_64.tar.zst` and `SHA256SUMS` from #link("https://github.com/remya-apps/remya-settings/releases/tag/v0.1.0-dev.20261204.0")[GitHub Releases], and run:
     #archive-install("settings")
   ]),
 )

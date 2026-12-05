@@ -100,4 +100,4 @@ Each source keeps its own choices under the same user: Apps and Files up to 365 
 
 Flutter 3.50.0 · Rust 2024 · SQLite · gtk-layer-shell. Licensed under PolyForm Noncommercial 1.0.0.
 
-Source: #link("https://github.com/remyhuang03/remya-launcher")[remyhuang03/remya-launcher].
+Source: #link("https://github.com/remya-apps/remya-launcher")[remya-apps/remya-launcher].

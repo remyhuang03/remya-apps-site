@@ -10,7 +10,7 @@
 - USB security keys: list and delete discoverable passkeys. Single-application kiosk sessions, with a nested preview and an optional sign-in session.
 - Export and restore of the shared Material theme, and shared file and text previews for Remy'a apps.
 - The background service uses less memory after a reload.
-- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.4.0")[Release notes]
+- #link("https://github.com/remya-apps/remya-core/releases/tag/v0.4.0")[Release notes]
 
 = v0.3.0 #release-date("2026-11-27") #badge("beta", "Beta")
 
@@ -18,7 +18,7 @@
 - Per-output display dimming isolation via `hyprsunset`, and an opt-in `REMYA_BACKLIGHT_RAW_ONE` environment variable for panels verified at raw backlight `1`.
 - Unified MD3E choice controls (`SettingsSegmentedButton` and `SettingChoice`) in `remya_ui`.
 - NixOS development shells (`shell.nix`, `nix/flutter-shell.nix`) and debugging guide.
-- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.3.0")[Release notes]
+- #link("https://github.com/remya-apps/remya-core/releases/tag/v0.3.0")[Release notes]
 
 = v0.2.0 #release-date("2026-11-18") #badge("beta", "Beta")
 
@@ -26,9 +26,9 @@
 - Choose which display a touchscreen belongs to.
 - Shows whether each disk volume is encrypted (read-only).
 - More reliable: time limits on waiting for credentials, and apps reconnect automatically to live updates.
-- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.2.0")[Release notes]
+- #link("https://github.com/remya-apps/remya-core/releases/tag/v0.2.0")[Release notes]
 
 = v0.1.0 #release-date("2026-11-14") #badge("beta", "Beta")
 
 - First standalone beta, split out of Settings: the background service, the `remya` command-line tool, storage for app preferences, careful handling of system settings, and the optional system updater.
-- #link("https://github.com/remyhuang03/remya-core/releases/tag/v0.1.0")[Release notes]
+- #link("https://github.com/remya-apps/remya-core/releases/tag/v0.1.0")[Release notes]

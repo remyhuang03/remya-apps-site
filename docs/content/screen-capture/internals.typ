@@ -44,4 +44,4 @@ An optional `top.remya.screen_capture.gui.service` user unit keeps a warm proces
 
 Flutter 3.47.9 · Rust 2024 · GPU Screen Recorder · libmpv · FFmpeg. Licensed under PolyForm Noncommercial 1.0.0.
 
-Source: #link("https://github.com/remyhuang03/remya-screen-capture")[remyhuang03/remya-screen-capture].
+Source: #link("https://github.com/remya-apps/remya-screen-capture")[remya-apps/remya-screen-capture].

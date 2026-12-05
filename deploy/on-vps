@@ -15,7 +15,7 @@ cd /opt/remya-apps-site
 exec 8>deploy.lock
 flock -x 8
 
-image="ghcr.io/remyhuang03/remya-apps-site@$digest"
+image="ghcr.io/remya-apps/remya-apps-site@$digest"
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 
