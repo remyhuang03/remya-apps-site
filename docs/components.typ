@@ -333,7 +333,7 @@
       [#_strings.tableArchAur],
       [#_strings.tableDirectDownload],
     ),
-    .._apps-data.apps.map(app => (
+    .._apps-data.apps.filter(app => app.at("published", default: true)).map(app => (
       [#link(_prefix + "/docs/" + app.slug)[#app.shortName]],
       [#badge(app.stage, app.stage)],
       if app.version != none { [#raw(app.version) (#app.releaseDate)] } else { [#_strings.previewOnly] },

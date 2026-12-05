@@ -11,7 +11,7 @@ import sharp from "sharp";
 const { apps } = JSON.parse(await readFile("docs/apps.json", "utf8"));
 const tokens = [...new Set((await readFile("app/globals.css", "utf8")).match(/(?<=var\()--md-[a-z-]+(?=\))/g))];
 
-const themes = await Promise.all(apps.map(async ({ slug, icon }) => {
+const themes = await Promise.all(apps.filter((app) => app.published !== false).map(async ({ slug, icon }) => {
   const pixels = await sharp(`public${icon}`).resize(96, 96).ensureAlpha().raw().toBuffer();
   // Score a deterministic histogram so the same SVG produces the same palette.
   const populations = new Map();

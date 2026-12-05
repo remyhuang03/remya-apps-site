@@ -10,7 +10,6 @@ Remy'a Apps is a suite of Material Design 3 Expressive desktop apps for Hyprland
 - #link("/docs/screen-capture")[*Screen Capture*] — screenshots (including scrolling capture and the current screen), offline text recognition, QR scanning, an annotation editor, screen recording with a trimmer, and a color picker.
 - #link("/docs/launcher")[*Launcher*] — a keyboard-first launcher for apps, files, web search, open windows, a calculator, emoji, and clipboard history.
 - #link("/docs/settings")[*Settings*] — a system settings app for your desktop, plus a shortcut to every installed Remy'a app's own settings.
-- #link("/docs/screen-locker")[*Screen Locker*] — a lock screen that is still an early design preview and not available yet.
 
 Every app also needs *Remy'a Core*. You don't choose it like the apps above: it is a small background service installed once alongside any app, and it keeps your theme, account and settings in sync between them. See #link("/docs/core")[Core] for details.
 
@@ -23,7 +22,7 @@ Every app also needs *Remy'a Core*. You don't choose it like the apps above: it 
 = Maturity
 
 #note[
-  The suite is young and maturity varies by app. Core, Bar, Screen Capture and Launcher are in *Beta*. Settings is a *Dev* preview. Screen Locker is a private *Preview* with no public release. Expect rough edges, and always install or update Core before the apps.
+  The suite is young and maturity varies by app. Core, Bar, Screen Capture and Launcher are in *Beta*. Settings is a *Dev* preview. Expect rough edges, and always install or update Core before the apps.
 ]
 
 = Next steps

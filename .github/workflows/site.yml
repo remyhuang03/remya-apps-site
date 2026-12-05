@@ -35,6 +35,8 @@ jobs:
           curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-all-errors \
             --output "$RUNNER_TEMP/site-home.html" http://127.0.0.1:3000/
           grep -F 'Desktop apps for Linux and Hyprland' "$RUNNER_TEMP/site-home.html" >/dev/null
+          grep -F 'paru -S remya-core-bin remya-bar-bin remya-screen-capture-bin remya-launcher-bin' "$RUNNER_TEMP/site-home.html" >/dev/null
+          if grep -Eiq 'account-title|remya-[a-z-]+-git|screen[ -]locker' "$RUNNER_TEMP/site-home.html"; then exit 1; fi
           curl --fail --silent --show-error http://127.0.0.1:3000/privacy | grep -F 'Google account information' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/terms | grep -F 'Terms of service' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs | grep -F 'Documentation' >/dev/null
@@ -46,7 +48,14 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/launcher/install | grep -F 'remya-launcher-bin' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings/cli | grep -F 'remya_settings' >/dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/settings/install | grep -F 'remya-settings-git' >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:3000/docs/screen-locker | grep -F 'Screen Locker' >/dev/null
+          for prefix in '' /zh-CN /zh-TW /ru /de /es /ja; do
+            curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+              "http://127.0.0.1:3000${prefix}/docs/screen-locker" | grep -qx 404
+            for page in docs docs/start docs/start/install; do
+              page_html=$(curl --fail --silent --show-error "http://127.0.0.1:3000${prefix}/$page")
+              if grep -Eiq 'screen[ -]locker' <<<"$page_html"; then exit 1; fi
+            done
+          done
           curl --fail --silent --show-error http://127.0.0.1:3000/docs/start/release-notes | grep -F 'Release notes' >/dev/null
           curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/docs/start/roadmap | grep -qx 301
           curl --fail --silent --show-error http://127.0.0.1:3000/zh-CN | grep -F 'lang="zh-CN"' >/dev/null

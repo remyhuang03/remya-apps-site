@@ -24,7 +24,6 @@ const appShapes: Record<string, ShapeName> = {
   "screen-capture": "clover",
   launcher: "flower",
   settings: "cookie",
-  "screen-locker": "puffy",
 };
 
 function AppIcon({ app, size = "size-16" }: { app: AppEntry; size?: string }) {
@@ -340,7 +339,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="grid min-w-0 gap-4">
           <InstallCommand
             label={t.home.betaInstallLabel}
-            command="paru -S remya-core-bin remya-bar-bin remya-screen-capture-bin"
+            command="paru -S remya-core-bin remya-bar-bin remya-screen-capture-bin remya-launcher-bin"
             copyLabel={t.copy.button}
             copiedLabel={t.copy.copied}
             copyFailedLabel={t.copy.failed}
@@ -349,45 +348,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               t.home.betaInstallLabel,
             )}
           />
-          <InstallCommand
-            label={t.home.devInstallLabel}
-            command="paru -S remya-core-bin remya-launcher-git remya-settings-git"
-            copyLabel={t.copy.button}
-            copiedLabel={t.copy.copied}
-            copyFailedLabel={t.copy.failed}
-            copyAriaLabel={t.copy.ariaLabelTemplate.replace(
-              "{label}",
-              t.home.devInstallLabel,
-            )}
-          />
           <LatestReleases locale={locale} t={t} />
-        </div>
-      </section>
-
-      <section
-        className="flex flex-col gap-6 rounded-2xl bg-surface-container-low p-[clamp(1.5rem,5vw,3.5rem)] md:flex-row md:items-start"
-        aria-labelledby="account-title"
-      >
-        <span className="grid size-16 shrink-0 place-items-center rounded-xl bg-tertiary-container text-on-tertiary-container">
-          <Icon name="calendar" className="size-8" />
-        </span>
-        <div className="flex flex-col gap-3">
-          <h2 id="account-title" className="text-headline-s font-semibold">
-            {t.home.calendarHeading}
-          </h2>
-          <p className="max-w-[68ch] text-body-l text-on-surface-variant">
-            {t.home.calendarBody1}
-          </p>
-          <p className="max-w-[68ch] text-body-l text-on-surface-variant">
-            {t.home.calendarBody2BeforeLink}
-            <Link
-              className="text-primary"
-              href={localizeHref(locale, "/privacy")}
-            >
-              {t.home.calendarPrivacyLink}
-            </Link>
-            {t.home.calendarBody2AfterLink}
-          </p>
         </div>
       </section>
     </div>

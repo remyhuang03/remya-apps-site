@@ -77,24 +77,15 @@ export const en: Messages = {
     installHeading: "Install in one line.",
     installSubtitleBeforeCode: "Use an AUR helper such as ",
     installSubtitleAfterCode:
-      ". Each command already includes Remy'a Core.",
+      ". This command includes Remy'a Core.",
     stepByStepGuide: "Step-by-step guide",
     releaseNotesLink: "Release notes",
-    betaInstallLabel: "Bar and Screen Capture (beta)",
-    devInstallLabel: "Launcher and Settings (dev previews)",
+    betaInstallLabel: "Bar, Screen Capture and Launcher (Beta)",
     latestReleasesHeading: "Latest releases",
     noPublicReleaseYet: "No public release yet",
     notesLabel: "Notes",
     notesAriaTemplate: "Release notes for {name} {version}",
     downloadArchiveAriaTemplate: "Download the {name} archive",
-    calendarHeading: "Google Calendar in Remy'a Bar",
-    calendarBody1:
-      "Connect Google Calendar in Bar Settings → Calendar to choose calendars and see upcoming events in the clock's month, week and agenda views. Calendar access is optional and read-only. Creating or editing an event opens Google Calendar in your browser.",
-    calendarBody2BeforeLink:
-      "Availability depends on your Bar version and Google authorization. Read the ",
-    calendarPrivacyLink: "privacy policy",
-    calendarBody2AfterLink:
-      " to learn what Google data Bar uses and how to disconnect.",
   },
   apps: {
     core: {

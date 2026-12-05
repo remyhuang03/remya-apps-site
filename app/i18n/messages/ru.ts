@@ -77,24 +77,15 @@ export const ru: Messages = {
     installHeading: "Установка одной командой.",
     installSubtitleBeforeCode: "Используйте помощник AUR, например ",
     installSubtitleAfterCode:
-      ". Каждая команда уже включает Remy'a Core.",
+      ". Эта команда включает Remy'a Core.",
     stepByStepGuide: "Пошаговое руководство",
     releaseNotesLink: "Примечания к релизам",
-    betaInstallLabel: "Bar и Screen Capture (бета)",
-    devInstallLabel: "Launcher и Settings (превью разработки)",
+    betaInstallLabel: "Bar, Screen Capture и Launcher (бета)",
     latestReleasesHeading: "Последние релизы",
     noPublicReleaseYet: "Публичного релиза ещё нет",
     notesLabel: "Примечания",
     notesAriaTemplate: "Примечания к релизу {name} {version}",
     downloadArchiveAriaTemplate: "Скачать архив {name}",
-    calendarHeading: "Google Календарь в Remy'a Bar",
-    calendarBody1:
-      "Подключите Google Календарь в Настройки Bar → Календарь, чтобы выбрать календари и видеть предстоящие события в представлениях месяца, недели и расписания. Доступ к календарю необязателен и предоставляется только на чтение. Создание или редактирование события открывает Google Календарь в браузере.",
-    calendarBody2BeforeLink:
-      "Доступность зависит от вашей версии Bar и авторизации Google. Прочитайте ",
-    calendarPrivacyLink: "политику конфиденциальности",
-    calendarBody2AfterLink:
-      ", чтобы узнать, какие данные Google использует Bar и как отключить интеграцию.",
   },
   apps: {
     core: {

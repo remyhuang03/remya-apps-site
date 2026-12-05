@@ -12,6 +12,8 @@ const execFileAsync = promisify(execFile);
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const docsRoot = join(root, "docs");
+const { apps } = JSON.parse(readFileSync(join(docsRoot, "apps.json"), "utf8"));
+const hiddenAppSlugs = new Set(apps.filter((app) => app.published === false).map((app) => app.slug));
 const output = join(docsRoot, ".generated");
 mkdirSync(output, { recursive: true });
 
@@ -200,6 +202,7 @@ async function buildLocale(locale) {
   const tasks = [];
 
   for (const entry of manifest.collections) {
+    if (hiddenAppSlugs.has(entry.slug)) continue;
     const pagesJsonPath = join(contentBase, entry.slug, "pages.json");
     if (!existsSync(pagesJsonPath)) {
       throw new Error(`Missing pages.json for ${locale}/${entry.slug}`);
@@ -230,7 +233,13 @@ async function buildLocale(locale) {
         const label = `${locale}/${entry.slug}/${page.file}`;
 
         tasks.push(async () => {
-          const { html, headings } = await compileTypst(source, compiled, locale, label);
+          let { html, headings } = await compileTypst(source, compiled, locale, label);
+          if (locale !== "en" && entry.slug === "start" && page.slug === "index" && hiddenAppSlugs.has("screen-locker")) {
+            // shortcut: strip the two existing localized Locker mentions until those translations are updated.
+            html = html
+              .replace(/<li><a href="[^"]*\/docs\/screen-locker">.*?<\/li>/s, "")
+              .replace(/(?:；| *)Screen Locker [^。.<]*(?:<strong>[^<]*<\/strong>[^。.<]*)?[。.]/, "");
+          }
           built[slotIndex] = {
             ...page,
             collection: entry.slug,

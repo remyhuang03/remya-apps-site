@@ -286,6 +286,7 @@
     },
     {
       "slug": "screen-locker",
+      "published": false,
       "name": "Remy'a Screen Locker",
       "shortName": "Screen Locker",
       "icon": "/art/screen-locker.svg",

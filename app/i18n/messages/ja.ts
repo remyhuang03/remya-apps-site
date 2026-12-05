@@ -77,23 +77,15 @@ export const ja: Messages = {
     installHeading: "1 行でインストール。",
     installSubtitleBeforeCode: "",
     installSubtitleAfterCode:
-      " などの AUR ヘルパーを使用してください。各コマンドには Remy'a Core がすでに含まれています。",
+      " などの AUR ヘルパーを使用します。このコマンドには Remy'a Core が含まれています。",
     stepByStepGuide: "ステップバイステップガイド",
     releaseNotesLink: "リリースノート",
-    betaInstallLabel: "Bar と Screen Capture（ベータ版）",
-    devInstallLabel: "Launcher と Settings（開発プレビュー）",
+    betaInstallLabel: "Bar、Screen Capture、Launcher（ベータ版）",
     latestReleasesHeading: "最新リリース",
     noPublicReleaseYet: "公開リリースはまだありません",
     notesLabel: "ノート",
     notesAriaTemplate: "{name} {version} のリリースノート",
     downloadArchiveAriaTemplate: "{name} のアーカイブをダウンロード",
-    calendarHeading: "Remy'a Bar の Google カレンダー連携",
-    calendarBody1:
-      "Bar 設定 → カレンダーから Google カレンダーを接続すると、表示するカレンダーを選択し、時計の月・週・予定リストビューで今後の予定を確認できます。カレンダーへのアクセスは任意であり、読み取り専用です。予定の作成や編集を行う場合は、ブラウザーで Google カレンダーが開きます。",
-    calendarBody2BeforeLink:
-      "利用可能かどうかは、Bar のバージョンおよび Google の認証状態によって異なります。Bar が使用する Google データの内容や接続解除の方法については、",
-    calendarPrivacyLink: "プライバシーポリシー",
-    calendarBody2AfterLink: "をご確認ください。",
   },
   apps: {
     core: {

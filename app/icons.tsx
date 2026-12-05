@@ -5,7 +5,6 @@ const icons = {
   download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
   book: "M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zm0 15A1.5 1.5 0 0 0 6.5 21H19",
-  calendar: "M4 6h16v14H4zm0 4h16M8 3v4m8-4v4",
   code: "m8 8-4 4 4 4m8-8 4 4-4 4m-6 3 4-14",
 } as const;
 

@@ -87,17 +87,11 @@ export type Messages = {
     stepByStepGuide: string;
     releaseNotesLink: string;
     betaInstallLabel: string;
-    devInstallLabel: string;
     latestReleasesHeading: string;
     noPublicReleaseYet: string;
     notesLabel: string;
     notesAriaTemplate: string;
     downloadArchiveAriaTemplate: string;
-    calendarHeading: string;
-    calendarBody1: string;
-    calendarBody2BeforeLink: string;
-    calendarPrivacyLink: string;
-    calendarBody2AfterLink: string;
   };
   apps: Record<
     "core" | "bar" | "screen-capture" | "launcher" | "settings" | "screen-locker",

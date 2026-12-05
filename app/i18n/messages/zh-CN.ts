@@ -72,24 +72,15 @@ export const zhCN: Messages = {
     installAriaTemplate: "安装 {name}",
     installHeading: "一行命令即可安装。",
     installSubtitleBeforeCode: "使用 AUR 助手（例如 ",
-    installSubtitleAfterCode: "）。每条命令均已包含 Remy'a Core。",
+    installSubtitleAfterCode: "）。此命令包含 Remy'a Core。",
     stepByStepGuide: "分步安装指南",
     releaseNotesLink: "发布说明",
-    betaInstallLabel: "Bar 与 Screen Capture（Beta）",
-    devInstallLabel: "Launcher 与 Settings（开发预览版）",
+    betaInstallLabel: "Bar、Screen Capture 和 Launcher（Beta）",
     latestReleasesHeading: "最新发布",
     noPublicReleaseYet: "暂未公开发布",
     notesLabel: "说明",
     notesAriaTemplate: "{name} {version} 的发布说明",
     downloadArchiveAriaTemplate: "下载 {name} 归档包",
-    calendarHeading: "Remy'a Bar 中的 Google 日历",
-    calendarBody1:
-      "在 Bar 设置 → 日历 中关联 Google 日历，即可选择日历并在时钟的月、周和日程视图中查看即将到来的日程。日历访问为可选项且仅限只读；创建或编辑日程时会在浏览器中打开 Google 日历。",
-    calendarBody2BeforeLink:
-      "功能可用性取决于您的 Bar 版本与 Google 授权状态。请参阅",
-    calendarPrivacyLink: "隐私政策",
-    calendarBody2AfterLink:
-      "，了解 Bar 会使用哪些 Google 数据以及如何取消关联。",
   },
   apps: {
     core: {
