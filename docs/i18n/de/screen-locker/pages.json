@@ -1,9 +1,23 @@
-{ "groups": [
-  { "title": "Leitfaden", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Übersicht", "description": "UI-Vorschau und Opt-in-Kandidat für Wayland-Sitzungssperre unter Hyprland, noch nicht für das tägliche Sperren freigegeben." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "Wie es weitergeht", "description": "Physische Pilot-Prüfungen und Release-Kriterien, die vor der öffentlichen Veröffentlichung von Screen Locker noch ausstehen." }
-  ] },
-  { "title": "Für Entwickler", "audience": "developer", "pages": [
-    { "slug": "internals", "file": "internals.typ", "title": "Interna", "description": "Tech-Stack, Vorschau-Flags, Secure-Lock-Architektur, PAM-Richtlinie und verbleibende Release-Kriterien." }
-  ] }
-] }
+{
+  "groups": {
+    "user": "Leitfaden",
+    "developer": "Für Entwickler"
+  },
+  "pages": {
+    "index": {
+      "title": "Übersicht",
+      "description": "UI-Vorschau und Opt-in-Kandidat für Wayland-Sitzungssperre unter Hyprland, noch nicht für das tägliche Sperren freigegeben.",
+      "sourceHash": "7a1d6888d5ffbd1b"
+    },
+    "whats-next": {
+      "title": "Wie es weitergeht",
+      "description": "Physische Pilot-Prüfungen und Release-Kriterien, die vor der öffentlichen Veröffentlichung von Screen Locker noch ausstehen.",
+      "sourceHash": "c02b7f17fed0b6f9"
+    },
+    "internals": {
+      "title": "Interna",
+      "description": "Tech-Stack, Vorschau-Flags, Secure-Lock-Architektur, PAM-Richtlinie und verbleibende Release-Kriterien.",
+      "sourceHash": "cdde87f9f4c94d8e"
+    }
+  }
+}

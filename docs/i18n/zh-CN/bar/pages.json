@@ -1,58 +1,43 @@
 {
-  "groups": [
-    {
-      "title": "指南",
-      "audience": "user",
-      "pages": [
-        {
-          "slug": "index",
-          "file": "index.typ",
-          "title": "概览",
-          "description": "面向 Hyprland 的流畅状态栏，集成工作区、媒体控制、系统状态、天气、日历、任务、通知与快捷设置。"
-        },
-        {
-          "slug": "install",
-          "file": "install.typ",
-          "title": "安装与更新",
-          "description": "安装 Bar、配置开机自启以及设置 Hyprland 快捷键绑定。"
-        },
-        {
-          "slug": "using-bar",
-          "file": "using-bar.typ",
-          "title": "使用 Bar",
-          "description": "状态栏各模块显示的内容，以及面板、快捷设置和弹出浮层的功能介绍。"
-        },
-        {
-          "slug": "settings",
-          "file": "settings.typ",
-          "title": "设置",
-          "description": "打开设置窗口并了解每个设置页面可自定义的项目。"
-        },
-        {
-          "slug": "changelog",
-          "file": "changelog.typ",
-          "title": "更新日志",
-          "description": "Bar 各版本的更新内容。"
-        }
-      ]
+  "groups": {
+    "user": "指南",
+    "developer": "开发者文档"
+  },
+  "pages": {
+    "index": {
+      "title": "概览",
+      "description": "面向 Hyprland 的流畅状态栏，集成工作区、媒体控制、系统状态、天气、日历、任务、通知与快捷设置。",
+      "sourceHash": "8693828c69dd6f4d"
     },
-    {
-      "title": "开发者文档",
-      "audience": "developer",
-      "pages": [
-        {
-          "slug": "cli",
-          "file": "cli.typ",
-          "title": "命令行",
-          "description": "Bar 支持的命令行参数、设置页面 ID 以及 D-Bus 快捷键信号。"
-        },
-        {
-          "slug": "internals",
-          "file": "internals.typ",
-          "title": "配置与内部机制",
-          "description": "Bar 使用的文件路径、系统服务、依赖项与图层命名空间。"
-        }
-      ]
+    "install": {
+      "title": "安装与更新",
+      "description": "安装 Bar、配置开机自启以及设置 Hyprland 快捷键绑定。",
+      "sourceHash": "f33dac0cef75f055"
+    },
+    "using-bar": {
+      "title": "使用 Bar",
+      "description": "状态栏各模块显示的内容，以及面板、快捷设置和弹出浮层的功能介绍。",
+      "sourceHash": "5e7bf101b3c808af"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "打开设置窗口并了解每个设置页面可自定义的项目。",
+      "sourceHash": "d755e72f298edb86"
+    },
+    "changelog": {
+      "title": "更新日志",
+      "description": "Bar 各版本的更新内容。",
+      "sourceHash": "2b53858fbb06ac6d"
+    },
+    "cli": {
+      "title": "命令行",
+      "description": "Bar 支持的命令行参数、设置页面 ID 以及 D-Bus 快捷键信号。",
+      "sourceHash": "7da5c6db08a6eadb"
+    },
+    "internals": {
+      "title": "配置与内部机制",
+      "description": "Bar 使用的文件路径、系统服务、依赖项与图层命名空间。",
+      "sourceHash": "14c3d66ba077b154"
     }
-  ]
+  }
 }

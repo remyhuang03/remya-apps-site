@@ -1,17 +1,63 @@
-{ "groups": [
-  { "title": "指南", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概览", "description": "了解 Launcher 的功能与当前开发阶段。" },
-    { "slug": "install", "file": "install.typ", "title": "安装与更新", "description": "安装 Launcher、启用后台辅助服务并配置 Hyprland 快捷键绑定。" },
-    { "slug": "search", "file": "search.typ", "title": "搜索与启动", "description": "在一个搜索框中查找并打开应用、文件、网页与窗口。" },
-    { "slug": "calculator", "file": "calculator.typ", "title": "计算器", "description": "直接在启动器中进行数学计算、单位换算与汇率转换。" },
-    { "slug": "emoji", "file": "emoji.typ", "title": "表情与符号", "description": "离线搜索表情符号与特殊字符，并直接复制或粘贴。" },
-    { "slug": "clipboard", "file": "clipboard.typ", "title": "剪贴板历史", "description": "浏览、置顶并重用您复制过的所有内容。" },
-    { "slug": "settings", "file": "settings.typ", "title": "设置", "description": "调整剪贴板、表情、文件搜索、网页与主题选项。" },
-    { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Launcher 各版本的更新内容。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "v0.2.0 之后暂缓的功能与接下来的工作方向。" }
-  ] },
-  { "title": "开发者文档", "audience": "developer", "pages": [
-    { "slug": "cli", "file": "cli.typ", "title": "命令行", "description": "Launcher 支持的所有命令行参数。" },
-    { "slug": "internals", "file": "internals.typ", "title": "配置与内部机制", "description": "后台服务、剪贴板存储、系统依赖以及技术栈。" }
-  ] }
-] }
+{
+  "groups": {
+    "user": "指南",
+    "developer": "开发者文档"
+  },
+  "pages": {
+    "index": {
+      "title": "概览",
+      "description": "了解 Launcher 的功能与当前开发阶段。",
+      "sourceHash": "daf4e3a78aec7bcd"
+    },
+    "install": {
+      "title": "安装与更新",
+      "description": "安装 Launcher、启用后台辅助服务并配置 Hyprland 快捷键绑定。",
+      "sourceHash": "e3952f9fa388b37c"
+    },
+    "search": {
+      "title": "搜索与启动",
+      "description": "在一个搜索框中查找并打开应用、文件、网页与窗口。",
+      "sourceHash": "c4129f34a6649cf1"
+    },
+    "calculator": {
+      "title": "计算器",
+      "description": "直接在启动器中进行数学计算、单位换算与汇率转换。",
+      "sourceHash": "42451d53f6477f54"
+    },
+    "emoji": {
+      "title": "表情与符号",
+      "description": "离线搜索表情符号与特殊字符，并直接复制或粘贴。",
+      "sourceHash": "137de9f82ac265da"
+    },
+    "clipboard": {
+      "title": "剪贴板历史",
+      "description": "浏览、置顶并重用您复制过的所有内容。",
+      "sourceHash": "2e2832be921df319"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "调整剪贴板、表情、文件搜索、网页与主题选项。",
+      "sourceHash": "63274f5e993f4e44"
+    },
+    "changelog": {
+      "title": "更新日志",
+      "description": "Launcher 各版本的更新内容。",
+      "sourceHash": "0ce232e0cb597c44"
+    },
+    "whats-next": {
+      "title": "后续计划",
+      "description": "v0.2.0 之后暂缓的功能与接下来的工作方向。",
+      "sourceHash": "fbeef4d4205a9c56"
+    },
+    "cli": {
+      "title": "命令行",
+      "description": "Launcher 支持的所有命令行参数。",
+      "sourceHash": "a9770a0351fe5f0a"
+    },
+    "internals": {
+      "title": "配置与内部机制",
+      "description": "后台服务、剪贴板存储、系统依赖以及技术栈。",
+      "sourceHash": "aa74f33e39090d60"
+    }
+  }
+}

@@ -1,9 +1,23 @@
-{ "groups": [
-  { "title": "指南", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概览", "description": "面向 Hyprland 的界面预览与可选 Wayland 会话锁屏候选版本，尚未批准用于日常锁屏。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "Screen Locker 公开发布前仍需完成的真机试点检查与发布关卡。" }
-  ] },
-  { "title": "开发者文档", "audience": "developer", "pages": [
-    { "slug": "internals", "file": "internals.typ", "title": "内部机制", "description": "技术栈、预览参数、安全锁屏架构、PAM 策略以及剩余发布关卡。" }
-  ] }
-] }
+{
+  "groups": {
+    "user": "指南",
+    "developer": "开发者文档"
+  },
+  "pages": {
+    "index": {
+      "title": "概览",
+      "description": "面向 Hyprland 的界面预览与可选 Wayland 会话锁屏候选版本，尚未批准用于日常锁屏。",
+      "sourceHash": "7a1d6888d5ffbd1b"
+    },
+    "whats-next": {
+      "title": "后续计划",
+      "description": "Screen Locker 公开发布前仍需完成的真机试点检查与发布关卡。",
+      "sourceHash": "c02b7f17fed0b6f9"
+    },
+    "internals": {
+      "title": "内部机制",
+      "description": "技术栈、预览参数、安全锁屏架构、PAM 策略以及剩余发布关卡。",
+      "sourceHash": "cdde87f9f4c94d8e"
+    }
+  }
+}

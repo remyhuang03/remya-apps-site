@@ -1,40 +1,28 @@
 {
-  "groups": [
-    {
-      "title": "ガイド",
-      "audience": "user",
-      "pages": [
-        {
-          "slug": "index",
-          "file": "index.typ",
-          "title": "概要",
-          "description": "Remy'a Apps とは何か、どのアプリがあるか、実行に必要な環境について。"
-        },
-        {
-          "slug": "install",
-          "file": "install.typ",
-          "title": "インストール",
-          "description": "AUR またはリリースアーカイブから任意の Remy'a アプリをインストールする方法。"
-        },
-        {
-          "slug": "release-notes",
-          "file": "release-notes.typ",
-          "title": "リリースノート",
-          "description": "スイート全体の各リリースにおける変更点。"
-        }
-      ]
+  "groups": {
+    "user": "ガイド",
+    "developer": "開発者向け"
+  },
+  "pages": {
+    "index": {
+      "title": "概要",
+      "description": "Remy'a Apps とは何か、どのアプリがあるか、実行に必要な環境について。",
+      "sourceHash": "69eb437f5de27e95"
     },
-    {
-      "title": "開発者向け",
-      "audience": "developer",
-      "pages": [
-        {
-          "slug": "data-locations",
-          "file": "data-locations.typ",
-          "title": "データの保存場所",
-          "description": "Remy'a が設定・状態・キャッシュを保存する場所と、バックグラウンドで動作するサービス。"
-        }
-      ]
+    "install": {
+      "title": "インストール",
+      "description": "AUR またはリリースアーカイブから任意の Remy'a アプリをインストールする方法。",
+      "sourceHash": "5e112f32b157d201"
+    },
+    "release-notes": {
+      "title": "リリースノート",
+      "description": "スイート全体の各リリースにおける変更点。",
+      "sourceHash": "63b717afa6235d12"
+    },
+    "data-locations": {
+      "title": "データの保存場所",
+      "description": "Remy'a が設定・状態・キャッシュを保存する場所と、バックグラウンドで動作するサービス。",
+      "sourceHash": "15d50a1174dc0536"
     }
-  ]
+  }
 }

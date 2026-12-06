@@ -4,7 +4,17 @@ import { DEFAULT_LOCALE, localizeHref, type Locale } from "../i18n/locales";
 
 export type Heading = { level: number; id: string; title: string };
 export type Audience = "user" | "developer";
-export type PageLink = { slug: string; title: string; description: string };
+/**
+ * How a localized page relates to its English source. English pages have no
+ * status; `missing` pages carry the English text.
+ */
+export type TranslationStatus = "current" | "outdated" | "missing";
+export type PageLink = {
+  slug: string;
+  title: string;
+  description: string;
+  translation?: TranslationStatus;
+};
 export type DocGroup = { title: string; audience: Audience; pages: PageLink[] };
 export type DocCollection = {
   slug: string;
@@ -31,7 +41,7 @@ function docsBuild(locale: Locale = DEFAULT_LOCALE): DocsBuild {
   if (existing) return existing;
   const file = join(process.cwd(), "docs", ".generated", `pages.${locale}.json`);
   const data = JSON.parse(readFileSync(file, "utf8")) as DocsBuild;
-  if (data.version !== 3) throw new Error("Incompatible Typst docs build output");
+  if (data.version !== 4) throw new Error("Incompatible Typst docs build output");
   cache.set(locale, data);
   return data;
 }

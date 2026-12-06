@@ -144,6 +144,9 @@ export const en: Messages = {
     codeCopyAriaTemplate: "Copy {lang} code",
     dataTableAriaLabel: "Data table",
     tabDefaultTemplate: "Tab {index}",
+    translationOutdated: "This translation may be out of date. The English page has changed since it was translated.",
+    translationMissing: "This page hasn't been translated yet, so it's shown in English.",
+    readEnglishVersion: "Read the English version",
   },
   privacy: {
     title: "Privacy policy",

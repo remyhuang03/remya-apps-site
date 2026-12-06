@@ -144,6 +144,9 @@ export const ru: Messages = {
     codeCopyAriaTemplate: "Копировать код {lang}",
     dataTableAriaLabel: "Таблица данных",
     tabDefaultTemplate: "Вкладка {index}",
+    translationOutdated: "Этот перевод может быть устаревшим: английская страница изменилась после перевода.",
+    translationMissing: "Эта страница ещё не переведена, поэтому показана на английском.",
+    readEnglishVersion: "Открыть английскую версию",
   },
   privacy: {
     title: "Политика конфиденциальности",

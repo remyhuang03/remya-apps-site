@@ -7,7 +7,8 @@
     "build": "node scripts/build-docs.mjs && node scripts/build-app-themes.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "docs:build": "node scripts/build-docs.mjs"
+    "docs:build": "node scripts/build-docs.mjs",
+    "docs:i18n": "node scripts/docs-i18n.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

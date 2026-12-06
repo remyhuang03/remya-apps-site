@@ -1,16 +1,58 @@
-{ "groups": [
-  { "title": "指南", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概览", "description": "了解 Screen Capture 的功能与当前开发阶段。" },
-    { "slug": "install", "file": "install.typ", "title": "安装与更新", "description": "安装 Screen Capture，并在 Hyprland 中为截图、录屏与取色器绑定快捷键。" },
-    { "slug": "screenshots", "file": "screenshots.typ", "title": "截图与编辑", "description": "捕获区域、窗口、全屏或滚动长页面，识别文字或扫描二维码，随后进行标注与裁剪。" },
-    { "slug": "recording", "file": "recording.typ", "title": "录制屏幕", "description": "录制系统音频与麦克风、在屏幕上实时涂鸦，并裁剪导出视频。" },
-    { "slug": "color-picker", "file": "color-picker.typ", "title": "屏幕取色", "description": "吸取屏幕上的任意像素，并以您需要的格式复制。" },
-    { "slug": "settings", "file": "settings.typ", "title": "设置", "description": "配置录屏、取色器与文字识别行为，以及应用主题。" },
-    { "slug": "changelog", "file": "changelog.typ", "title": "更新日志", "description": "Screen Capture 各版本的更新内容。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "后续计划", "description": "近期更新内容以及后续规划的查阅入口。" }
-  ] },
-  { "title": "开发者文档", "audience": "developer", "pages": [
-    { "slug": "cli", "file": "cli.typ", "title": "命令行", "description": "截图子命令，以及设置与后台标志。" },
-    { "slug": "internals", "file": "internals.typ", "title": "配置与内部机制", "description": "偏好设置存储、系统依赖、后台服务以及技术栈。" }
-  ] }
-] }
+{
+  "groups": {
+    "user": "指南",
+    "developer": "开发者文档"
+  },
+  "pages": {
+    "index": {
+      "title": "概览",
+      "description": "了解 Screen Capture 的功能与当前开发阶段。",
+      "sourceHash": "162887e34c6d0092"
+    },
+    "install": {
+      "title": "安装与更新",
+      "description": "安装 Screen Capture，并在 Hyprland 中为截图、录屏与取色器绑定快捷键。",
+      "sourceHash": "44b0bfd950c12d68"
+    },
+    "screenshots": {
+      "title": "截图与编辑",
+      "description": "捕获区域、窗口、全屏或滚动长页面，识别文字或扫描二维码，随后进行标注与裁剪。",
+      "sourceHash": "e7c5589dc52a1f2c"
+    },
+    "recording": {
+      "title": "录制屏幕",
+      "description": "录制系统音频与麦克风、在屏幕上实时涂鸦，并裁剪导出视频。",
+      "sourceHash": "4e6ba2c31a21d95b"
+    },
+    "color-picker": {
+      "title": "屏幕取色",
+      "description": "吸取屏幕上的任意像素，并以您需要的格式复制。",
+      "sourceHash": "ed9d48f790f552c9"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "配置录屏、取色器与文字识别行为，以及应用主题。",
+      "sourceHash": "cbc0463321627acb"
+    },
+    "changelog": {
+      "title": "更新日志",
+      "description": "Screen Capture 各版本的更新内容。",
+      "sourceHash": "38049ddf2a98a9d3"
+    },
+    "whats-next": {
+      "title": "后续计划",
+      "description": "近期更新内容以及后续规划的查阅入口。",
+      "sourceHash": "b4d24cbfa76ac1eb"
+    },
+    "cli": {
+      "title": "命令行",
+      "description": "截图子命令，以及设置与后台标志。",
+      "sourceHash": "8e22890c51c1ff93"
+    },
+    "internals": {
+      "title": "配置与内部机制",
+      "description": "偏好设置存储、系统依赖、后台服务以及技术栈。",
+      "sourceHash": "544ae819f6384de3"
+    }
+  }
+}

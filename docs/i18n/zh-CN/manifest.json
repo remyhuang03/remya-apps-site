@@ -1,11 +1,32 @@
 {
-  "collections": [
-    { "slug": "start", "kind": "guide", "title": "快速开始", "description": "选择所需应用，在 Arch Linux 和 Hyprland 上安装并保持更新。" },
-    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "状态栏、快捷设置、音量与亮度屏幕浮层以及通知中心。" },
-    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "截图、滚动长截图、标注编辑、录屏与屏幕取色。" },
-    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "打开应用、文件与网页，快速计算、挑选表情符号并重用剪贴板历史。" },
-    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "集中管理系统偏好设置以及每款 Remy'a 应用的设置入口。" },
-    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "面向 Hyprland 的 Expressive 风格锁屏，尚处于早期预览阶段。" },
-    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "所有应用依赖的共享后台服务，以及它的 CLI 工具与 D-Bus API。" }
-  ]
+  "collections": {
+    "start": {
+      "title": "快速开始",
+      "description": "选择所需应用，在 Arch Linux 和 Hyprland 上安装并保持更新。"
+    },
+    "bar": {
+      "title": "Remy'a Bar",
+      "description": "状态栏、快捷设置、音量与亮度屏幕浮层以及通知中心。"
+    },
+    "screen-capture": {
+      "title": "Remy'a Screen Capture",
+      "description": "截图、滚动长截图、标注编辑、录屏与屏幕取色。"
+    },
+    "launcher": {
+      "title": "Remy'a Launcher",
+      "description": "打开应用、文件与网页，快速计算、挑选表情符号并重用剪贴板历史。"
+    },
+    "settings": {
+      "title": "Remy'a Settings",
+      "description": "集中管理系统偏好设置以及每款 Remy'a 应用的设置入口。"
+    },
+    "screen-locker": {
+      "title": "Remy'a Screen Locker",
+      "description": "面向 Hyprland 的 Expressive 风格锁屏，尚处于早期预览阶段。"
+    },
+    "core": {
+      "title": "Remy'a Core",
+      "description": "所有应用依赖的共享后台服务，以及它的 CLI 工具与 D-Bus API。"
+    }
+  }
 }

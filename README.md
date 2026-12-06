@@ -75,7 +75,28 @@ The Docker build obtains Typst 0.15.1 from the official container image.
 1. Create `docs/content/<collection>/<page>.typ` and start with `#import "/components.typ": *`. Use lowercase kebab-case for file names and slugs.
 2. Start the document with `#title[...]` (which emits `<h1>` in Typst 0.15 HTML export) and use `=` (`<h2>`) and `==` (`<h3>`) headings so the build extracts anchors and populates the right-hand table of contents.
 3. Add the page to the appropriate group in `docs/content/<collection>/pages.json` with a unique `slug`, `file`, `title`, and `description`. Each collection needs an `index` page.
-4. Run `pnpm docs:build` and `pnpm build`.
+4. Run `pnpm docs:build` and `pnpm build`. Translations under `docs/i18n/` do not need to be added at the same time—localized routes automatically fall back to the English page with an untranslated notice.
+
+### Translations
+
+English (`docs/manifest.json` and `docs/content/`) defines the documentation structure, page order, and source content. During releases and routine updates, only the English documentation is updated and committed; translations under `docs/i18n/<locale>/` are maintained and committed separately.
+
+Each locale acts as an overlay on English:
+
+- `docs/i18n/<locale>/manifest.json` maps collection slugs to localized `title` and `description`.
+- `docs/i18n/<locale>/<collection>/pages.json` maps group audiences (`user`, `developer`) to localized group titles, and page slugs to `{ title, description, sourceHash }`.
+- `sourceHash` is the SHA-256 prefix of the English page's title, description, and `.typ` body at the time it was translated.
+
+When the English page changes, `sourceHash` no longer matches and the localized page automatically displays an outdated-translation notice linking to the English version. When a page has no translation yet, the build falls back to the English content and displays an untranslated notice.
+
+Use the translation helper CLI to inspect and maintain translations:
+
+```sh
+pnpm docs:i18n                                  # list outdated and untranslated pages
+pnpm docs:i18n status --locale=zh-CN --strict   # check one locale (exit 1 if incomplete)
+pnpm docs:i18n diff zh-CN bar/install           # show English changes since translation
+pnpm docs:i18n mark zh-CN bar/install           # update sourceHash after translating
+```
 
 ### Docs components
 
@@ -111,12 +132,15 @@ without JavaScript.
 
 ### Architecture and tradeoffs
 
-`scripts/build-docs.mjs` uses `typst compile --features html` on every
-manifest entry, extracts semantic HTML from the standalone document, adds
-heading anchors, and writes `docs/.generated/pages.json`. Next.js generates
-static `/docs/<slug>` routes, while TypeScript enhances code blocks with copy
-buttons, tabs, keyboard-scrollable `.docs-table-wrap` table regions, and a
-native modal `<dialog>` `Ctrl+K` full-text search.
+`scripts/build-docs.mjs` (backed by `scripts/docs-sources.mjs`) uses
+`typst compile --features html` on every English and translated page, extracts
+semantic HTML from the standalone document, adds heading anchors, records
+per-page translation status (`current`, `outdated`, or `missing` with English
+fallback), and writes `docs/.generated/pages.<locale>.json`. Next.js generates
+static `/docs/<slug>` and `/<locale>/docs/<slug>` routes, while TypeScript
+enhances code blocks with copy buttons, tabs, keyboard-scrollable
+`.docs-table-wrap` table regions, and a native modal `<dialog>` `Ctrl+K`
+full-text search.
 
 The initial corpus uses per-page HTML export rather than bundle export
 because Next.js already owns routing, styling and deployment. This follows

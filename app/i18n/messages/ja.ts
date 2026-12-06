@@ -144,6 +144,9 @@ export const ja: Messages = {
     codeCopyAriaTemplate: "{lang} コードをコピー",
     dataTableAriaLabel: "データテーブル",
     tabDefaultTemplate: "タブ {index}",
+    translationOutdated: "この翻訳は古くなっている可能性があります。翻訳後に英語版のページが更新されました。",
+    translationMissing: "このページはまだ翻訳されていないため、英語で表示しています。",
+    readEnglishVersion: "英語版を読む",
   },
   privacy: {
     title: "プライバシーポリシー",

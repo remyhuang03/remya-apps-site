@@ -3,11 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   alternateLanguages,
+  DEFAULT_LOCALE,
   getMessages,
   localizeHref,
   type Locale,
+  type Messages,
 } from "../i18n";
-import { collectionBySlug, docHref, docPage, orderedPages } from "./docs-data";
+import {
+  collectionBySlug,
+  docHref,
+  docPage,
+  orderedPages,
+  type TranslationStatus,
+} from "./docs-data";
 import { DocsEnhancements } from "./docs-ui";
 import { Icon } from "./icons";
 
@@ -29,6 +37,44 @@ export function docMetadata(
 
 const pagerClass =
   "state-layer flex min-h-18 items-center gap-3 rounded-xl bg-surface-container-low px-5 py-3 no-underline";
+
+/** Flags localized pages whose English source changed or that are not translated yet. */
+function TranslationNotice({
+  status,
+  englishHref,
+  messages,
+}: {
+  status?: TranslationStatus;
+  englishHref: string;
+  messages: Messages["docs"];
+}) {
+  if (status !== "outdated" && status !== "missing") return null;
+  const outdated = status === "outdated";
+  return (
+    <aside
+      className={`mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl px-5 py-4 text-body-m ${
+        outdated
+          ? "bg-tertiary-container text-on-tertiary-container"
+          : "bg-surface-container-high text-on-surface-variant"
+      }`}
+      data-translation={status}
+    >
+      <Icon name="translate" className="size-6" />
+      <p className="m-0 min-w-0 flex-1">
+        {outdated ? messages.translationOutdated : messages.translationMissing}
+      </p>
+      {outdated && (
+        <Link
+          className="rounded-xs font-medium whitespace-nowrap text-inherit underline underline-offset-2"
+          href={englishHref}
+          hrefLang="en"
+        >
+          {messages.readEnglishVersion}
+        </Link>
+      )}
+    </aside>
+  );
+}
 
 export function DocArticle({
   collection: collectionSlug,
@@ -93,8 +139,14 @@ export function DocArticle({
       <div className="grid grid-cols-[minmax(0,1fr)_13rem] gap-[clamp(1rem,3vw,2.5rem)] [@media(width<=1050px)]:grid-cols-1">
         <article className="min-w-0 max-w-[75ch] text-body-l">
           {/* Only repository-owned .typ files are compiled: never pass untrusted HTML here. */}
+          <TranslationNotice
+            status={page.translation}
+            englishHref={docHref(collectionSlug, slug, DEFAULT_LOCALE)}
+            messages={t.docs}
+          />
           <div
             className="docs-typst-content"
+            lang={page.translation === "missing" ? DEFAULT_LOCALE : undefined}
             dangerouslySetInnerHTML={{ __html: page.html }}
           />
           <DocsEnhancements

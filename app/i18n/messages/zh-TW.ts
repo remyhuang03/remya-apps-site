@@ -143,6 +143,9 @@ export const zhTW: Messages = {
     codeCopyAriaTemplate: "複製 {lang} 程式碼",
     dataTableAriaLabel: "資料表格",
     tabDefaultTemplate: "分頁 {index}",
+    translationOutdated: "此譯文可能已過時：英文原文在翻譯後有更新。",
+    translationMissing: "此頁面尚未翻譯，暫以英文顯示。",
+    readEnglishVersion: "閱讀英文版",
   },
   privacy: {
     title: "隱私權政策",

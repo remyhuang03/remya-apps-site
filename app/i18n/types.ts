@@ -128,6 +128,9 @@ export type Messages = {
     codeCopyAriaTemplate: string;
     dataTableAriaLabel: string;
     tabDefaultTemplate: string;
+    translationOutdated: string;
+    translationMissing: string;
+    readEnglishVersion: string;
   };
   privacy: {
     title: string;

@@ -1,13 +1,43 @@
-{ "groups": [
-  { "title": "使用指南", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "概覽", "description": "認識 Remy'a Settings 的功能與開發進度。" },
-    { "slug": "install", "file": "install.typ", "title": "安裝與更新", "description": "安裝 Settings、開啟設定視窗，並選配 Hyprland 快捷鍵。" },
-    { "slug": "using-settings", "file": "using-settings.typ", "title": "使用 Settings", "description": "快捷鍵、所有設定分類以及目前可使用的項目。" },
-    { "slug": "changelog", "file": "changelog.typ", "title": "更新日誌", "description": "Settings 各個版本的變更紀錄。" },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "後續規劃", "description": "未來 Settings 版本的規劃項目。" }
-  ] },
-  { "title": "開發者文件", "audience": "developer", "pages": [
-    { "slug": "cli", "file": "cli.typ", "title": "命令列", "description": "開啟 Settings 的命令列選項與 Core 指令。" },
-    { "slug": "internals", "file": "internals.typ", "title": "內部架構", "description": "Settings 如何與 Core 協作、探索已安裝的應用程式並與系統互動。" }
-  ] }
-] }
+{
+  "groups": {
+    "user": "使用指南",
+    "developer": "開發者文件"
+  },
+  "pages": {
+    "index": {
+      "title": "概覽",
+      "description": "認識 Remy'a Settings 的功能與開發進度。",
+      "sourceHash": "e97436d93548afcd"
+    },
+    "install": {
+      "title": "安裝與更新",
+      "description": "安裝 Settings、開啟設定視窗，並選配 Hyprland 快捷鍵。",
+      "sourceHash": "d9db13a0d33033ce"
+    },
+    "using-settings": {
+      "title": "使用 Settings",
+      "description": "快捷鍵、所有設定分類以及目前可使用的項目。",
+      "sourceHash": "e30e7689031527c8"
+    },
+    "changelog": {
+      "title": "更新日誌",
+      "description": "Settings 各個版本的變更紀錄。",
+      "sourceHash": "c44e12929d4a8bd1"
+    },
+    "whats-next": {
+      "title": "後續規劃",
+      "description": "未來 Settings 版本的規劃項目。",
+      "sourceHash": "a4c3a3b0bc0b74f7"
+    },
+    "cli": {
+      "title": "命令列",
+      "description": "開啟 Settings 的命令列選項與 Core 指令。",
+      "sourceHash": "374720c405c7a65a"
+    },
+    "internals": {
+      "title": "內部架構",
+      "description": "Settings 如何與 Core 協作、探索已安裝的應用程式並與系統互動。",
+      "sourceHash": "c536b30834c74644"
+    }
+  }
+}

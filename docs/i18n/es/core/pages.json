@@ -1,58 +1,43 @@
 {
-  "groups": [
-    {
-      "title": "Guía",
-      "audience": "user",
-      "pages": [
-        {
-          "slug": "index",
-          "file": "index.typ",
-          "title": "Resumen",
-          "description": "El servicio en segundo plano que necesita cada aplicación Remy'a: instálalo una vez y no hay nada que abrir."
-        },
-        {
-          "slug": "install",
-          "file": "install.typ",
-          "title": "Instalar y actualizar",
-          "description": "Instala Core desde el AUR o un archivo de lanzamiento antes que cualquier otra aplicación Remy'a."
-        },
-        {
-          "slug": "changelog",
-          "file": "changelog.typ",
-          "title": "Registro de cambios",
-          "description": "Qué cambió en cada lanzamiento de Core."
-        }
-      ]
+  "groups": {
+    "user": "Guía",
+    "developer": "Para desarrolladores"
+  },
+  "pages": {
+    "index": {
+      "title": "Resumen",
+      "description": "El servicio en segundo plano que necesita cada aplicación Remy'a: instálalo una vez y no hay nada que abrir.",
+      "sourceHash": "d3fa90b3a27588ca"
     },
-    {
-      "title": "Para desarrolladores",
-      "audience": "developer",
-      "pages": [
-        {
-          "slug": "architecture",
-          "file": "architecture.typ",
-          "title": "Arquitectura",
-          "description": "El demonio, la herramienta de línea de comandos, el actualizador del sistema y los paquetes cliente que forman Core."
-        },
-        {
-          "slug": "settings-model",
-          "file": "settings-model.typ",
-          "title": "Modelo de configuración",
-          "description": "Cómo divide Core la configuración en niveles, cuándo asume el control de una función del sistema y cómo almacenan preferencias las aplicaciones."
-        },
-        {
-          "slug": "cli",
-          "file": "cli.typ",
-          "title": "Referencia de CLI",
-          "description": "Cada comando de remya y lo que hace."
-        },
-        {
-          "slug": "dbus-and-files",
-          "file": "dbus-and-files.typ",
-          "title": "D-Bus y archivos",
-          "description": "Dónde instala Core los archivos, qué servicios registra y qué archivos de Hyprland escribe."
-        }
-      ]
+    "install": {
+      "title": "Instalar y actualizar",
+      "description": "Instala Core desde el AUR o un archivo de lanzamiento antes que cualquier otra aplicación Remy'a.",
+      "sourceHash": "b1279f4c97862568"
+    },
+    "changelog": {
+      "title": "Registro de cambios",
+      "description": "Qué cambió en cada lanzamiento de Core.",
+      "sourceHash": "11bcaba69b19eabb"
+    },
+    "architecture": {
+      "title": "Arquitectura",
+      "description": "El demonio, la herramienta de línea de comandos, el actualizador del sistema y los paquetes cliente que forman Core.",
+      "sourceHash": "a1f78b1590b1f09c"
+    },
+    "settings-model": {
+      "title": "Modelo de configuración",
+      "description": "Cómo divide Core la configuración en niveles, cuándo asume el control de una función del sistema y cómo almacenan preferencias las aplicaciones.",
+      "sourceHash": "55058bd543c37ef7"
+    },
+    "cli": {
+      "title": "Referencia de CLI",
+      "description": "Cada comando de remya y lo que hace.",
+      "sourceHash": "2c91eddb08475138"
+    },
+    "dbus-and-files": {
+      "title": "D-Bus y archivos",
+      "description": "Dónde instala Core los archivos, qué servicios registra y qué archivos de Hyprland escribe.",
+      "sourceHash": "501752d34c8e6354"
     }
-  ]
+  }
 }

@@ -1,40 +1,28 @@
 {
-  "groups": [
-    {
-      "title": "使用指南",
-      "audience": "user",
-      "pages": [
-        {
-          "slug": "index",
-          "file": "index.typ",
-          "title": "概覽",
-          "description": "認識 Remy'a Apps 的定位、現有應用程式與執行環境需求。"
-        },
-        {
-          "slug": "install",
-          "file": "install.typ",
-          "title": "安裝",
-          "description": "透過 AUR 或發布封存檔安裝任一款 Remy'a 應用程式。"
-        },
-        {
-          "slug": "release-notes",
-          "file": "release-notes.typ",
-          "title": "版本說明",
-          "description": "全系列應用程式在各個版本中的變更內容。"
-        }
-      ]
+  "groups": {
+    "user": "使用指南",
+    "developer": "開發者文件"
+  },
+  "pages": {
+    "index": {
+      "title": "概覽",
+      "description": "認識 Remy'a Apps 的定位、現有應用程式與執行環境需求。",
+      "sourceHash": "69eb437f5de27e95"
     },
-    {
-      "title": "開發者文件",
-      "audience": "developer",
-      "pages": [
-        {
-          "slug": "data-locations",
-          "file": "data-locations.typ",
-          "title": "資料儲存位置",
-          "description": "Remy'a 儲存設定、狀態與快取的位置，以及在背景執行的服務。"
-        }
-      ]
+    "install": {
+      "title": "安裝",
+      "description": "透過 AUR 或發布封存檔安裝任一款 Remy'a 應用程式。",
+      "sourceHash": "5e112f32b157d201"
+    },
+    "release-notes": {
+      "title": "版本說明",
+      "description": "全系列應用程式在各個版本中的變更內容。",
+      "sourceHash": "63b717afa6235d12"
+    },
+    "data-locations": {
+      "title": "資料儲存位置",
+      "description": "Remy'a 儲存設定、狀態與快取的位置，以及在背景執行的服務。",
+      "sourceHash": "15d50a1174dc0536"
     }
-  ]
+  }
 }

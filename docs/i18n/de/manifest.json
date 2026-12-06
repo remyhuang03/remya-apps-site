@@ -1,11 +1,32 @@
 {
-  "collections": [
-    { "slug": "start", "kind": "guide", "title": "Erste Schritte", "description": "Apps auswählen, unter Arch Linux und Hyprland installieren und aktuell halten." },
-    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "Statusleiste, Schnelleinstellungen, Lautstärke- und Helligkeitsanzeige sowie Benachrichtigungen." },
-    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "Screenshots, Scroll-Aufnahmen, Markierungen, Bildschirmaufnahmen und Farbwähler." },
-    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "Apps, Dateien und Websites öffnen, rechnen, Emojis wählen und die Zwischenablage nutzen." },
-    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "Ein zentraler Ort für Systemeinstellungen und die Einstellungen jeder Remy'a-App." },
-    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "Ein ausdrucksstarker Sperrbildschirm für Hyprland in früher Vorschau." },
-    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "Der gemeinsame Hintergrunddienst für alle Apps samt CLI und D-Bus-API." }
-  ]
+  "collections": {
+    "start": {
+      "title": "Erste Schritte",
+      "description": "Apps auswählen, unter Arch Linux und Hyprland installieren und aktuell halten."
+    },
+    "bar": {
+      "title": "Remy'a Bar",
+      "description": "Statusleiste, Schnelleinstellungen, Lautstärke- und Helligkeitsanzeige sowie Benachrichtigungen."
+    },
+    "screen-capture": {
+      "title": "Remy'a Screen Capture",
+      "description": "Screenshots, Scroll-Aufnahmen, Markierungen, Bildschirmaufnahmen und Farbwähler."
+    },
+    "launcher": {
+      "title": "Remy'a Launcher",
+      "description": "Apps, Dateien und Websites öffnen, rechnen, Emojis wählen und die Zwischenablage nutzen."
+    },
+    "settings": {
+      "title": "Remy'a Settings",
+      "description": "Ein zentraler Ort für Systemeinstellungen und die Einstellungen jeder Remy'a-App."
+    },
+    "screen-locker": {
+      "title": "Remy'a Screen Locker",
+      "description": "Ein ausdrucksstarker Sperrbildschirm für Hyprland in früher Vorschau."
+    },
+    "core": {
+      "title": "Remy'a Core",
+      "description": "Der gemeinsame Hintergrunddienst für alle Apps samt CLI und D-Bus-API."
+    }
+  }
 }

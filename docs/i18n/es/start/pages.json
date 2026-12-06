@@ -1,40 +1,28 @@
 {
-  "groups": [
-    {
-      "title": "Guía",
-      "audience": "user",
-      "pages": [
-        {
-          "slug": "index",
-          "file": "index.typ",
-          "title": "Resumen",
-          "description": "Qué son las aplicaciones Remy'a, cuáles existen y qué necesitas para ejecutarlas."
-        },
-        {
-          "slug": "install",
-          "file": "install.typ",
-          "title": "Instalar",
-          "description": "Instala cualquier aplicación Remy'a desde el AUR o desde un archivo de lanzamiento."
-        },
-        {
-          "slug": "release-notes",
-          "file": "release-notes.typ",
-          "title": "Notas de lanzamiento",
-          "description": "Qué cambió en cada lanzamiento en toda la suite."
-        }
-      ]
+  "groups": {
+    "user": "Guía",
+    "developer": "Para desarrolladores"
+  },
+  "pages": {
+    "index": {
+      "title": "Resumen",
+      "description": "Qué son las aplicaciones Remy'a, cuáles existen y qué necesitas para ejecutarlas.",
+      "sourceHash": "69eb437f5de27e95"
     },
-    {
-      "title": "Para desarrolladores",
-      "audience": "developer",
-      "pages": [
-        {
-          "slug": "data-locations",
-          "file": "data-locations.typ",
-          "title": "Ubicaciones de datos",
-          "description": "Dónde almacena Remy'a la configuración, el estado y la caché, y qué servicios se ejecutan en segundo plano."
-        }
-      ]
+    "install": {
+      "title": "Instalar",
+      "description": "Instala cualquier aplicación Remy'a desde el AUR o desde un archivo de lanzamiento.",
+      "sourceHash": "5e112f32b157d201"
+    },
+    "release-notes": {
+      "title": "Notas de lanzamiento",
+      "description": "Qué cambió en cada lanzamiento en toda la suite.",
+      "sourceHash": "63b717afa6235d12"
+    },
+    "data-locations": {
+      "title": "Ubicaciones de datos",
+      "description": "Dónde almacena Remy'a la configuración, el estado y la caché, y qué servicios se ejecutan en segundo plano.",
+      "sourceHash": "15d50a1174dc0536"
     }
-  ]
+  }
 }

@@ -139,6 +139,9 @@ export const zhCN: Messages = {
     codeCopyAriaTemplate: "复制 {lang} 代码",
     dataTableAriaLabel: "数据表",
     tabDefaultTemplate: "标签页 {index}",
+    translationOutdated: "此译文可能已过时：英文原文在翻译后有更新。",
+    translationMissing: "此页面尚未翻译，暂以英文显示。",
+    readEnglishVersion: "阅读英文版",
   },
   privacy: {
     title: "隐私政策",

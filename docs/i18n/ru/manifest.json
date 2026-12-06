@@ -1,11 +1,32 @@
 {
-  "collections": [
-    { "slug": "start", "kind": "guide", "title": "Начало работы", "description": "Выберите приложения, установите их на Arch Linux и Hyprland и поддерживайте в актуальном состоянии." },
-    { "slug": "bar", "kind": "app", "title": "Remy'a Bar", "description": "Панель статуса, Быстрые настройки, экранные индикаторы громкости и яркости и уведомления." },
-    { "slug": "screen-capture", "kind": "app", "title": "Remy'a Screen Capture", "description": "Снимки экрана, длинные скриншоты с прокруткой, аннотации, запись экрана и пипетка цвета." },
-    { "slug": "launcher", "kind": "app", "title": "Remy'a Launcher", "description": "Запуск приложений, файлов и сайтов, вычисления, выбор эмодзи и история буфера обмена." },
-    { "slug": "settings", "kind": "app", "title": "Remy'a Settings", "description": "Единое место для системных параметров и настроек каждого приложения Remy'a." },
-    { "slug": "screen-locker", "kind": "app", "title": "Remy'a Screen Locker", "description": "Выразительный экран блокировки для Hyprland на стадии раннего превью." },
-    { "slug": "core", "kind": "platform", "title": "Remy'a Core", "description": "Общий фоновый сервис, на котором работают все приложения, а также его CLI и D-Bus API." }
-  ]
+  "collections": {
+    "start": {
+      "title": "Начало работы",
+      "description": "Выберите приложения, установите их на Arch Linux и Hyprland и поддерживайте в актуальном состоянии."
+    },
+    "bar": {
+      "title": "Remy'a Bar",
+      "description": "Панель статуса, Быстрые настройки, экранные индикаторы громкости и яркости и уведомления."
+    },
+    "screen-capture": {
+      "title": "Remy'a Screen Capture",
+      "description": "Снимки экрана, длинные скриншоты с прокруткой, аннотации, запись экрана и пипетка цвета."
+    },
+    "launcher": {
+      "title": "Remy'a Launcher",
+      "description": "Запуск приложений, файлов и сайтов, вычисления, выбор эмодзи и история буфера обмена."
+    },
+    "settings": {
+      "title": "Remy'a Settings",
+      "description": "Единое место для системных параметров и настроек каждого приложения Remy'a."
+    },
+    "screen-locker": {
+      "title": "Remy'a Screen Locker",
+      "description": "Выразительный экран блокировки для Hyprland на стадии раннего превью."
+    },
+    "core": {
+      "title": "Remy'a Core",
+      "description": "Общий фоновый сервис, на котором работают все приложения, а также его CLI и D-Bus API."
+    }
+  }
 }

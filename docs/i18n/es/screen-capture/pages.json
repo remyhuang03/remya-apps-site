@@ -1,16 +1,58 @@
-{ "groups": [
-  { "title": "Guía", "audience": "user", "pages": [
-    { "slug": "index", "file": "index.typ", "title": "Resumen", "description": "Qué hace Screen Capture y en qué estado se encuentra hoy." },
-    { "slug": "install", "file": "install.typ", "title": "Instalar y actualizar", "description": "Instala Screen Capture y asigna teclas en Hyprland para capturas, grabación y el selector de color." },
-    { "slug": "screenshots", "file": "screenshots.typ", "title": "Capturas y edición", "description": "Captura una región, una ventana, la pantalla o una página con desplazamiento, reconoce texto o escanea un código QR, y luego anota y recorta." },
-    { "slug": "recording", "file": "recording.typ", "title": "Grabar tu pantalla", "description": "Graba con audio, dibuja en vivo sobre la pantalla y luego recorta y exporta el vídeo." },
-    { "slug": "color-picker", "file": "color-picker.typ", "title": "Selector de color", "description": "Muestrea cualquier píxel en pantalla y cópialo en el formato que necesites." },
-    { "slug": "settings", "file": "settings.typ", "title": "Configuración", "description": "Elige el comportamiento de grabación, del selector de color y del reconocimiento de texto, además del tema de la aplicación." },
-    { "slug": "changelog", "file": "changelog.typ", "title": "Registro de cambios", "description": "Qué cambió en cada lanzamiento de Screen Capture." },
-    { "slug": "whats-next", "file": "whats-next.typ", "title": "Próximamente", "description": "Actualizaciones recientes y dónde consultar los próximos planes." }
-  ] },
-  { "title": "Para desarrolladores", "audience": "developer", "pages": [
-    { "slug": "cli", "file": "cli.typ", "title": "Línea de comandos", "description": "Subcomandos de captura y las opciones de configuración y de segundo plano." },
-    { "slug": "internals", "file": "internals.typ", "title": "Configuración y detalles internos", "description": "Almacenamiento de preferencias, dependencias, servicio en segundo plano y pila tecnológica." }
-  ] }
-] }
+{
+  "groups": {
+    "user": "Guía",
+    "developer": "Para desarrolladores"
+  },
+  "pages": {
+    "index": {
+      "title": "Resumen",
+      "description": "Qué hace Screen Capture y en qué estado se encuentra hoy.",
+      "sourceHash": "162887e34c6d0092"
+    },
+    "install": {
+      "title": "Instalar y actualizar",
+      "description": "Instala Screen Capture y asigna teclas en Hyprland para capturas, grabación y el selector de color.",
+      "sourceHash": "44b0bfd950c12d68"
+    },
+    "screenshots": {
+      "title": "Capturas y edición",
+      "description": "Captura una región, una ventana, la pantalla o una página con desplazamiento, reconoce texto o escanea un código QR, y luego anota y recorta.",
+      "sourceHash": "e7c5589dc52a1f2c"
+    },
+    "recording": {
+      "title": "Grabar tu pantalla",
+      "description": "Graba con audio, dibuja en vivo sobre la pantalla y luego recorta y exporta el vídeo.",
+      "sourceHash": "4e6ba2c31a21d95b"
+    },
+    "color-picker": {
+      "title": "Selector de color",
+      "description": "Muestrea cualquier píxel en pantalla y cópialo en el formato que necesites.",
+      "sourceHash": "ed9d48f790f552c9"
+    },
+    "settings": {
+      "title": "Configuración",
+      "description": "Elige el comportamiento de grabación, del selector de color y del reconocimiento de texto, además del tema de la aplicación.",
+      "sourceHash": "cbc0463321627acb"
+    },
+    "changelog": {
+      "title": "Registro de cambios",
+      "description": "Qué cambió en cada lanzamiento de Screen Capture.",
+      "sourceHash": "38049ddf2a98a9d3"
+    },
+    "whats-next": {
+      "title": "Próximamente",
+      "description": "Actualizaciones recientes y dónde consultar los próximos planes.",
+      "sourceHash": "b4d24cbfa76ac1eb"
+    },
+    "cli": {
+      "title": "Línea de comandos",
+      "description": "Subcomandos de captura y las opciones de configuración y de segundo plano.",
+      "sourceHash": "8e22890c51c1ff93"
+    },
+    "internals": {
+      "title": "Configuración y detalles internos",
+      "description": "Almacenamiento de preferencias, dependencias, servicio en segundo plano y pila tecnológica.",
+      "sourceHash": "544ae819f6384de3"
+    }
+  }
+}

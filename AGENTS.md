@@ -10,7 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Documentation languages
 
-Update only the English pages in `docs/content/` for routine content changes. Leave `docs/i18n/` unchanged unless the user asks for translations.
+English (`docs/content/`, `docs/manifest.json`, and `docs/apps.json`) is the source of truth for documentation structure and content.
+
+- During releases and routine documentation updates, update and commit only the English pages. Leave `docs/i18n/` unchanged unless the user explicitly asks for translations.
+- Translations under `docs/i18n/<locale>/` are maintained and committed separately. Each translated page records the `sourceHash` of the English page it was translated from; the site automatically falls back to English for untranslated pages and displays a notice on outdated or untranslated pages.
+- Use `pnpm docs:i18n` (`status`, `diff`, `mark`) when updating translations so `sourceHash` stays accurate.
 
 ## Retired routes
 

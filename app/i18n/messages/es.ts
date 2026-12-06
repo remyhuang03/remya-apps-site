@@ -145,6 +145,9 @@ export const es: Messages = {
     codeCopyAriaTemplate: "Copiar código {lang}",
     dataTableAriaLabel: "Tabla de datos",
     tabDefaultTemplate: "Pestaña {index}",
+    translationOutdated: "Es posible que esta traducción esté desactualizada. La página en inglés ha cambiado desde que se tradujo.",
+    translationMissing: "Esta página aún no se ha traducido, así que se muestra en inglés.",
+    readEnglishVersion: "Leer la versión en inglés",
   },
   privacy: {
     title: "Política de privacidad",
